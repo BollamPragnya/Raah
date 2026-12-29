@@ -1,0 +1,38 @@
+
+header.storefront-navbar.flight-header {
+  width:min(96%,1550px);
+  margin:12px auto;
+  top:8px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:42px;
+  box-shadow:0 6px 24px #40132d0c;
+}
+.flight-bar {height:70px;padding:0 15px 0 26px;gap:clamp(20px,3vw,52px)}
+.flight-bar>a:first-child img {height:50px}
+.flight-header .navbar-links-wrap {border-left:1px solid var(--border);padding-left:clamp(10px,1.6vw,30px)}
+.flight-header .flight-bar .nav-service {border-radius:22px;padding:0 3px}
+.flight-header .flight-bar .nav-item {padding:11px 14px;font-size:15px;font-weight:600}
+.flight-header .flight-bar .navbar-book,.flight-mobile-link {background:var(--primary);color:white;border-radius:32px;box-shadow:none;font-weight:650}
+.flight-header .flight-bar .navbar-book:hover,.flight-mobile-link:hover {background:var(--primary-hover)}
+.flight-bar :is(button[title^="Search"],a[aria-label="Cart"]) {box-shadow:none;color:var(--ink)}
+.flight-bar :is(button[title^="Search"],a[aria-label="Cart"]):hover {background:var(--primary-soft)}
+.flight-header .flight-bar a[aria-label="Sign in"] span {display:inline}
+.flight-header .flight-bar a[aria-label="Sign in"] svg {display:none}
+.flight-mobile-link {padding:11px 16px;font-size:13px;white-space:nowrap}
+.flight-bar button[aria-controls="mobile-menu"] {background:var(--ink);color:white}
+.flight-header #mobile-menu {position:absolute;top:calc(100% + 8px);right:0;width:min(100%,440px);border:1px solid var(--border);border-radius:22px;box-shadow:0 20px 45px #27122a24;max-height:calc(100dvh - 100px)}
+@media(min-width:1230px){
+ .flight-header .navbar-desktop-account>button[title^="Search"] {display:flex;gap:10px;width:clamp(165px,15vw,245px);padding:0 12px 0 16px;background:var(--paper);color:var(--muted);font-size:14px;justify-content:start;border:1px solid var(--border)}
+ .flight-header .flight-search-text {display:inline}
+ .flight-header kbd.flight-search-text {margin-left:auto;background:white;border:1px solid var(--border);border-radius:6px;padding:0 6px;font-size:12px}
+}
+@media(max-width:1099px){
+ .flight-header .flight-bar {height:60px;padding:0 10px 0 16px;gap:4px}
+ .flight-bar>a:first-child img {height:44px}
+}
+@media(max-width:480px){
+ .flight-header .flight-mobile-link {padding:10px 12px;font-size:12px}
+ .flight-bar .navbar-mobile-actions {gap:1px}
+}
+@media(max-width:360px){.flight-mobile-link {display:none}}

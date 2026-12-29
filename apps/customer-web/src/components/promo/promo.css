@@ -1,0 +1,324 @@
+/* The home page offer popup. Colours are the campaign's own (purple, magenta, yellow), not the site theme. */
+.promo-dialog {
+  --promo-ink: #3b0b52;
+  --promo-purple: #7a1f96;
+  --promo-pink: #d6125f;
+  --promo-yellow: #ffd23f;
+  width: min(1000px, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  color: var(--promo-ink);
+}
+.promo-dialog::backdrop {
+  background: rgb(22 8 32 / 0.62);
+  backdrop-filter: blur(3px);
+}
+.promo-dialog[open] {
+  animation: promo-in 0.3s ease-out;
+}
+@keyframes promo-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+.promo-card {
+  position: relative;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.55);
+}
+.promo-viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.promo-track {
+  display: flex;
+  transition: transform 0.45s ease;
+}
+.promo-cell {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.promo-slide {
+  position: relative;
+  display: flex;
+  aspect-ratio: 1000 / 540;
+  background: linear-gradient(115deg, #fff 35%, #f0e4fc 100%);
+}
+.promo-photo {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  clip-path: polygon(0 0, 90% 0, 76% 50%, 94% 100%, 0 100%);
+}
+.promo-photo img,
+.promo-photo video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.promo-logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 4px 22px 8px 12px;
+  border-bottom-right-radius: 28px;
+  background: #fff;
+}
+.promo-logo .promo-logo-img img,
+.promo-logo img {
+  height: 56px;
+  width: auto;
+}
+
+.promo-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.6vw, 18px);
+  width: 56%;
+  margin-left: auto;
+  padding: 28px 28px 52px 8px;
+  text-align: center;
+}
+.promo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 30px 8px 16px;
+  background: linear-gradient(90deg, #6b1b8a, #a02bb8);
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+  color: #fff;
+  font-size: clamp(12px, 1.5vw, 20px);
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+.promo-headline {
+  font-size: clamp(26px, 4.6vw, 48px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.promo-subline {
+  margin-top: -4px;
+  font-size: clamp(13px, 1.8vw, 21px);
+  font-weight: 600;
+  color: #2a1038;
+}
+.promo-highlight {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 44px 12px;
+  background: linear-gradient(100deg, #ffd23f, #ffe483 50%, #ffc61f);
+  border-radius: 16px 44px 18px 40px / 34px 16px 30px 14px;
+  transform: rotate(-1.5deg);
+  line-height: 1;
+}
+.promo-highlight-prefix {
+  font-size: clamp(14px, 2.2vw, 28px);
+  font-weight: 700;
+}
+.promo-highlight-text {
+  font-size: clamp(30px, 5.6vw, 64px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.promo-perks {
+  display: grid;
+  width: 100%;
+  margin-top: 4px;
+  list-style: none;
+  padding: 0;
+}
+.promo-perk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 6px;
+  text-align: left;
+  font-size: clamp(11px, 1.15vw, 14px);
+  line-height: 1.25;
+}
+.promo-perk + .promo-perk {
+  border-left: 1px solid #cdb9e0;
+}
+.promo-perk strong {
+  display: block;
+  font-weight: 700;
+}
+.promo-perk-icon {
+  flex: none;
+  width: clamp(20px, 2.6vw, 34px);
+  height: auto;
+  color: var(--promo-purple);
+}
+.promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 14px 44px;
+  border-radius: 999px;
+  background: var(--promo-pink);
+  box-shadow: 0 10px 24px -8px rgb(214 18 95 / 0.65);
+  color: #fff;
+  font-size: clamp(15px, 1.9vw, 22px);
+  font-weight: 800;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.promo-cta:hover {
+  background: #b90e50;
+  transform: translateY(-1px);
+}
+
+.promo-dots {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  gap: 4px;
+  padding: 6px 18px 4px;
+  border-radius: 22px 22px 0 0;
+  background: #fff;
+  transform: translateX(-50%);
+}
+.promo-dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background: none;
+  cursor: pointer;
+}
+.promo-dot::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 999px;
+  background: #c9c0d0;
+  transition: all 0.2s;
+}
+.promo-dot[aria-current="true"]::after {
+  inset: 8px -4px;
+  background: var(--promo-ink);
+}
+
+.promo-round {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.4);
+  color: var(--promo-ink);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.promo-round:hover {
+  transform: scale(1.06);
+}
+.promo-prev {
+  top: 50%;
+  left: -23px;
+  margin-top: -23px;
+}
+.promo-next {
+  top: 50%;
+  right: -23px;
+  margin-top: -23px;
+}
+.promo-close {
+  top: -16px;
+  right: -16px;
+}
+.promo-dialog :is(button, a):focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+/* Phones and narrow windows: photo on top, words below, buttons tucked inside the card. */
+@media (max-width: 760px) {
+  .promo-slide {
+    flex-direction: column;
+    aspect-ratio: auto;
+  }
+  .promo-photo {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 190px;
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+  }
+  .promo-logo img {
+    height: 40px;
+  }
+  .promo-logo {
+    padding: 2px 16px 6px 8px;
+    border-bottom-right-radius: 20px;
+  }
+  .promo-body {
+    width: 100%;
+    margin: 0;
+    padding: 4px 18px 46px;
+  }
+  .promo-perk {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+  .promo-highlight {
+    padding: 6px 32px 10px;
+  }
+  .promo-cta {
+    padding: 12px 36px;
+  }
+  .promo-round {
+    width: 38px;
+    height: 38px;
+  }
+  .promo-prev {
+    left: 8px;
+    top: 95px;
+    margin-top: -19px;
+  }
+  .promo-next {
+    right: 8px;
+    top: 95px;
+    margin-top: -19px;
+  }
+  .promo-close {
+    top: 8px;
+    right: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-track,
+  .promo-dot::after,
+  .promo-cta,
+  .promo-round {
+    transition: none;
+  }
+  .promo-dialog[open] {
+    animation: none;
+  }
+}

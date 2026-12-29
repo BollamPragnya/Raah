@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.next/
+.next-tenant/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment (keep examples)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test / coverage
+coverage/
+**/coverage/
+
+**/.scannerwork/
+**/*.spec.ts
+**/*.spec.tsx
+**/*.spec.js
+**/*.spec.jsx
+**/*.test.ts
+**/*.test.tsx
+**/*.test.js
+**/*.test.jsx
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+*.iml
+.idea/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local dev file storage (invoices, vouchers)
+.local-storage/
+
+.local-postgres/

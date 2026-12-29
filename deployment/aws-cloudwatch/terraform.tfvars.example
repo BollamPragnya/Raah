@@ -1,0 +1,41 @@
+# Copy to terraform.tfvars (git-ignored) and fill in. No secrets belong in this file.
+
+aws_region     = "ap-south-1"
+instance_id    = "i-0123456789abcdef0"
+s3_bucket_name = "your-existing-bucket"
+alert_email    = "ops@example.com"
+
+# IAM: "" creates a new role+profile. If the instance ALREADY has a role, put its name here.
+existing_instance_role_name = ""
+
+# Check with `df -T /` on the instance: xfs (Amazon Linux) or ext4 (Ubuntu)
+root_fstype = "xfs"
+
+# Compose SERVICE names from your docker-compose.yml
+compose_services = ["backend", "customer-web", "admin-portal", "postgres", "redis", "caddy"]
+alarmed_services = ["backend", "customer-web", "admin-portal", "postgres", "redis", "caddy"]
+api_service      = "backend"
+api_port         = 8000
+postgres_service = "postgres"
+
+# Optional public probe (catches DNS/TLS/Caddy problems the internal check cannot)
+health_check_url = "" # e.g. "https://api.example.com/api/v1/health"
+
+# RUM
+enable_rum           = true
+rum_domain           = "www.example.com"
+rum_sampling_percent = 10
+
+# S3 request metrics are billed; see README "Cost"
+enable_s3_request_metrics = false
+
+log_retention_days = 14
+
+# Thresholds
+cpu_threshold                         = 80
+memory_threshold                      = 85
+disk_threshold                        = 85
+container_cpu_threshold               = 85
+container_memory_threshold            = 85
+api_5xx_threshold                     = 5
+postgres_connection_threshold_percent = 80

@@ -1,0 +1,2726 @@
+[
+  {
+    "p": "output/imagegen/explore-main-contact-sheet.png",
+    "bytes": 1225461,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-uploaded-icons-preview.png",
+    "bytes": 146766,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-reference-preview.png",
+    "bytes": 432052,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-plan-replacement-800.png",
+    "bytes": 327821,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-plan-replacement-390.png",
+    "bytes": 140365,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-plan-replacement-390-end.png",
+    "bytes": 141233,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-overlay-india-preview.png",
+    "bytes": 186505,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-overlay-hotels-preview.png",
+    "bytes": 153222,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-overlay-holiday-preview.png",
+    "bytes": 176729,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-overlay-family-preview.png",
+    "bytes": 172975,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-latest-india-preview.png",
+    "bytes": 181606,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-latest-hotels-preview.png",
+    "bytes": 175180,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-latest-family-preview.png",
+    "bytes": 174225,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-latest-beach-preview.png",
+    "bytes": 173368,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-integrated-getaway-preview.png",
+    "bytes": 394866,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-icons-6-preview.png",
+    "bytes": 85979,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-icons-4-preview.png",
+    "bytes": 89387,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-header-india-preview.png",
+    "bytes": 172491,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-header-hotels-preview.png",
+    "bytes": 130174,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-header-holiday-preview.png",
+    "bytes": 163806,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-header-family-preview.png",
+    "bytes": 161174,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-header-design-reference.png",
+    "bytes": 1761162,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-full-photo-india-preview.png",
+    "bytes": 185952,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-full-photo-hotels-preview.png",
+    "bytes": 188850,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-full-photo-holiday-preview.png",
+    "bytes": 181130,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-full-photo-family-preview.png",
+    "bytes": 166299,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-explore-plan-390.png",
+    "bytes": 111886,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-explore-plan-320.png",
+    "bytes": 85039,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-expanded-hero-4.png",
+    "bytes": 238041,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-expanded-hero-3.png",
+    "bytes": 248957,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-expanded-hero-2.png",
+    "bytes": 232534,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-expanded-hero-1.png",
+    "bytes": 252835,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-compact-390-4.png",
+    "bytes": 197360,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-compact-390-3.png",
+    "bytes": 198203,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-compact-390-2.png",
+    "bytes": 193817,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-compact-390-1.png",
+    "bytes": 209884,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-compact-320-4.png",
+    "bytes": 141629,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-compact-320-3.png",
+    "bytes": 142493,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-compact-320-2.png",
+    "bytes": 139982,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-compact-320-1.png",
+    "bytes": 150290,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-categories-430.png",
+    "bytes": 113646,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-categories-390.png",
+    "bytes": 112248,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-categories-320.png",
+    "bytes": 99663,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-aligned-390-4.png",
+    "bytes": 214821,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-aligned-390-3.png",
+    "bytes": 220143,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-aligned-390-2.png",
+    "bytes": 204400,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-aligned-390-1.png",
+    "bytes": 225538,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-aligned-320-4.png",
+    "bytes": 161483,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-aligned-320-3.png",
+    "bytes": 170629,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-aligned-320-2.png",
+    "bytes": 157053,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/home-aligned-320-1.png",
+    "bytes": 169086,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/footer-reference-preview.png",
+    "bytes": 8393,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/explore-plan-replacement-reference.png",
+    "bytes": 2007860,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/explore-plan-reference.png",
+    "bytes": 723292,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/explore-plan-circular-preview.png",
+    "bytes": 1017651,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "output/category-reference.png",
+    "bytes": 536492,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/partner-portal/src/app/icon.png",
+    "bytes": 76554,
+    "hits": [
+      "apps/mobile/web/index.html",
+      "apps/mobile/tool/make_icon_test.dart",
+      "apps/mobile/pubspec.yaml"
+    ],
+    "short": [
+      "apps/mobile/web/index.html",
+      "apps/mobile/test/promo_loader_test.dart",
+      "apps/mobile/lib/features/promo/promo_popup.dart"
+    ]
+  },
+  {
+    "p": "apps/partner-portal/src/app/favicon.ico",
+    "bytes": 9140,
+    "hits": [
+      "apps/admin-portal/src/proxy.ts"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/partner-portal/public/images/logo.jpg",
+    "bytes": 92094,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/partner-portal/public/images/anytymfly-logo-960.png",
+    "bytes": 504654,
+    "hits": [
+      "apps/partner-portal/src/components/ui/logo.tsx",
+      "apps/admin-portal/src/components/ui/logo.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/partner-portal/public/images/anytymfly-logo-480.png",
+    "bytes": 160011,
+    "hits": [
+      "apps/partner-portal/src/components/ui/logo.tsx",
+      "apps/mobile/lib/shared/brand_loader.dart",
+      "apps/mobile/lib/features/promo/promo_popup.dart",
+      "apps/mobile/lib/features/home/home_header.dart",
+      "apps/admin-portal/src/components/ui/logo.tsx",
+      "apps/admin-portal/src/components/shell/shell.tsx",
+      "apps/admin-portal/src/components/promo/promo-preview.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/web/icons/Icon-maskable-512.png",
+    "bytes": 20998,
+    "hits": [
+      "apps/mobile/web/manifest.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/web/icons/Icon-maskable-192.png",
+    "bytes": 5594,
+    "hits": [
+      "apps/mobile/web/manifest.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/web/icons/Icon-512.png",
+    "bytes": 8252,
+    "hits": [
+      "apps/mobile/web/manifest.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/web/icons/Icon-192.png",
+    "bytes": 5292,
+    "hits": [
+      "apps/mobile/web/manifest.json",
+      "apps/mobile/web/index.html"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/web/favicon.png",
+    "bytes": 917,
+    "hits": [
+      "apps/mobile/web/index.html"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/region-islands.jpg",
+    "bytes": 105572,
+    "hits": [
+      "apps/mobile/lib/features/home/home_reference_sections.dart",
+      "apps/mobile/lib/features/destinations/destination_regions.dart"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/region-international.jpg",
+    "bytes": 94471,
+    "hits": [
+      "apps/mobile/lib/features/destinations/destination_regions.dart"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/region-india.jpg",
+    "bytes": 114945,
+    "hits": [
+      "apps/mobile/lib/features/home/home_reference_sections.dart",
+      "apps/mobile/lib/features/destinations/destination_regions.dart"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/kumara-parvatha.jpg",
+    "bytes": 744966,
+    "hits": [
+      "apps/mobile/test/treks_test.dart",
+      "apps/mobile/lib/features/explore/featured_treks.dart",
+      "apps/mobile/lib/features/detail/kumara_trek.dart"
+    ],
+    "short": [
+      "apps/mobile/test/remaining_gaps_test.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/kudremukha.jpg",
+    "bytes": 139180,
+    "hits": [
+      "apps/mobile/test/treks_test.dart",
+      "apps/mobile/lib/features/explore/featured_treks.dart"
+    ],
+    "short": [
+      "apps/customer-web/src/components/search/experience-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/home-uploaded-india-v4.png",
+    "bytes": 395657,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-uploaded-hotels-v4.png",
+    "bytes": 423247,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-uploaded-family-v4.png",
+    "bytes": 295926,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-uploaded-beach-v4.png",
+    "bytes": 294745,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-trip-panels.png",
+    "bytes": 2834773,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-transport-icons.png",
+    "bytes": 1374426,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-transport-flat-v2.png",
+    "bytes": 429152,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-service-self-drive.png",
+    "bytes": 91389,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-service-offers.png",
+    "bytes": 79471,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-service-hotel.png",
+    "bytes": 98776,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-service-flight.png",
+    "bytes": 77810,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-service-cruise.png",
+    "bytes": 87824,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-service-club.png",
+    "bytes": 81327,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-service-cab.png",
+    "bytes": 90235,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-service-bus.png",
+    "bytes": 85903,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-santorini-banner.png",
+    "bytes": 2480695,
+    "hits": [
+      "apps/mobile/lib/features/home/home_reference_sections.dart"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-journey-hero.png",
+    "bytes": 2215784,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-hero-india-v2.png",
+    "bytes": 2039512,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-hero-india-expanded-v1.png",
+    "bytes": 2405799,
+    "hits": [
+      "apps/mobile/test/home_header_test.dart",
+      "apps/mobile/lib/features/home/home_header.dart"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-hero-hotels-v2.png",
+    "bytes": 1934157,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-hero-hotels-expanded-v1.png",
+    "bytes": 2252131,
+    "hits": [
+      "apps/mobile/test/home_header_test.dart",
+      "apps/mobile/lib/features/home/home_header.dart"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-hero-getaway-v2.png",
+    "bytes": 1965077,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-hero-family-v2.png",
+    "bytes": 1956017,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-hero-family-expanded-v1.png",
+    "bytes": 2223415,
+    "hits": [
+      "apps/mobile/test/home_header_test.dart",
+      "apps/mobile/lib/features/home/home_header.dart"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-hero-beach-expanded-v1.png",
+    "bytes": 2280478,
+    "hits": [
+      "apps/mobile/test/home_header_test.dart",
+      "apps/mobile/lib/features/home/home_header.dart"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-events-fireworks.png",
+    "bytes": 3175390,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-escape.webp",
+    "bytes": 478802,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-destination-panels.png",
+    "bytes": 3303893,
+    "hits": [
+      "apps/mobile/lib/features/home/home_reference_sections.dart"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-carousel-india.png",
+    "bytes": 317912,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-carousel-hotels.png",
+    "bytes": 425008,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-carousel-holiday.png",
+    "bytes": 303143,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/home-carousel-family.png",
+    "bytes": 292838,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/weekend-getaways.png",
+    "bytes": 661472,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/trek.webp",
+    "bytes": 645552,
+    "hits": [],
+    "short": [
+      "backend/scripts/seed-popular-destinations.mjs",
+      "backend/scripts/seed-honeymoon-inr.mjs",
+      "backend/scripts/seed-family-inr.mjs",
+      "backend/src/modules/search/domain/search.spec.ts",
+      "backend/src/modules/search/domain/home.ts",
+      "backend/src/modules/search/domain/assistant.ts",
+      "apps/mobile/test/flows_test.dart",
+      "apps/mobile/test/account_parity_test.dart",
+      "apps/mobile/lib/shared/scenery.dart",
+      "apps/mobile/lib/features/services/callback_screen.dart",
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart",
+      "apps/customer-web/src/components/experiences/trek-aware-loading.tsx",
+      "apps/customer-web/src/components/common/category-loader.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/sunrise.webp",
+    "bytes": 359004,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/romance.webp",
+    "bytes": 51434,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/mountain.webp",
+    "bytes": 492134,
+    "hits": [],
+    "short": [
+      "backend/src/modules/search/domain/home.ts",
+      "backend/src/modules/search/domain/assistant.ts",
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/main-trek.webp",
+    "bytes": 287146,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/main-islands.webp",
+    "bytes": 118432,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/main-indian-escape.webp",
+    "bytes": 135788,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/main-hotel.webp",
+    "bytes": 200872,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/main-global.webp",
+    "bytes": 153720,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/main-flight.webp",
+    "bytes": 36270,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/main-cruise.webp",
+    "bytes": 160044,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/main-car.webp",
+    "bytes": 176336,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/landmarks.webp",
+    "bytes": 278284,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/kerala.webp",
+    "bytes": 71978,
+    "hits": [],
+    "short": [
+      "backend/src/testing/demo-server.ts",
+      "backend/src/testing/demo-seed-home.ts",
+      "backend/scripts/seed-menu-holidays.mjs",
+      "backend/scripts/popular-destinations-inr.json",
+      "backend/scripts/honeymoon-inr.json",
+      "backend/scripts/holiday-pages.mjs",
+      "backend/scripts/family-inr.json",
+      "backend/scripts/destination-images.json",
+      "backend/prisma/seed-experiences-india.ts",
+      "backend/src/modules/search/domain/assistant.spec.ts",
+      "apps/mobile/tool/theme_preview_test.dart",
+      "apps/mobile/test/screens_smoke_test.dart",
+      "apps/mobile/test/parity_test.dart",
+      "apps/mobile/test/parity_screens_test.dart",
+      "apps/mobile/lib/shared/scenery.dart",
+      "apps/mobile/lib/features/home/home_reference_sections.dart",
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart",
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/src/components/offers/deal-card.tsx",
+      "apps/customer-web/public/images/holidays/credits.json",
+      "apps/customer-web/public/images/holiday-banners/credits.json",
+      "apps/customer-web/src/components/common/package-presentation.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/islands.webp",
+    "bytes": 478802,
+    "hits": [
+      "apps/customer-web/src/lib/destination-visuals.ts"
+    ],
+    "short": [
+      "backend/src/modules/search/domain/assistant.ts",
+      "apps/mobile/test/parity_screens_test.dart",
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart",
+      "apps/customer-web/src/lib/destination-visuals.ts",
+      "apps/customer-web/src/app/destinations/[slug]/page.tsx",
+      "apps/customer-web/src/app/destinations/(list)/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/international-trips.png",
+    "bytes": 572872,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/international-packages-v2.png",
+    "bytes": 685379,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/indian-packages-v2.png",
+    "bytes": 570565,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/india.webp",
+    "bytes": 506558,
+    "hits": [],
+    "short": [
+      "backend/prisma/seed-cruises.ts",
+      "backend/src/modules/club/domain/club.spec.ts",
+      "backend/prisma/migrations/20261102000200_club_membership/migration.sql",
+      "backend/src/modules/search/application/home.service.ts",
+      "backend/src/modules/catalogue/application/catalogue-facade.service.ts",
+      "apps/mobile/test/screens_smoke_test.dart",
+      "apps/mobile/test/home_parity_test.dart",
+      "apps/mobile/test/cruise_search_test.dart",
+      "apps/mobile/test/club_test.dart",
+      "apps/mobile/lib/features/services/enquiry_screen.dart",
+      "apps/mobile/lib/features/home/home_feed.dart",
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart",
+      "apps/mobile/lib/features/destinations/destination_regions.dart",
+      "apps/mobile/lib/features/cruise_sailings/sailing_models.dart",
+      "apps/mobile/lib/features/club/club_screens.dart",
+      "apps/mobile/lib/features/club/club_data.dart",
+      "apps/mobile/lib/core/services_catalog.dart",
+      "apps/customer-web/src/lib/services.ts",
+      "apps/customer-web/src/lib/destination-visuals.ts",
+      "apps/customer-web/src/lib/club.ts",
+      "apps/customer-web/src/components/search/cruise-explorer.tsx",
+      "apps/customer-web/src/components/navbar/mega-menu.tsx",
+      "apps/customer-web/src/components/navbar/holidays-menu.tsx",
+      "apps/customer-web/src/components/common/service-enquiry.tsx",
+      "apps/customer-web/src/components/club/club-sections.tsx",
+      "apps/customer-web/src/app/destinations/[slug]/page.tsx",
+      "apps/customer-web/src/app/destinations/(list)/page.tsx",
+      "apps/customer-web/src/app/cruise-sailings/feed.ts",
+      "apps/customer-web/src/app/cruise-sailings/(list)/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/hotel.webp",
+    "bytes": 345480,
+    "hits": [],
+    "short": [
+      "backend/src/modules/supplier-adapters/infrastructure/supplier-registry.ts",
+      "backend/src/modules/supplier-adapters/application/reservation.service.ts",
+      "backend/src/modules/supplier-adapters/application/hotel.service.ts",
+      "backend/src/modules/promos/domain/slide.ts",
+      "apps/mobile/lib/features/services/callback_screen.dart",
+      "apps/mobile/lib/features/promo/promo_popup.dart",
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart",
+      "apps/mobile/lib/features/explore/explore_screen.dart",
+      "apps/customer-web/src/types/home.ts",
+      "apps/customer-web/src/components/promo/promo-popup.test.tsx",
+      "apps/admin-portal/src/components/promo/promo-preview.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/holiday-packages.png",
+    "bytes": 548515,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/global.webp",
+    "bytes": 369740,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/flight.webp",
+    "bytes": 246384,
+    "hits": [],
+    "short": [
+      "backend/src/modules/supplier-adapters/infrastructure/supplier-registry.ts",
+      "backend/src/modules/crm/domain/dedupe.ts",
+      "backend/src/modules/supplier-adapters/application/reservation.service.ts",
+      "backend/src/modules/supplier-adapters/application/flight.service.ts",
+      "backend/src/modules/promos/domain/slide.ts",
+      "backend/src/modules/promos/application/promos.service.spec.ts",
+      "apps/mobile/test/promo_loader_test.dart",
+      "apps/mobile/test/booking_enquiry_test.dart",
+      "apps/mobile/lib/features/promo/promo_popup.dart",
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart",
+      "apps/mobile/lib/features/flights/flights_screen.dart",
+      "apps/mobile/lib/features/explore/trip_details.dart",
+      "apps/customer-web/src/types/home.ts",
+      "apps/customer-web/src/components/promo/promo-popup.test.tsx",
+      "apps/customer-web/src/components/common/flight-search.tsx",
+      "apps/admin-portal/src/components/promo/promo-preview.tsx",
+      "apps/admin-portal/src/app/(portal)/promo-popups/page.tsx",
+      "apps/admin-portal/src/app/(portal)/promo-popups/page.test.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/festive-specials.png",
+    "bytes": 635403,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/experience-v2.png",
+    "bytes": 679171,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/destinations-v2.png",
+    "bytes": 668613,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/cruise.webp",
+    "bytes": 475486,
+    "hits": [],
+    "short": [
+      "backend/src/testing/demo-server.ts",
+      "backend/scripts/short-break-usd.json",
+      "backend/scripts/long-break-usd.json",
+      "apps/partner-portal/src/app/(portal)/listings/page.tsx",
+      "backend/src/modules/search/domain/search.types.ts",
+      "backend/src/modules/search/application/indexer.service.ts",
+      "backend/src/modules/catalogue/domain/entities.ts",
+      "backend/src/modules/catalogue/domain/entities.spec.ts",
+      "backend/src/modules/catalogue/application/catalogue-read.service.ts",
+      "backend/src/modules/catalogue/application/catalogue-facade.service.ts",
+      "backend/src/modules/catalogue/application/catalogue-admin.service.ts",
+      "backend/src/modules/promos/domain/slide.ts",
+      "apps/mobile/tool/theme_preview_test.dart",
+      "apps/mobile/test/screens_smoke_test.dart",
+      "apps/mobile/test/product_page_test.dart",
+      "apps/mobile/test/gaps_test.dart",
+      "apps/mobile/test/explore_filters_test.dart",
+      "apps/mobile/test/cruise_search_test.dart",
+      "apps/mobile/test/cruise_sailings_test.dart",
+      "apps/mobile/test/core_test.dart",
+      "apps/mobile/test/booking_panel_test.dart",
+      "apps/mobile/test/booking_enquiry_test.dart",
+      "apps/mobile/lib/shared/scenery.dart",
+      "apps/mobile/lib/shared/cards.dart",
+      "apps/mobile/lib/services/site_services.dart",
+      "apps/mobile/lib/services/share.dart",
+      "apps/mobile/lib/services/catalogue.dart",
+      "apps/mobile/lib/features/services/callback_screen.dart",
+      "backend/src/modules/partner/domain/rules.ts",
+      "apps/mobile/lib/features/promo/promo_popup.dart",
+      "backend/src/modules/offers/presentation/offers.controller.ts",
+      "backend/src/modules/offers/presentation/dto/offers.dto.ts",
+      "apps/mobile/lib/features/offers/offers_blog_screens.dart",
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart",
+      "backend/src/modules/offers/application/offers.service.ts",
+      "backend/src/modules/offers/application/offers-admin.service.ts",
+      "backend/src/modules/offers/application/offers-admin.service.spec.ts",
+      "apps/mobile/lib/features/explore/trip_details.dart",
+      "apps/mobile/lib/features/explore/explore_screen.dart",
+      "apps/mobile/lib/features/explore/explore_filters_sheet.dart",
+      "apps/mobile/lib/features/detail/product_screen.dart",
+      "apps/mobile/lib/features/detail/detail_sections.dart",
+      "apps/mobile/lib/features/detail/destination_screen.dart",
+      "apps/mobile/lib/features/cruise_sailings/sailing_search_screen.dart",
+      "apps/mobile/lib/features/cruise_sailings/sailing_providers.dart",
+      "apps/mobile/lib/features/cruise_sailings/sailing_models.dart",
+      "apps/mobile/lib/features/cruise_sailings/sailing_booking_panel.dart",
+      "apps/mobile/lib/features/cruise_sailings/cruise_results_screen.dart",
+      "apps/mobile/lib/features/booking/book_screen.dart",
+      "apps/mobile/lib/core/links.dart",
+      "backend/src/modules/customiser/domain/customisation.spec.ts",
+      "apps/customer-web/src/types/home.ts",
+      "apps/customer-web/src/types/api.ts",
+      "apps/customer-web/src/components/search/cruise-explorer.tsx",
+      "apps/customer-web/src/components/offers/offers-explorer.tsx",
+      "apps/customer-web/src/components/offers/deal-card.tsx",
+      "apps/customer-web/src/components/navbar/header-search.tsx",
+      "apps/customer-web/src/components/experiences/trek-aware-loading.tsx",
+      "apps/admin-portal/src/lib/cms.ts",
+      "apps/customer-web/src/components/common/home-search.tsx",
+      "apps/customer-web/src/components/common/category-loader.tsx",
+      "apps/customer-web/src/app/search/search-loading.tsx",
+      "apps/customer-web/src/app/search/page.tsx",
+      "apps/admin-portal/src/components/promo/promo-preview.tsx",
+      "apps/admin-portal/src/components/leads/quote-builder.tsx",
+      "apps/customer-web/src/app/cruises/[slug]/page.tsx",
+      "apps/customer-web/src/app/cruise-sailings/cruise-results.tsx",
+      "apps/customer-web/src/app/cruise-sailings/(list)/page.tsx",
+      "apps/admin-portal/src/app/(portal)/package-offers/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/coast.webp",
+    "bytes": 111792,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/shared/scenery.dart",
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/club-banner.png",
+    "bytes": 578243,
+    "hits": [
+      "apps/mobile/lib/features/home/home_explore_plan.dart"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/car.webp",
+    "bytes": 369490,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/camp.webp",
+    "bytes": 38602,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/explore-plan/alps.webp",
+    "bytes": 166362,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/shared/scenery.dart",
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+    "bytes": 12467,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+    "bytes": 7903,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
+    "bytes": 3976,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/images/categories/self_drive.png",
+    "bytes": 381557,
+    "hits": [],
+    "short": [
+      "backend/src/modules/site-access/domain/services.ts",
+      "backend/prisma/migrations/20261102000100_site_access/migration.sql",
+      "apps/mobile/test/road_trip_test.dart",
+      "apps/mobile/lib/services/site_services.dart",
+      "apps/mobile/lib/features/services/services_screen.dart",
+      "apps/customer-web/src/lib/service-routes.ts"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/categories/offers.png",
+    "bytes": 349450,
+    "hits": [],
+    "short": [
+      "backend/src/modules/supplier-adapters/presentation/supplier.controller.ts",
+      "backend/src/modules/site-access/domain/services.ts",
+      "backend/prisma/migrations/20261102000100_site_access/migration.sql",
+      "apps/mobile/test/screens_smoke_test.dart",
+      "apps/mobile/test/commerce_parity_test.dart",
+      "apps/mobile/test/club_test.dart",
+      "apps/mobile/lib/services/site_services.dart",
+      "apps/mobile/lib/features/services/services_screen.dart",
+      "backend/src/modules/offers/presentation/offers.controller.ts",
+      "backend/openapi/openapi.json",
+      "apps/mobile/lib/features/offers/offers_blog_screens.dart",
+      "apps/mobile/lib/features/flights/hotels_screen.dart",
+      "apps/mobile/lib/features/flights/flights_screen.dart",
+      "apps/mobile/lib/features/club/club_kit.dart",
+      "apps/mobile/lib/features/club/club_data.dart",
+      "apps/mobile/lib/core/links.dart",
+      "apps/customer-web/src/lib/service-routes.ts",
+      "apps/customer-web/src/lib/club.ts",
+      "apps/admin-portal/src/lib/site-access.ts",
+      "apps/customer-web/src/app/offers/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/categories/hotels.png",
+    "bytes": 423418,
+    "hits": [],
+    "short": [
+      "docs/razorpay/README.md",
+      "backend/src/modules/site-access/domain/services.ts",
+      "backend/prisma/migrations/20261102000100_site_access/migration.sql",
+      "backend/prisma/migrations/20261029000200_razorpay_payment_links/migration.sql",
+      "apps/mobile/test/road_trip_test.dart",
+      "apps/mobile/test/commerce_parity_test.dart",
+      "backend/src/config/commerce.ts",
+      "backend/src/config/commerce.spec.ts",
+      "apps/mobile/lib/shared/cards.dart",
+      "apps/mobile/lib/services/site_services.dart",
+      "apps/mobile/lib/services/share.dart",
+      "apps/mobile/lib/services/commerce.dart",
+      "apps/mobile/lib/features/services/services_screen.dart",
+      "apps/mobile/lib/features/home/home_search.dart",
+      "apps/mobile/lib/features/flights/hotels_screen.dart",
+      "apps/mobile/lib/features/explore/explore_screen.dart",
+      "apps/mobile/lib/features/booking/stay_rooms.dart",
+      "backend/src/modules/loyalty/domain/rules.ts",
+      "apps/mobile/lib/core/links.dart",
+      "apps/customer-web/src/lib/service-routes.ts",
+      "apps/customer-web/src/lib/commerce.ts",
+      "apps/customer-web/src/components/ui/search-hero.tsx",
+      "apps/customer-web/src/components/ui/journey-loader.tsx",
+      "apps/customer-web/src/components/search/cards.tsx",
+      "apps/admin-portal/src/lib/site-access.ts",
+      "apps/customer-web/src/components/common/hotel-search.tsx",
+      "apps/customer-web/src/components/common/home-search.tsx",
+      "apps/customer-web/src/app/hotels/[slug]/page.tsx",
+      "apps/customer-web/src/app/hotels/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/categories/flights.png",
+    "bytes": 346047,
+    "hits": [],
+    "short": [
+      "docs/razorpay/README.md",
+      "backend/src/modules/site-access/domain/services.ts",
+      "backend/prisma/migrations/20261102000100_site_access/migration.sql",
+      "backend/prisma/migrations/20261029000200_razorpay_payment_links/migration.sql",
+      "apps/mobile/test/road_trip_test.dart",
+      "apps/mobile/test/commerce_parity_test.dart",
+      "backend/src/config/commerce.ts",
+      "backend/src/config/commerce.spec.ts",
+      "apps/mobile/lib/services/site_services.dart",
+      "apps/mobile/lib/services/commerce.dart",
+      "apps/mobile/lib/features/services/services_screen.dart",
+      "apps/mobile/lib/features/home/home_search.dart",
+      "apps/mobile/lib/features/flights/flights_screen.dart",
+      "backend/src/modules/loyalty/fly-points.int-spec.ts",
+      "backend/src/modules/loyalty/domain/rules.ts",
+      "apps/mobile/lib/core/links.dart",
+      "apps/customer-web/src/lib/service-routes.ts",
+      "apps/customer-web/src/lib/commerce.ts",
+      "apps/customer-web/src/components/ui/search-hero.tsx",
+      "apps/customer-web/src/components/ui/journey-loader.tsx",
+      "apps/customer-web/src/components/common/home-search.tsx",
+      "apps/customer-web/src/components/common/flight-search.tsx",
+      "apps/customer-web/src/components/common/checkout.tsx",
+      "apps/customer-web/src/app/flights/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/categories/cruises.png",
+    "bytes": 426042,
+    "hits": [],
+    "short": [
+      "docs/razorpay/README.md",
+      "docs/plans/dev3-opensearch-checklist.md",
+      "backend/scripts/seed-all.sh",
+      "backend/src/modules/site-access/domain/services.ts",
+      "backend/prisma/migrations/20261102000100_site_access/migration.sql",
+      "backend/src/modules/catalogue/application/catalogue-read.service.ts",
+      "backend/prisma/migrations/20261029000200_razorpay_payment_links/migration.sql",
+      "backend/prisma/migrations/20261027000300_experience_cruise_offers/migration.sql",
+      "apps/mobile/test/road_trip_test.dart",
+      "apps/mobile/test/commerce_parity_test.dart",
+      "apps/mobile/test/booking_panel_test.dart",
+      "backend/src/config/commerce.ts",
+      "backend/src/config/commerce.spec.ts",
+      "apps/mobile/lib/services/site_services.dart",
+      "apps/mobile/lib/services/share.dart",
+      "apps/mobile/lib/services/commerce.dart",
+      "apps/mobile/lib/services/catalogue.dart",
+      "backend/prisma/migrations/20261010000000_content_gallery/migration.sql",
+      "apps/mobile/lib/features/services/services_screen.dart",
+      "backend/prisma/migrations/20261007000000_cruises/migration.sql",
+      "apps/mobile/lib/features/home/home_search.dart",
+      "backend/src/modules/offers/application/offers.service.ts",
+      "apps/mobile/lib/features/explore/trip_details.dart",
+      "apps/mobile/lib/features/explore/explore_screen.dart",
+      "apps/mobile/lib/features/detail/destination_screen.dart",
+      "backend/src/modules/loyalty/domain/rules.ts",
+      "apps/mobile/lib/core/links.dart",
+      "apps/customer-web/src/lib/service-routes.ts",
+      "apps/customer-web/src/lib/commerce.ts",
+      "apps/customer-web/src/components/ui/search-hero.tsx",
+      "apps/customer-web/src/components/search/cruise-explorer.tsx",
+      "apps/customer-web/src/components/search/cards.tsx",
+      "apps/admin-portal/src/lib/site-access.ts",
+      "apps/admin-portal/src/lib/cms.ts",
+      "apps/customer-web/src/components/common/home-search.tsx",
+      "apps/admin-portal/src/components/catalogue/editor.tsx",
+      "apps/customer-web/src/app/cruise-sailings/cruise-results.tsx",
+      "apps/admin-portal/src/app/(portal)/catalogue/[type]/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/categories/club_membership.png",
+    "bytes": 359181,
+    "hits": [],
+    "short": [
+      "backend/src/modules/club/application/club.service.ts",
+      "apps/mobile/lib/features/services/services_screen.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/categories/cabs.png",
+    "bytes": 389969,
+    "hits": [],
+    "short": [
+      "backend/src/modules/site-access/domain/services.ts",
+      "backend/prisma/migrations/20261102000100_site_access/migration.sql",
+      "apps/mobile/test/road_trip_test.dart",
+      "apps/mobile/lib/services/site_services.dart",
+      "apps/mobile/lib/features/services/services_screen.dart",
+      "backend/src/modules/loyalty/domain/rules.ts",
+      "apps/customer-web/src/lib/service-routes.ts"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/categories/buses.png",
+    "bytes": 402059,
+    "hits": [],
+    "short": [
+      "apps/mobile/lib/features/services/services_screen.dart",
+      "apps/customer-web/src/components/ui/journey-loader.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/bandaje-falls.jpg",
+    "bytes": 145452,
+    "hits": [
+      "apps/mobile/lib/features/explore/featured_treks.dart"
+    ],
+    "short": [
+      "apps/customer-web/src/components/search/experience-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/mobile/assets/images/anytymfly-logo-480.png",
+    "bytes": 160011,
+    "hits": [
+      "apps/partner-portal/src/components/ui/logo.tsx",
+      "apps/mobile/lib/shared/brand_loader.dart",
+      "apps/mobile/lib/features/promo/promo_popup.dart",
+      "apps/mobile/lib/features/home/home_header.dart",
+      "apps/admin-portal/src/components/ui/logo.tsx",
+      "apps/admin-portal/src/components/shell/shell.tsx",
+      "apps/admin-portal/src/components/promo/promo-preview.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/icon/splash_logo.png",
+    "bytes": 13181,
+    "hits": [
+      "apps/mobile/tool/make_icon_test.dart",
+      "apps/mobile/pubspec.yaml"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/LaunchBackground.imageset/background.png",
+    "bytes": 69,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/LaunchBackground.imageset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/icon/icon_foreground.png",
+    "bytes": 11261,
+    "hits": [
+      "apps/mobile/tool/make_icon_test.dart",
+      "apps/mobile/pubspec.yaml"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/assets/icon/icon.png",
+    "bytes": 351142,
+    "hits": [
+      "apps/mobile/web/index.html",
+      "apps/mobile/tool/make_icon_test.dart",
+      "apps/mobile/pubspec.yaml"
+    ],
+    "short": [
+      "apps/mobile/web/index.html",
+      "apps/mobile/test/promo_loader_test.dart",
+      "apps/mobile/lib/features/promo/promo_popup.dart"
+    ]
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "bytes": 11161,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-night-xhdpi/android12splash.png",
+    "bytes": 7903,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+    "bytes": 7895,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-night-mdpi/android12splash.png",
+    "bytes": 3976,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png",
+    "bytes": 8879,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png",
+    "bytes": 8307,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png",
+    "bytes": 2385,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-72x72@2x.png",
+    "bytes": 6918,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-72x72@1x.png",
+    "bytes": 2324,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png",
+    "bytes": 10076,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png",
+    "bytes": 5400,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-57x57@2x.png",
+    "bytes": 4437,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-57x57@1x.png",
+    "bytes": 1604,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-50x50@2x.png",
+    "bytes": 3854,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-50x50@1x.png",
+    "bytes": 1445,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png",
+    "bytes": 5400,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png",
+    "bytes": 2767,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png",
+    "bytes": 1091,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png",
+    "bytes": 3242,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png",
+    "bytes": 1785,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png",
+    "bytes": 748,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png",
+    "bytes": 1861,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png",
+    "bytes": 1091,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png",
+    "bytes": 492,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+    "bytes": 273310,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+    "bytes": 3913,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-night-hdpi/android12splash.png",
+    "bytes": 6340,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/s3.png",
+    "bytes": 165542,
+    "hits": [],
+    "short": [
+      "apps/mobile/test/screens_smoke_test.dart",
+      "backend/src/common/storage/storage.module.spec.ts"
+    ]
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+    "bytes": 1443,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-mdpi/splash.png",
+    "bytes": 3976,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-mdpi/ic_launcher_foreground.png",
+    "bytes": 1613,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-mdpi/android12splash.png",
+    "bytes": 3976,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+    "bytes": 2924,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-hdpi/splash.png",
+    "bytes": 6340,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-hdpi/ic_launcher_foreground.png",
+    "bytes": 2567,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-hdpi/android12splash.png",
+    "bytes": 6340,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable/background.png",
+    "bytes": 69,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/LaunchBackground.imageset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-xxxhdpi/splash.png",
+    "bytes": 16194,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png",
+    "bytes": 5977,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-xxxhdpi/android12splash.png",
+    "bytes": 16194,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-xxhdpi/splash.png",
+    "bytes": 12467,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-xxhdpi/ic_launcher_foreground.png",
+    "bytes": 4458,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-xxhdpi/android12splash.png",
+    "bytes": 12467,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/self-drive-journey-banner.webp",
+    "bytes": 369490,
+    "hits": [
+      "apps/customer-web/src/components/common/self-drive-dashboard.css"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/logo.jpg",
+    "bytes": 92094,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/kumara-parvatha.jpg",
+    "bytes": 73886,
+    "hits": [
+      "apps/mobile/test/treks_test.dart",
+      "apps/mobile/lib/features/explore/featured_treks.dart",
+      "apps/mobile/lib/features/detail/kumara_trek.dart"
+    ],
+    "short": [
+      "apps/mobile/test/remaining_gaps_test.dart"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/kumara-parvatha-user.jpg",
+    "bytes": 744966,
+    "hits": [
+      "apps/customer-web/src/components/experiences/kumara-trek-detail.tsx"
+    ],
+    "short": [
+      "apps/customer-web/src/components/search/experience-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/kudremukha.jpg",
+    "bytes": 139180,
+    "hits": [
+      "apps/mobile/test/treks_test.dart",
+      "apps/mobile/lib/features/explore/featured_treks.dart"
+    ],
+    "short": [
+      "apps/customer-web/src/components/search/experience-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/india-western-ghats.webp",
+    "bytes": 359004,
+    "hits": [
+      "apps/customer-web/src/lib/destination-visuals.ts"
+    ],
+    "short": [
+      "apps/customer-web/src/components/destinations/india-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/india-western-ghats.png",
+    "bytes": 2613554,
+    "hits": [
+      "backend/src/testing/demo-photos.ts"
+    ],
+    "short": [
+      "apps/customer-web/src/components/destinations/india-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/india-sikkim.webp",
+    "bytes": 492134,
+    "hits": [
+      "apps/customer-web/src/lib/destination-visuals.ts"
+    ],
+    "short": [
+      "apps/customer-web/src/components/destinations/india-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/india-sikkim.png",
+    "bytes": 3066101,
+    "hits": [],
+    "short": [
+      "apps/customer-web/src/components/destinations/india-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/india-himachal.webp",
+    "bytes": 645552,
+    "hits": [
+      "apps/customer-web/src/lib/destination-visuals.ts"
+    ],
+    "short": [
+      "apps/customer-web/src/components/destinations/india-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/india-himachal.png",
+    "bytes": 3644703,
+    "hits": [],
+    "short": [
+      "apps/customer-web/src/components/destinations/india-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/india-goa.webp",
+    "bytes": 343736,
+    "hits": [
+      "apps/customer-web/src/lib/destination-visuals.ts"
+    ],
+    "short": [
+      "apps/customer-web/src/components/destinations/india-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/india-goa.png",
+    "bytes": 2572197,
+    "hits": [
+      "backend/src/testing/demo-photos.ts"
+    ],
+    "short": [
+      "apps/customer-web/src/components/destinations/india-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/india-explore-hero.webp",
+    "bytes": 291872,
+    "hits": [
+      "apps/customer-web/src/lib/destination-visuals.ts"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/india-explore-hero.png",
+    "bytes": 2286584,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/hotels-hero.webp",
+    "bytes": 345480,
+    "hits": [
+      "apps/customer-web/src/components/common/media.test.ts",
+      "apps/customer-web/src/components/common/hotel-dashboard.css"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/hotels-hero.png",
+    "bytes": 2454084,
+    "hits": [
+      "apps/customer-web/src/components/common/hotel-result-card.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-xhdpi/splash.png",
+    "bytes": 7903,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-xhdpi/ic_launcher_foreground.png",
+    "bytes": 3096,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-xhdpi/android12splash.png",
+    "bytes": 7903,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-v21/background.png",
+    "bytes": 69,
+    "hits": [
+      "apps/mobile/ios/Runner/Assets.xcassets/LaunchBackground.imageset/Contents.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-night-xxxhdpi/android12splash.png",
+    "bytes": 16194,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/mobile/android/app/src/main/res/drawable-night-xxhdpi/android12splash.png",
+    "bytes": 12467,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/destinations-international.webp",
+    "bytes": 369740,
+    "hits": [
+      "apps/customer-web/src/lib/destination-visuals.ts",
+      "apps/customer-web/src/components/offers/offers.css"
+    ],
+    "short": [
+      "apps/customer-web/src/components/destinations/india-explorer.css",
+      "apps/customer-web/src/app/destinations/(list)/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/destinations-international.png",
+    "bytes": 2547503,
+    "hits": [],
+    "short": [
+      "apps/customer-web/src/components/destinations/india-explorer.css",
+      "apps/customer-web/src/app/destinations/(list)/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/destinations-india.webp",
+    "bytes": 506558,
+    "hits": [],
+    "short": [
+      "apps/customer-web/src/app/destinations/(list)/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/destinations-india.png",
+    "bytes": 3047160,
+    "hits": [
+      "backend/src/testing/demo-photos.ts"
+    ],
+    "short": [
+      "apps/customer-web/src/app/destinations/(list)/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/destinations-hero.webp",
+    "bytes": 278284,
+    "hits": [
+      "apps/customer-web/src/components/destinations/destinations-dashboard.css"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/destinations-hero.png",
+    "bytes": 2340984,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/cruises-hero.webp",
+    "bytes": 475486,
+    "hits": [
+      "apps/customer-web/src/components/common/cruise-detail.css",
+      "apps/customer-web/src/components/common/cruise-dashboard.css"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/cruises-hero.png",
+    "bytes": 2932653,
+    "hits": [
+      "apps/customer-web/src/components/search/cruise-explorer.tsx",
+      "apps/customer-web/src/app/cruises/[slug]/page.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/checkout-palms.jpg",
+    "bytes": 660084,
+    "hits": [
+      "apps/customer-web/src/components/common/payment-dashboard.css",
+      "apps/customer-web/src/components/common/booking-confirmation.css",
+      "apps/customer-web/src/app/globals.css"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/cab-journey-banner.webp",
+    "bytes": 351762,
+    "hits": [
+      "apps/customer-web/src/components/common/cab-dashboard.css"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/bus-journey-banner.webp",
+    "bytes": 289284,
+    "hits": [
+      "apps/customer-web/src/components/common/bus-dashboard.css"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/booking-confirmed.svg",
+    "bytes": 3890,
+    "hits": [
+      "apps/customer-web/src/components/common/payment-result.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/bandaje-falls.jpg",
+    "bytes": 145452,
+    "hits": [
+      "apps/mobile/lib/features/explore/featured_treks.dart"
+    ],
+    "short": [
+      "apps/customer-web/src/components/search/experience-explorer.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/bali-temple-reference-banner.webp",
+    "bytes": 313648,
+    "hits": [
+      "apps/customer-web/src/components/common/package-presentation.tsx",
+      "apps/customer-web/src/components/common/package-presentation.test.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/anytymfly-logo.png",
+    "bytes": 977020,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/anytymfly-logo-960.png",
+    "bytes": 504654,
+    "hits": [
+      "apps/partner-portal/src/components/ui/logo.tsx",
+      "apps/admin-portal/src/components/ui/logo.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/anytymfly-logo-480.png",
+    "bytes": 160011,
+    "hits": [
+      "apps/partner-portal/src/components/ui/logo.tsx",
+      "apps/mobile/lib/shared/brand_loader.dart",
+      "apps/mobile/lib/features/promo/promo_popup.dart",
+      "apps/mobile/lib/features/home/home_header.dart",
+      "apps/admin-portal/src/components/ui/logo.tsx",
+      "apps/admin-portal/src/components/shell/shell.tsx",
+      "apps/admin-portal/src/components/promo/promo-preview.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/anytymfly-logo-384.webp",
+    "bytes": 31512,
+    "hits": [
+      "apps/customer-web/src/components/ui/logo.tsx",
+      "apps/customer-web/src/components/common/brand-loader.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/anytymfly-logo-192.webp",
+    "bytes": 13070,
+    "hits": [
+      "apps/customer-web/src/components/ui/logo.tsx",
+      "apps/customer-web/src/components/common/brand-loader.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/thailand-3.webp",
+    "bytes": 238938,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/thailand-2.webp",
+    "bytes": 536378,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/thailand-1.webp",
+    "bytes": 125906,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/switzerland-3.webp",
+    "bytes": 224204,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/switzerland-2.webp",
+    "bytes": 202080,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/switzerland-1.webp",
+    "bytes": 166362,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/singapore-3.webp",
+    "bytes": 88806,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/singapore-2.webp",
+    "bytes": 223936,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/singapore-1.webp",
+    "bytes": 254420,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/maldives-3.webp",
+    "bytes": 38594,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/maldives-2.webp",
+    "bytes": 51434,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/maldives-1.webp",
+    "bytes": 76396,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/kerala-3.webp",
+    "bytes": 182900,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/kerala-2.webp",
+    "bytes": 199626,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/kerala-1.webp",
+    "bytes": 71978,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json",
+      "apps/customer-web/src/components/common/media.test.ts"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/goa-3.webp",
+    "bytes": 39948,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": [
+      "backend/src/modules/catalogue/domain/page-blocks.spec.ts"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/goa-2.webp",
+    "bytes": 147694,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": [
+      "backend/src/modules/catalogue/domain/page-blocks.spec.ts"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/goa-1.webp",
+    "bytes": 138022,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/dubai-3.webp",
+    "bytes": 133042,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/dubai-2.webp",
+    "bytes": 48204,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/dubai-1.webp",
+    "bytes": 190936,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/bali-v2-3.webp",
+    "bytes": 41584,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/bali-v2-2.webp",
+    "bytes": 33324,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/bali-v2-1.webp",
+    "bytes": 216366,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/bali-reference-6.webp",
+    "bytes": 95774,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/bali-reference-5.webp",
+    "bytes": 99776,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/bali-reference-4.webp",
+    "bytes": 134114,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/bali-reference-3.webp",
+    "bytes": 127550,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/bali-reference-2.webp",
+    "bytes": 105762,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/bali-reference-1.webp",
+    "bytes": 90944,
+    "hits": [
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/public/images/holidays/credits.json"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/bali-3.webp",
+    "bytes": 291780,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/bali-2.webp",
+    "bytes": 161148,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holidays/bali-1.webp",
+    "bytes": 183414,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-tropical-banner.webp",
+    "bytes": 334766,
+    "hits": [
+      "apps/customer-web/src/components/offers/deal-card.tsx",
+      "apps/customer-web/src/app/club-membership/plans/[slug]/page.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-scenic-banner.webp",
+    "bytes": 430560,
+    "hits": [
+      "apps/customer-web/src/components/search/holiday-explorer.css",
+      "apps/customer-web/src/app/club-membership/page.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-getaway-banner.webp",
+    "bytes": 388670,
+    "hits": [
+      "apps/customer-web/src/components/search/holiday-explorer.css"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-explorer-banner.jpg",
+    "bytes": 204493,
+    "hits": [
+      "apps/customer-web/src/components/common/payment-dashboard.css",
+      "apps/customer-web/src/components/common/holiday-booking.css"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/thailand.webp",
+    "bytes": 62480,
+    "hits": [],
+    "short": [
+      "backend/src/testing/demo-seed-home.ts",
+      "backend/scripts/short-break-usd.json",
+      "backend/scripts/seed-menu-holidays.mjs",
+      "backend/scripts/honeymoon-usd.json",
+      "backend/scripts/holiday-pages.mjs",
+      "backend/scripts/destination-images.json",
+      "backend/src/modules/club/domain/club.spec.ts",
+      "backend/prisma/migrations/20261102000200_club_membership/migration.sql",
+      "apps/mobile/test/events_callback_test.dart",
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/src/components/offers/deal-card.tsx",
+      "apps/customer-web/public/images/holidays/credits.json",
+      "apps/customer-web/public/images/holiday-banners/credits.json",
+      "apps/customer-web/src/components/common/package-presentation.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/thailand-hq.webp",
+    "bytes": 479742,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/switzerland.webp",
+    "bytes": 82058,
+    "hits": [],
+    "short": [
+      "backend/src/testing/demo-seed-home.ts",
+      "backend/scripts/seed-menu-holidays.mjs",
+      "backend/scripts/long-break-usd.json",
+      "backend/scripts/honeymoon-usd.json",
+      "backend/scripts/holiday-pages.mjs",
+      "backend/scripts/destination-images.json",
+      "apps/mobile/lib/shared/scenery.dart",
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/src/components/offers/deal-card.tsx",
+      "apps/customer-web/public/images/holidays/credits.json",
+      "apps/customer-web/public/images/holiday-banners/credits.json",
+      "apps/customer-web/src/components/common/package-presentation.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/switzerland-hq.webp",
+    "bytes": 722906,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/singapore.webp",
+    "bytes": 66464,
+    "hits": [],
+    "short": [
+      "backend/src/testing/demo-seed-home.ts",
+      "backend/scripts/short-break-usd.json",
+      "backend/scripts/seed-menu-holidays.mjs",
+      "backend/scripts/honeymoon-usd.json",
+      "backend/scripts/holiday-pages.mjs",
+      "backend/scripts/destination-images.json",
+      "backend/prisma/migrations/20261102000200_club_membership/migration.sql",
+      "apps/mobile/lib/shared/scenery.dart",
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/src/components/offers/deal-card.tsx",
+      "apps/customer-web/public/images/holidays/credits.json",
+      "apps/customer-web/public/images/holiday-banners/credits.json",
+      "apps/customer-web/src/components/common/package-presentation.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/singapore-hq.webp",
+    "bytes": 488462,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/maldives.webp",
+    "bytes": 62764,
+    "hits": [],
+    "short": [
+      "backend/src/testing/demo-seed-home.ts",
+      "backend/scripts/short-break-usd.json",
+      "backend/scripts/seed-menu-holidays.mjs",
+      "backend/scripts/honeymoon-usd.json",
+      "backend/scripts/holiday-pages.mjs",
+      "backend/scripts/destination-images.json",
+      "backend/src/modules/search/domain/assistant.spec.ts",
+      "backend/prisma/migrations/20261102000200_club_membership/migration.sql",
+      "apps/mobile/lib/shared/scenery.dart",
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/src/lib/destination-visuals.ts",
+      "apps/customer-web/src/components/offers/deal-card.tsx",
+      "apps/customer-web/public/images/holidays/credits.json",
+      "apps/customer-web/public/images/holiday-banners/credits.json",
+      "apps/customer-web/src/components/common/package-presentation.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/maldives-hq.webp",
+    "bytes": 593558,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/kerala.webp",
+    "bytes": 64966,
+    "hits": [],
+    "short": [
+      "backend/src/testing/demo-server.ts",
+      "backend/src/testing/demo-seed-home.ts",
+      "backend/scripts/seed-menu-holidays.mjs",
+      "backend/scripts/popular-destinations-inr.json",
+      "backend/scripts/honeymoon-inr.json",
+      "backend/scripts/holiday-pages.mjs",
+      "backend/scripts/family-inr.json",
+      "backend/scripts/destination-images.json",
+      "backend/prisma/seed-experiences-india.ts",
+      "backend/src/modules/search/domain/assistant.spec.ts",
+      "apps/mobile/tool/theme_preview_test.dart",
+      "apps/mobile/test/screens_smoke_test.dart",
+      "apps/mobile/test/parity_test.dart",
+      "apps/mobile/test/parity_screens_test.dart",
+      "apps/mobile/lib/shared/scenery.dart",
+      "apps/mobile/lib/features/home/home_reference_sections.dart",
+      "apps/mobile/lib/features/home/explore_plan_carousel.dart",
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/src/components/offers/deal-card.tsx",
+      "apps/customer-web/public/images/holidays/credits.json",
+      "apps/customer-web/public/images/holiday-banners/credits.json",
+      "apps/customer-web/src/components/common/package-presentation.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/kerala-hq.webp",
+    "bytes": 598938,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/goa.webp",
+    "bytes": 60336,
+    "hits": [
+      "apps/customer-web/src/lib/destination-visuals.ts"
+    ],
+    "short": [
+      "backend/src/testing/demo-server.ts",
+      "backend/src/testing/demo-seed-home.ts",
+      "backend/src/testing/demo-seed-catalogue-media.ts",
+      "backend/src/modules/crm/domain/crm.spec.ts",
+      "backend/prisma/seed-experiences-india.ts",
+      "backend/src/modules/search/infrastructure/opensearch-query.spec.ts",
+      "backend/src/modules/search/infrastructure/engines.spec.ts",
+      "backend/src/modules/search/domain/search.spec.ts",
+      "backend/src/modules/search/domain/assistant.spec.ts",
+      "backend/src/modules/catalogue/domain/page-blocks.spec.ts",
+      "apps/mobile/tool/theme_preview_test.dart",
+      "apps/mobile/test/theme_switch_test.dart",
+      "apps/mobile/test/screens_smoke_test.dart",
+      "apps/mobile/test/product_page_test.dart",
+      "apps/mobile/test/parity_test.dart",
+      "apps/mobile/test/parity_screens_test.dart",
+      "apps/mobile/test/home_parity_test.dart",
+      "apps/mobile/test/gaps_test.dart",
+      "apps/mobile/test/features_test.dart",
+      "apps/mobile/test/explore_filters_test.dart",
+      "apps/mobile/test/cruise_search_test.dart",
+      "apps/mobile/test/commerce_parity_test.dart",
+      "apps/mobile/lib/shared/scenery.dart",
+      "apps/mobile/lib/features/home/trip_finder.dart",
+      "apps/mobile/lib/features/home/home_reference_sections.dart",
+      "apps/mobile/lib/features/destinations/destinations_screen.dart",
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/src/components/offers/deal-card.tsx",
+      "apps/customer-web/public/images/holidays/credits.json",
+      "apps/customer-web/src/components/home/trip-finder.tsx",
+      "apps/customer-web/public/images/holiday-banners/credits.json",
+      "apps/customer-web/src/components/destinations/india-explorer.tsx",
+      "apps/customer-web/src/components/common/package-presentation.tsx",
+      "apps/customer-web/src/components/common/package-presentation.test.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/goa-hq.webp",
+    "bytes": 569960,
+    "hits": [
+      "apps/customer-web/src/components/common/package-presentation.test.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/dubai.webp",
+    "bytes": 53554,
+    "hits": [],
+    "short": [
+      "backend/src/testing/demo-seed-home.ts",
+      "backend/scripts/short-break-usd.json",
+      "backend/scripts/seed-menu-holidays.mjs",
+      "backend/scripts/honeymoon-usd.json",
+      "backend/scripts/holiday-pages.mjs",
+      "backend/scripts/destination-images.json",
+      "apps/mobile/lib/shared/scenery.dart",
+      "apps/customer-web/src/lib/holiday-photos.json",
+      "apps/customer-web/src/components/offers/deal-card.tsx",
+      "apps/customer-web/public/images/holidays/credits.json",
+      "apps/customer-web/public/images/holiday-banners/credits.json",
+      "apps/customer-web/src/components/common/package-presentation.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/holiday-banners/dubai-hq.webp",
+    "bytes": 510782,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/flights-hero.jpg",
+    "bytes": 139451,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/flights-hero-v2.webp",
+    "bytes": 246384,
+    "hits": [
+      "apps/customer-web/src/components/common/flight-dashboard.css",
+      "apps/customer-web/src/components/common/flight-checkout.css"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/flights-hero-v2.png",
+    "bytes": 2166453,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/experiences-banner.webp",
+    "bytes": 387492,
+    "hits": [
+      "apps/customer-web/src/components/search/experience-explorer.css"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/experiences-banner.png",
+    "bytes": 2703945,
+    "hits": [
+      "backend/src/testing/demo-photos.ts"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/public/images/destinations-islands.webp",
+    "bytes": 478802,
+    "hits": [
+      "apps/customer-web/src/lib/destination-visuals.ts"
+    ],
+    "short": [
+      "apps/customer-web/src/components/destinations/india-explorer.css",
+      "apps/customer-web/src/app/destinations/(list)/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/customer-web/public/images/destinations-islands.png",
+    "bytes": 3007134,
+    "hits": [
+      "backend/src/testing/demo-photos.ts"
+    ],
+    "short": [
+      "apps/customer-web/src/components/destinations/india-explorer.css",
+      "apps/customer-web/src/app/destinations/(list)/page.tsx"
+    ]
+  },
+  {
+    "p": "apps/admin-portal/public/images/logo.jpg",
+    "bytes": 92094,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/admin-portal/public/images/demo-admin.jpg",
+    "bytes": 27932,
+    "hits": [],
+    "short": []
+  },
+  {
+    "p": "apps/admin-portal/public/images/dashboard-islands.png",
+    "bytes": 3007134,
+    "hits": [
+      "apps/admin-portal/src/app/login/page.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/admin-portal/public/images/anytymfly-logo-960.png",
+    "bytes": 504654,
+    "hits": [
+      "apps/partner-portal/src/components/ui/logo.tsx",
+      "apps/admin-portal/src/components/ui/logo.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/admin-portal/public/images/anytymfly-logo-480.png",
+    "bytes": 160011,
+    "hits": [
+      "apps/partner-portal/src/components/ui/logo.tsx",
+      "apps/mobile/lib/shared/brand_loader.dart",
+      "apps/mobile/lib/features/promo/promo_popup.dart",
+      "apps/mobile/lib/features/home/home_header.dart",
+      "apps/admin-portal/src/components/ui/logo.tsx",
+      "apps/admin-portal/src/components/shell/shell.tsx",
+      "apps/admin-portal/src/components/promo/promo-preview.tsx"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/admin-portal/src/app/icon.png",
+    "bytes": 76554,
+    "hits": [
+      "apps/mobile/web/index.html",
+      "apps/mobile/tool/make_icon_test.dart",
+      "apps/mobile/pubspec.yaml"
+    ],
+    "short": [
+      "apps/mobile/web/index.html",
+      "apps/mobile/test/promo_loader_test.dart",
+      "apps/mobile/lib/features/promo/promo_popup.dart"
+    ]
+  },
+  {
+    "p": "apps/admin-portal/src/app/favicon.ico",
+    "bytes": 9140,
+    "hits": [
+      "apps/admin-portal/src/proxy.ts"
+    ],
+    "short": []
+  },
+  {
+    "p": "apps/customer-web/src/app/icon.png",
+    "bytes": 76554,
+    "hits": [
+      "apps/mobile/web/index.html",
+      "apps/mobile/tool/make_icon_test.dart",
+      "apps/mobile/pubspec.yaml"
+    ],
+    "short": [
+      "apps/mobile/web/index.html",
+      "apps/mobile/test/promo_loader_test.dart",
+      "apps/mobile/lib/features/promo/promo_popup.dart"
+    ]
+  },
+  {
+    "p": "apps/customer-web/src/app/favicon.ico",
+    "bytes": 9140,
+    "hits": [
+      "apps/admin-portal/src/proxy.ts"
+    ],
+    "short": []
+  }
+]

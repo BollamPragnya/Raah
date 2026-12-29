@@ -1,0 +1,163 @@
+name: AnytymFly SonarQube
+
+on:
+  push:
+    paths:
+      - 'apps/customer-web/**'
+      - 'apps/admin-portal/**'
+      - 'backend/**'
+      - '.github/workflows/sonarqube.yml'
+  pull_request:
+    paths:
+      - 'apps/customer-web/**'
+      - 'apps/admin-portal/**'
+      - 'backend/**'
+      - '.github/workflows/sonarqube.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  changes:
+    name: Detect module changes
+    runs-on: ubuntu-latest
+    outputs:
+      customer: ${{ steps.filter.outputs.customer }}
+      admin: ${{ steps.filter.outputs.admin }}
+      backend: ${{ steps.filter.outputs.backend }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            customer:
+              - 'apps/customer-web/**'
+              - '.github/workflows/sonarqube.yml'
+            admin:
+              - 'apps/admin-portal/**'
+              - '.github/workflows/sonarqube.yml'
+            backend:
+              - 'backend/**'
+              - '.github/workflows/sonarqube.yml'
+
+  sonar-customer:
+    name: SonarQube Customer Web
+    needs: changes
+    if: >-
+      (github.event_name == 'workflow_dispatch' || needs.changes.outputs.customer == 'true')
+    runs-on: self-hosted
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Customer Web dependencies
+        working-directory: apps/customer-web
+        run: npm ci
+      - name: Install temporary Vitest coverage provider
+        working-directory: apps/customer-web
+        run: npm install --no-save @vitest/coverage-v8@3.2.7
+      - name: Build Customer Web
+        working-directory: apps/customer-web
+        run: npm run build
+      - name: Run Customer Web unit coverage
+        working-directory: apps/customer-web
+        run: npm test -- --coverage
+      - name: Analyze Customer Web with SonarQube
+        uses: SonarSource/sonarqube-scan-action@v7
+        with:
+          projectBaseDir: apps/customer-web
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+      - name: Enforce Customer Web Quality Gate
+        uses: SonarSource/sonarqube-quality-gate-action@v1.2.0
+        timeout-minutes: 10
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+  sonar-admin:
+    name: SonarQube Admin Portal
+    needs: changes
+    if: >-
+      (github.event_name == 'workflow_dispatch' || needs.changes.outputs.admin == 'true')
+    runs-on: self-hosted
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Admin Portal dependencies
+        working-directory: apps/admin-portal
+        run: npm ci
+      - name: Install temporary Vitest coverage provider
+        working-directory: apps/admin-portal
+        run: npm install --no-save @vitest/coverage-v8@3.2.7
+      - name: Build Admin Portal
+        working-directory: apps/admin-portal
+        run: npm run build
+      - name: Run Admin Portal unit coverage
+        working-directory: apps/admin-portal
+        run: npm test -- --coverage
+      - name: Analyze Admin Portal with SonarQube
+        uses: SonarSource/sonarqube-scan-action@v7
+        with:
+          projectBaseDir: apps/admin-portal
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+      - name: Enforce Admin Portal Quality Gate
+        uses: SonarSource/sonarqube-quality-gate-action@v1.2.0
+        timeout-minutes: 10
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+  sonar-backend:
+    name: SonarQube Backend
+    needs: changes
+    if: >-
+      (github.event_name == 'workflow_dispatch' || needs.changes.outputs.backend == 'true')
+    runs-on: self-hosted
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Backend dependencies
+        working-directory: backend
+        run: npm ci
+      - name: Build Backend
+        working-directory: backend
+        run: npm run build
+      - name: Run Backend Jest coverage
+        working-directory: backend
+        run: npm test -- --coverage --coverageReporters=lcov --coverageReporters=text
+      - name: Analyze Backend with SonarQube
+        uses: SonarSource/sonarqube-scan-action@v7
+        with:
+          projectBaseDir: backend
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+      - name: Enforce Backend Quality Gate
+        uses: SonarSource/sonarqube-quality-gate-action@v1.2.0
+        timeout-minutes: 10
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

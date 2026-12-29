@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Rendered by Terraform and executed on the instance by AWS Systems Manager.
+set -euo pipefail
+
+for bin in docker aws systemctl base64; do
+  command -v "$bin" >/dev/null 2>&1 || { echo "ERROR: '$bin' not found on this host" >&2; exit 1; }
+done
+
+install -d -m 0755 /var/lib/anytymfly-monitoring
+echo '${script_b64}' | base64 -d > /usr/local/bin/anytymfly-container-monitor.sh
+chmod 0755 /usr/local/bin/anytymfly-container-monitor.sh
+
+cat > /etc/anytymfly-monitoring.env <<'ENVEOF'
+AWS_REGION="${region}"
+NAMESPACE="${namespace}"
+SERVICES="${services}"
+COMPOSE_PROJECT="${compose_project}"
+API_SERVICE="${api_service}"
+API_PORT="${api_port}"
+POSTGRES_SERVICE="${postgres_service}"
+HEALTH_URL="${health_check_url}"
+BUSINESS_EVENTS="${business_events}"
+ENVEOF
+chmod 0644 /etc/anytymfly-monitoring.env
+
+cat > /etc/systemd/system/anytymfly-monitor.service <<'UNITEOF'
+[Unit]
+Description=AnytymFly container and application metrics to CloudWatch
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/anytymfly-monitoring.env
+ExecStart=/usr/local/bin/anytymfly-container-monitor.sh
+UNITEOF
+
+cat > /etc/systemd/system/anytymfly-monitor.timer <<'TIMEREOF'
+[Unit]
+Description=Run the AnytymFly monitor every minute
+
+[Timer]
+OnBootSec=60
+OnUnitActiveSec=60
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
+TIMEREOF
+
+systemctl daemon-reload
+systemctl enable --now anytymfly-monitor.timer
+echo "anytymfly-monitor.timer installed"

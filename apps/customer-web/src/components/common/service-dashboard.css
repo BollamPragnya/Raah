@@ -1,0 +1,30 @@
+main:has(.service-dashboard) { max-width: none; padding: 0; }
+.service-dashboard { --sv-a: #052c50; --sv-b: #0a4765; color: #102e50; background: #f3f9fd; padding-bottom: 35px; }
+.sv-bus { --sv-a: #3a1450; --sv-b: #7a2a6e; }
+.sv-cab { --sv-a: #0b2a4a; --sv-b: #0f6a8f; }
+.sv-drive { --sv-a: #0d3b2e; --sv-b: #1a7a58; }
+.sv-offers { --sv-a: #4a1030; --sv-b: #a3263f; }
+.sv-blog { --sv-a: #0b2a4a; --sv-b: #1b5f8c; }
+.sv-shell { max-width: 1580px; width: calc(100% - 80px); margin-inline: auto; }
+.sv-hero { min-height: 400px; padding: 55px 0 145px; color: white; background: radial-gradient(circle at 85% 20%, #ffffff22, transparent 40%), linear-gradient(110deg, var(--sv-a), var(--sv-b)); }
+.sv-eyebrow { font-size: 12px; color: #ffd48d; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
+.sv-hero h1 { font-size: clamp(30px, 3.1vw, 46px); font-weight: 850; line-height: 1.15; letter-spacing: -.035em; margin-top: 12px; }.sv-hero h1 span { color: #ff303f; }
+.sv-subtitle { font-size: 14px; color: #eff9ff; line-height: 1.7; margin-top: 10px; max-width: 640px; }
+.sv-promises { display: flex; flex-wrap: wrap; gap: 25px; margin-top: 25px; }.sv-promises li { display: flex; align-items: center; gap: 11px; border-right: 1px solid #ffffff35; padding-right: 24px; }.sv-promises li:last-child { border: 0; }.sv-promises svg { width: 29px; height: 29px; color: #ffd391; }.sv-promises strong, .sv-promises small { display: block; }.sv-promises strong { font-size: 12px; }.sv-promises small { font-size: 10px; color: #d6e7f3; margin-top: 3px; }
+.sv-content { position: relative; margin-top: -105px; display: grid; gap: 24px; }
+.sv-search-card { background: #fffffff7; padding: 22px 26px; border-radius: 21px; border: 1px solid #e0ebf5; box-shadow: 0 7px 24px #123d5e1c; }
+.sv-search-card > div { border: 0; box-shadow: none; background: transparent; padding: 0; }
+.sv-search-card input, .sv-search-card select, .sv-search-card textarea { border: 1px solid #dce8f3; background: #fcfeff; border-radius: 10px; font-size: 14px; color: #163754; }
+.sv-search-card button[type="submit"] { background: linear-gradient(120deg, #e72026, #d8141c); border-radius: 10px; box-shadow: 0 6px 14px #e12a2c2b; padding: 13px; font-size: 14px; min-height: 52px; }
+.sv-benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }.sv-benefits > div { display: flex; align-items: center; gap: 14px; background: #fff3f5; border: 1px solid #f8e7ea; border-radius: 13px; padding: 18px; }.sv-benefits > div:nth-child(2) { background: #eef7ff; border-color: #e1edf8; }.sv-benefits > div:nth-child(3) { background: #effaf3; border-color: #e1f3e8; }.sv-benefits > div:nth-child(4) { background: #fffaf0; border-color: #f8eddb; }.sv-benefits svg { width: 43px; height: 43px; flex-shrink: 0; padding: 10px; color: #ef2f46; background: #ffe1e7; border-radius: 50%; }.sv-benefits > div:nth-child(2) svg { color: #098ee6; background: #dfedff; }.sv-benefits > div:nth-child(3) svg { color: #0aaf68; background: #d9f4e6; }.sv-benefits > div:nth-child(4) svg { color: #f5aa00; background: #fff0cb; }.sv-benefits strong, .sv-benefits small { display: block; }.sv-benefits strong { font-size: 12px; font-weight: 750; }.sv-benefits small { font-size: 10px; color: #7b92a9; margin-top: 4px; }
+@media(max-width: 1279px) { .sv-benefits { grid-template-columns: 1fr 1fr; }.sv-promises { gap: 17px; }.sv-promises li { border: none; padding-right: 0; } }
+@media(max-width: 767px) { .sv-shell { width: calc(100% - 28px); }.sv-hero { padding-top: 30px; min-height: 370px; }.sv-promises { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }.sv-promises strong { font-size: 11px; }.sv-promises small { font-size: 9px; }.sv-promises svg { width: 24px; height: 24px; }.sv-subtitle { font-size: 12px; }.sv-search-card { padding: 16px; }.sv-benefits { grid-template-columns: 1fr; } }
+.sv-search-card form { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.sv-search-card form > .sm\:col-span-2 { grid-column: 1 / -1; }
+.sv-search-card form > div:has(textarea), .sv-search-card form > div:has(input[type="email"]) { grid-column: span 2; }
+@media(max-width: 1023px) { .sv-search-card form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media(max-width: 639px) { .sv-search-card form { grid-template-columns: 1fr; } }
+.sv-visa { --sv-a: #062a46; --sv-b: #0b6b80; }
+.sv-visa-card { background: #fffffff7; padding: 24px 26px; border-radius: 21px; border: 1px solid #e0ebf5; box-shadow: 0 7px 24px #123d5e1c; }
+.sv-visa-card > div > div:first-child { border: 0; box-shadow: none; padding: 0; background: transparent; }
+@media(max-width: 767px) { .sv-visa-card { padding: 16px; } }

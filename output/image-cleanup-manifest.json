@@ -1,0 +1,631 @@
+{
+  "files": [
+    {
+      "path": "output/imagegen/explore-main-contact-sheet.png",
+      "bytes": 1225461,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-uploaded-icons-preview.png",
+      "bytes": 146766,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-reference-preview.png",
+      "bytes": 432052,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-plan-replacement-800.png",
+      "bytes": 327821,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-plan-replacement-390.png",
+      "bytes": 140365,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-plan-replacement-390-end.png",
+      "bytes": 141233,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-overlay-india-preview.png",
+      "bytes": 186505,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-overlay-hotels-preview.png",
+      "bytes": 153222,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-overlay-holiday-preview.png",
+      "bytes": 176729,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-overlay-family-preview.png",
+      "bytes": 172975,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-latest-india-preview.png",
+      "bytes": 181606,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-latest-hotels-preview.png",
+      "bytes": 175180,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-latest-family-preview.png",
+      "bytes": 174225,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-latest-beach-preview.png",
+      "bytes": 173368,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-integrated-getaway-preview.png",
+      "bytes": 394866,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-icons-6-preview.png",
+      "bytes": 85979,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-icons-4-preview.png",
+      "bytes": 89387,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-header-india-preview.png",
+      "bytes": 172491,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-header-hotels-preview.png",
+      "bytes": 130174,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-header-holiday-preview.png",
+      "bytes": 163806,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-header-family-preview.png",
+      "bytes": 161174,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-full-photo-india-preview.png",
+      "bytes": 185952,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-full-photo-hotels-preview.png",
+      "bytes": 188850,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-full-photo-holiday-preview.png",
+      "bytes": 181130,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-full-photo-family-preview.png",
+      "bytes": 166299,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-explore-plan-390.png",
+      "bytes": 111886,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-explore-plan-320.png",
+      "bytes": 85039,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-expanded-hero-4.png",
+      "bytes": 238041,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-expanded-hero-3.png",
+      "bytes": 248957,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-expanded-hero-2.png",
+      "bytes": 232534,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-expanded-hero-1.png",
+      "bytes": 252835,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-compact-390-4.png",
+      "bytes": 197360,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-compact-390-3.png",
+      "bytes": 198203,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-compact-390-2.png",
+      "bytes": 193817,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-compact-390-1.png",
+      "bytes": 209884,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-compact-320-4.png",
+      "bytes": 141629,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-compact-320-3.png",
+      "bytes": 142493,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-compact-320-2.png",
+      "bytes": 139982,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-compact-320-1.png",
+      "bytes": 150290,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-categories-430.png",
+      "bytes": 113646,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-categories-390.png",
+      "bytes": 112248,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-categories-320.png",
+      "bytes": 99663,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-aligned-390-4.png",
+      "bytes": 214821,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-aligned-390-3.png",
+      "bytes": 220143,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-aligned-390-2.png",
+      "bytes": 204400,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-aligned-390-1.png",
+      "bytes": 225538,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-aligned-320-4.png",
+      "bytes": 161483,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-aligned-320-3.png",
+      "bytes": 170629,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-aligned-320-2.png",
+      "bytes": 157053,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/home-aligned-320-1.png",
+      "bytes": 169086,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/footer-reference-preview.png",
+      "bytes": 8393,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "output/explore-plan-circular-preview.png",
+      "bytes": 1017651,
+      "reason": "Temporary UI render or image-generation contact sheet, not a runtime asset"
+    },
+    {
+      "path": "apps/partner-portal/public/images/logo.jpg",
+      "bytes": 92094,
+      "reason": "Unused legacy logo copy; current brand logo assets retained"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-uploaded-india-v4.png",
+      "bytes": 395657,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-uploaded-hotels-v4.png",
+      "bytes": 423247,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-uploaded-family-v4.png",
+      "bytes": 295926,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-uploaded-beach-v4.png",
+      "bytes": 294745,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-trip-panels.png",
+      "bytes": 2834773,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-transport-icons.png",
+      "bytes": 1374426,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-transport-flat-v2.png",
+      "bytes": 429152,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-service-self-drive.png",
+      "bytes": 91389,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-service-offers.png",
+      "bytes": 79471,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-service-hotel.png",
+      "bytes": 98776,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-service-flight.png",
+      "bytes": 77810,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-service-cruise.png",
+      "bytes": 87824,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-service-club.png",
+      "bytes": 81327,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-service-cab.png",
+      "bytes": 90235,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-service-bus.png",
+      "bytes": 85903,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-journey-hero.png",
+      "bytes": 2215784,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-hero-india-v2.png",
+      "bytes": 2039512,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-hero-hotels-v2.png",
+      "bytes": 1934157,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-hero-getaway-v2.png",
+      "bytes": 1965077,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-hero-family-v2.png",
+      "bytes": 1956017,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-events-fireworks.png",
+      "bytes": 3175390,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-escape.webp",
+      "bytes": 478802,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-carousel-india.png",
+      "bytes": 317912,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-carousel-hotels.png",
+      "bytes": 425008,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-carousel-holiday.png",
+      "bytes": 303143,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/home-carousel-family.png",
+      "bytes": 292838,
+      "reason": "Superseded mobile artwork with no source, test, script or configuration references"
+    },
+    {
+      "path": "apps/mobile/assets/images/explore-plan/weekend-getaways.png",
+      "bytes": 661472,
+      "reason": "Previous Explore & Plan artwork replaced by the current WebP card images"
+    },
+    {
+      "path": "apps/mobile/assets/images/explore-plan/international-trips.png",
+      "bytes": 572872,
+      "reason": "Previous Explore & Plan artwork replaced by the current WebP card images"
+    },
+    {
+      "path": "apps/mobile/assets/images/explore-plan/international-packages-v2.png",
+      "bytes": 685379,
+      "reason": "Previous Explore & Plan artwork replaced by the current WebP card images"
+    },
+    {
+      "path": "apps/mobile/assets/images/explore-plan/indian-packages-v2.png",
+      "bytes": 570565,
+      "reason": "Previous Explore & Plan artwork replaced by the current WebP card images"
+    },
+    {
+      "path": "apps/mobile/assets/images/explore-plan/holiday-packages.png",
+      "bytes": 548515,
+      "reason": "Previous Explore & Plan artwork replaced by the current WebP card images"
+    },
+    {
+      "path": "apps/mobile/assets/images/explore-plan/festive-specials.png",
+      "bytes": 635403,
+      "reason": "Previous Explore & Plan artwork replaced by the current WebP card images"
+    },
+    {
+      "path": "apps/mobile/assets/images/explore-plan/experience-v2.png",
+      "bytes": 679171,
+      "reason": "Previous Explore & Plan artwork replaced by the current WebP card images"
+    },
+    {
+      "path": "apps/mobile/assets/images/explore-plan/destinations-v2.png",
+      "bytes": 668613,
+      "reason": "Previous Explore & Plan artwork replaced by the current WebP card images"
+    },
+    {
+      "path": "apps/customer-web/s3.png",
+      "bytes": 165542,
+      "reason": "Unreferenced local screenshot outside public assets"
+    },
+    {
+      "path": "apps/customer-web/public/images/logo.jpg",
+      "bytes": 92094,
+      "reason": "Unused legacy logo copy; current brand logo assets retained"
+    },
+    {
+      "path": "apps/customer-web/public/images/india-sikkim.png",
+      "bytes": 3066101,
+      "reason": "Unused full-size PNG duplicate; the active optimized WebP image is retained"
+    },
+    {
+      "path": "apps/customer-web/public/images/india-himachal.png",
+      "bytes": 3644703,
+      "reason": "Unused full-size PNG duplicate; the active optimized WebP image is retained"
+    },
+    {
+      "path": "apps/customer-web/public/images/india-explore-hero.png",
+      "bytes": 2286584,
+      "reason": "Unused full-size PNG duplicate; the active optimized WebP image is retained"
+    },
+    {
+      "path": "apps/customer-web/public/images/destinations-international.png",
+      "bytes": 2547503,
+      "reason": "Unused full-size PNG duplicate; the active optimized WebP image is retained"
+    },
+    {
+      "path": "apps/customer-web/public/images/destinations-hero.png",
+      "bytes": 2340984,
+      "reason": "Unused full-size PNG duplicate; the active optimized WebP image is retained"
+    },
+    {
+      "path": "apps/customer-web/public/images/flights-hero.jpg",
+      "bytes": 139451,
+      "reason": "Obsolete flight hero replaced by flights-hero-v2.webp"
+    },
+    {
+      "path": "apps/customer-web/public/images/flights-hero-v2.png",
+      "bytes": 2166453,
+      "reason": "Unused full-size PNG duplicate; the active optimized WebP image is retained"
+    },
+    {
+      "path": "apps/admin-portal/public/images/logo.jpg",
+      "bytes": 92094,
+      "reason": "Unused legacy logo copy; current brand logo assets retained"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Trusted Icons/Icons/96.png",
+      "bytes": 4911,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Trusted Icons/Icons/64.png",
+      "bytes": 2921,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Trusted Icons/Icons/48.png",
+      "bytes": 2132,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Trusted Icons/Icons/32.png",
+      "bytes": 1288,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Trusted Icons/Icons/256.png",
+      "bytes": 21355,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Trusted Icons/Icons/192.png",
+      "bytes": 7313,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Trusted Icons/Icons/128.png",
+      "bytes": 7291,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Icons/96.png",
+      "bytes": 4911,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Icons/64.png",
+      "bytes": 2921,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Icons/48.png",
+      "bytes": 2132,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Icons/32.png",
+      "bytes": 1288,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Icons/256.png",
+      "bytes": 21355,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Icons/192.png",
+      "bytes": 7313,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/mpnpojknpmmopombnjdcgaaiekajbnjb/Icons/128.png",
+      "bytes": 7291,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/96.png",
+      "bytes": 5693,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/64.png",
+      "bytes": 3605,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/48.png",
+      "bytes": 2751,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/32.png",
+      "bytes": 1650,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/256.png",
+      "bytes": 21836,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/192.png",
+      "bytes": 7564,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/128.png",
+      "bytes": 8591,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/96.png",
+      "bytes": 5693,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/64.png",
+      "bytes": 3605,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/48.png",
+      "bytes": 2751,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/32.png",
+      "bytes": 1650,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/256.png",
+      "bytes": 21836,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/192.png",
+      "bytes": 7564,
+      "reason": "Local browser profile cached icon, not a project asset"
+    },
+    {
+      "path": "apps/customer-web/prof/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/128.png",
+      "bytes": 8591,
+      "reason": "Local browser profile cached icon, not a project asset"
+    }
+  ],
+  "count": 125,
+  "bytes": 54843016
+}

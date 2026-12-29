@@ -1,0 +1,43 @@
+# Domains come from .env (WEB_DOMAIN, ADMIN_DOMAIN, API_DOMAIN). Caddy gets and renews the HTTPS certificates itself,
+# once the DNS A records point at this server and ports 80 and 443 are open.
+{
+	# Let's Encrypt emails this address if a renewal is failing. Certificates renew automatically ~30 days before expiry.
+	email {$ACME_EMAIL:admin@anytymfly.com}
+
+	# White-label domains get their HTTPS certificate on the first visit - but only for a hostname the API says belongs to an
+	# active business (and only if TLS_ASK_SECRET is set). Anything else is refused, so nobody can make us request
+	# certificates for arbitrary names.
+	on_demand_tls {
+		ask http://backend:8000/api/v1/internal/tls/allow?secret={$TLS_ASK_SECRET:disabled}
+	}
+}
+
+{$WEB_DOMAIN} {
+	reverse_proxy customer-web:3000
+}
+
+www.{$WEB_DOMAIN} {
+	redir https://{$WEB_DOMAIN}{uri} permanent
+}
+
+{$ADMIN_DOMAIN} {
+	reverse_proxy admin-portal:3001
+}
+
+{$API_DOMAIN} {
+	reverse_proxy backend:8000
+}
+
+# Every other hostname is a white-label website (<handle>.TENANT_BASE_DOMAIN or a business's own domain). The named sites
+# above always win; this catch-all only receives names they do not claim, and the tenant storefront shows a plain
+# "not available" page for a host that is not an active business.
+:443 {
+	tls {
+		on_demand
+	}
+	reverse_proxy tenant-web:3000
+}
+
+http:// {
+	redir https://{host}{uri} permanent
+}

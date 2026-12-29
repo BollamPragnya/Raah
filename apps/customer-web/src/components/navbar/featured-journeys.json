@@ -1,0 +1,62 @@
+{
+  "ladakh-bike-trip": {
+    "title": "Riding the Passes of Ladakh",
+    "days": 7
+  },
+  "spiti-bike-trip": {
+    "title": "Motorcycles & Monasteries in Spiti",
+    "days": 9
+  },
+  "kaziranga-wildlife-escape": {
+    "title": "Among the Grasslands of Kaziranga",
+    "days": 6
+  },
+  "south-india-circuit": {
+    "title": "From Temple Towns to Tea Country",
+    "days": 7
+  },
+  "golden-triangle-tour": {
+    "title": "Three Cities of the Golden Triangle",
+    "days": 7
+  },
+  "shimla-and-manali-holiday": {
+    "title": "Two Hill Stations in Shimla & Manali",
+    "days": 5
+  },
+  "singapore-cruise-and-city-break": {
+    "title": "Singapore Beyond the Harbour",
+    "days": 6
+  },
+  "masai-mara-safari": {
+    "title": "On the Plains of the Mara",
+    "days": 5
+  },
+  "scandinavia-highlights": {
+    "title": "Northern Capitals by the Water",
+    "days": 9
+  },
+  "africa-safari-highlights": {
+    "title": "Into the African Savannah",
+    "days": 7
+  },
+  "philippines-island-holiday": {
+    "title": "The Blue Shores of Palawan",
+    "days": 5
+  },
+  "seychelles-island-holiday": {
+    "title": "The Islands Beyond Mahé",
+    "days": 7
+  },
+  "singapore-malaysia-and-thailand": {
+    "title": "Kuala Lumpur to Phuket at Leisure",
+    "days": 6
+  },
+  "singapore-and-malaysia": {
+    "title": "Two Skylines in Southeast Asia",
+    "days": 7
+  },
+  "abu-dhabi-holiday": {
+    "title": "Domes & Galleries of Abu Dhabi",
+    "days": 5
+  }
+}

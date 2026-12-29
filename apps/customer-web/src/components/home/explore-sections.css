@@ -1,0 +1,26 @@
+
+.home-explore {margin-block:clamp(38px,4vw,74px)}
+.home-explore h2 {scroll-margin-top:90px}
+.place-choices,.activity-choices {display:grid;gap:18px;margin-top:22px}
+.place-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+.place-choices a {position:relative;display:flex;align-items:end;aspect-ratio:1.6;overflow:hidden;background:var(--ink);border-radius:18px}
+.place-choices img {object-fit:cover;transition:transform .35s}
+.place-choices span {position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;padding:22% 6% 6%;background:linear-gradient(transparent,#210f27e6);color:white;font:normal clamp(22px,2vw,32px) Georgia,serif}
+@media(prefers-reduced-motion:no-preference){.place-choices a:hover img {transform:scale(1.05)}}
+.activity-choices {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.activity-choices a {display:flex;align-items:center;gap:14px;padding:20px;background:white;border:1px solid var(--border);border-radius:14px;font-size:15px;font-weight:600}
+.activity-choices svg {flex:none;color:var(--primary)}
+.activity-choices a:hover {background:var(--primary-soft)}
+.activity-choices a:last-child {background:var(--ink);color:white}
+.activity-choices a:last-child svg {color:var(--petal)}
+@media(max-width:950px){.activity-choices {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){
+ .place-choices {grid-template-columns:1fr;gap:12px}
+ .place-choices a {aspect-ratio:2.5}
+ .activity-choices a {padding:14px 10px;font-size:13px;gap:8px}
+ .activity-choices svg {width:18px}
+}
+
+.place-choices img[src*="places-international"] {object-position:50% 15%}
+
+.place-choices img[src*="places-india"] {object-position:50% top}

@@ -1,0 +1,4 @@
+Tool: built-in image_gen (imagegen skill)
+Asset: experiences-banner.png
+Prompt:
+Create a photorealistic panoramic travel website hero background, wide landscape 2.4:1 aspect ratio. Lush green tropical mountain valleys resembling the Western Ghats, steep forest-covered cliffs with several cascading white waterfalls in the left foreground, layers of distant mountains and low white mist through the valleys, a winding river reflecting warm golden sunset in the right-center distance, sun breaking through dramatic clouds at upper right. Rich natural greens, warm gold sky, realistic travel photography, detailed foliage. Composition suitable for a shallow wide desktop banner cropped to its middle, with calm darker green mountain area on the left for white heading text overlaid by the website. No people, no lettering, no logos, no UI. Inspired by a dramatic panoramic mountain waterfall sunset photograph.

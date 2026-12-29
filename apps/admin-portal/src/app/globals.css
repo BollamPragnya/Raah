@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/*
+ * Raah Ops console: cool grey workspace, navy navigation, blue actions and an orange brand accent.
+ * Red remains reserved for errors and destructive actions.
+ */
+:root {
+  color-scheme: light;
+
+  --background: #f5f6f1;
+  --foreground: #193b34;
+  --surface: #ffffff;
+  --surface-2: #eef2ec;
+  --muted: #61736b;
+  --border: #dce5dc;
+
+  --primary: #176b5b;
+  --primary-hover: #105346;
+  --primary-fg: #ffffff;
+  --primary-soft: #e7f1eb;
+  --primary-ink: #105346;
+  --sky: #27816b;
+  --navy: #173b34;
+
+  --accent: #bd7844;
+  --accent-soft: #fbefd9;
+  --coral: #d99660;
+
+  --success: #12804a;
+  --success-soft: #e5f6ec;
+  --warning: #b25e09;
+  --warning-soft: #fff3e0;
+  --danger: #c0392b;
+  --danger-soft: #fdebe8;
+  --ring: #176b5b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-ink: var(--primary-ink);
+  --color-sky: var(--sky);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-coral: var(--coral);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --shadow-card: 0 1px 2px rgb(15 34 51 / 0.04), 0 4px 14px -6px rgb(15 34 51 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(15 34 51 / 0.05), 0 18px 40px -12px rgb(15 34 51 / 0.2);
+
+  --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-drift: drift 60s linear infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* In the base layer so utilities such as focus:outline-none can still override them. */
+@layer base {
+  html {
+    /* A compact, readable scale for data-heavy admin screens. */
+    font-size: 87.5%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Card and section headings that carry no size of their own still read as headings. */
+  h2 {
+    font-size: 1.0625rem;
+    line-height: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+  }
+
+  ::selection {
+    background: #dbe6ff;
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--primary);
+  }
+
+  /* Defuse Microsoft Edge / IE native password reveal & clear buttons to eliminate duplicate eye icons */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Boxed search fields: the bare input has no outline of its own, so the box shows the focus ring. */
+.bookings-search:focus-within,
+.dashboard-search:focus-within {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 25%, transparent);
+}
+
+/* Flight and Transit Radar Orbital Keyframes */
+@keyframes orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes counter-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes counter-ccw {
+  from { transform: rotate(-360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes radar-ping {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  70% { transform: scale(2.2); opacity: 0.12; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-orbit-cw-24 {
+  animation: orbit-cw 26s linear infinite;
+}
+.animate-counter-cw-24 {
+  animation: counter-cw 26s linear infinite;
+}
+
+.animate-orbit-ccw-38 {
+  animation: orbit-ccw 38s linear infinite;
+}
+.animate-counter-ccw-38 {
+  animation: counter-ccw 38s linear infinite;
+}
+
+.animate-orbit-cw-52 {
+  animation: orbit-cw 52s linear infinite;
+}
+.animate-counter-cw-52 {
+  animation: counter-cw 52s linear infinite;
+}
+
+.animate-orbit-ccw-68 {
+  animation: orbit-ccw 68s linear infinite;
+}
+.animate-counter-ccw-68 {
+  animation: counter-ccw 68s linear infinite;
+}
+
+.animate-radar-ping {
+  animation: radar-ping 3.6s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 14s linear infinite;
+}
+

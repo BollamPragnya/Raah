@@ -1,0 +1,477 @@
+@import "tailwindcss";
+
+/*
+ * Raah storefront: light theme only.
+ */
+:root {
+  color-scheme: light;
+
+  --background: #f7f5ef;
+  --foreground: #193b34;
+  --surface: #ffffff;
+  --surface-2: #edf2ec;
+  --muted: #61736b;
+  --border: #dce5dc;
+
+  --primary: #176b5b;
+  --primary-hover: #105346;
+  --primary-fg: #ffffff;
+  --primary-soft: #e7f1eb;
+  --primary-ink: #105346;
+  --sky: #27816b;
+
+  --accent: #176b5b;
+  --accent-hover: #105346;
+  --accent-soft: #fbefd9;
+  --accent-ink: #875326;
+  --coral: #d99660;
+
+  --success: #197b49;
+  --success-soft: #e7f6ee;
+  --warning: #a15c07;
+  --warning-soft: #fff4e0;
+  --danger: #c0392b;
+  --danger-soft: #fdebe8;
+  --star: #f5a623;
+  --ring: #27816b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-ink: var(--primary-ink);
+  --color-sky: var(--sky);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-coral: var(--coral);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-star: var(--star);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-archivo), var(--font-jakarta), system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(15 34 51 / 0.04), 0 6px 20px -6px rgb(15 34 51 / 0.1);
+  --shadow-lift: 0 2px 4px rgb(15 34 51 / 0.05), 0 18px 40px -12px rgb(15 34 51 / 0.2);
+  --shadow-float: 0 4px 10px rgb(15 34 51 / 0.06), 0 30px 60px -20px rgb(96 29 58 / 0.35);
+
+  --animate-drift: drift 60s linear infinite;
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-glide: glide 6s ease-in-out infinite;
+  --animate-orbit: orbit 2.6s linear infinite;
+  --animate-dot: dot 1.1s ease-in-out infinite;
+  --animate-cloud: cloud 9s ease-in-out infinite alternate;
+  --animate-wave: wave 14s linear infinite;
+  --animate-march: march 1.4s linear infinite;
+}
+
+@keyframes cloud {
+  from {
+    transform: translateX(-18px);
+  }
+  to {
+    transform: translateX(22px);
+  }
+}
+
+@keyframes wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-7px) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glide {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(8px, -8px, 0) rotate(2deg);
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 104rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (min-width: 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* In the base layer so utilities such as focus:outline-none can still override them. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 93.75%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: #bfe3f5;
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Native date inputs: keep the picker icon quiet and clickable. */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root {
+  --ink: #193b34;
+  --ink-2: #20335c;
+  --paper: #f2f6ff;
+  --brass: #214adc;
+  --brass-light: #a3c3ff;
+}
+/* The shared search box speaks the same colours on the home page. */
+.home-search-theme [role="tab"][aria-selected="true"] { background: var(--ink); box-shadow: none; }
+.home-search-theme button[type="submit"] { background: var(--ink); box-shadow: none; }
+.home-search-theme button[type="submit"]:hover:not(:disabled) { background: var(--brass); }
+@keyframes flap {
+  from { transform: rotateX(-75deg); opacity: 0; }
+  to { transform: rotateX(0); opacity: 1; }
+}
+
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+/* the home search bar's brass ring: a slow sweep of light around it */
+/* The sweep is a wide gradient slid sideways with a transform, so the browser moves it without repainting the search bar. */
+.ring-sweep {
+  background: linear-gradient(90deg, var(--brass), var(--brass-light), var(--brass), var(--brass-light), var(--brass)) 0 0 / 50% 100% repeat-x;
+  will-change: transform;
+  animation: ring-sweep 6s linear infinite;
+}
+@keyframes ring-sweep {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes ring-shine {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes drift {
+  from { transform: scale(1.02) translate(0, 0); }
+  to { transform: scale(1.12) translate(-2%, -2%); }
+}
+@keyframes boarding {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Home page: clean white canvas and a calm reveal as each gate enters view. */
+.home-screen { background: #fff; overflow-x: clip; max-width: 100vw; }
+/* the home page uses more of a wide screen: less empty margin at the sides */
+.home-screen .container-page, body:has(.home-screen) footer .container-page { max-width: 104rem; }
+@media (min-width: 64rem) { .home-screen .container-page, body:has(.home-screen) footer .container-page { padding-inline: 4.5rem; } }
+@media (min-width: 96rem) { .home-screen .container-page, body:has(.home-screen) footer .container-page { padding-inline: 6rem; } }
+.home-reveal { opacity: 1; transform: none; }
+.home-reveal-ready:not(.home-reveal-visible) {
+  opacity: 0;
+  transform: translateY(22px) scale(0.99);
+}
+.home-reveal-ready {
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.home-reveal-visible { opacity: 1; transform: translateY(0) scale(1); }
+.home-screen a, .home-screen button { -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .home-reveal-ready, .home-reveal-ready:not(.home-reveal-visible) { opacity: 1; transform: none; transition: none; }
+}
+
+body:has(.home-screen) footer { margin-top: 0; }
+
+
+/* Hero orbit vehicles: they move only while travelling (wheels turn, the coach bounces, the ship rocks on its wake). */
+.veh-wheel, .veh-body { transform-box: fill-box; transform-origin: center; }
+.veh-hull { transform-box: fill-box; transform-origin: 50% 100%; }
+.vehicle-arm[data-flying="1"] .veh-wheel { animation: veh-wheel 0.42s linear infinite; }
+.vehicle-arm[data-flying="1"] .veh-body { animation: veh-bob 0.28s ease-in-out infinite alternate; }
+.vehicle-arm[data-flying="1"] .veh-speed { animation: veh-speed 0.5s ease-out infinite; }
+.vehicle-arm .veh-waves path { animation: veh-wave 1.6s linear infinite; }
+.vehicle-arm[data-flying="1"] .veh-waves path { animation-duration: 0.6s; }
+.vehicle-arm[data-flying="1"] .veh-hull { animation: veh-rock 1.3s ease-in-out infinite; }
+.vehicle-arm[data-flying="1"] .veh-smoke circle { animation: veh-smoke 1.4s ease-out infinite; }
+.vehicle-arm[data-flying="1"] .veh-smoke circle:nth-child(2) { animation-delay: 0.7s; }
+@keyframes veh-wheel { to { transform: rotate(360deg); } }
+@keyframes veh-bob { from { transform: translateY(0); } to { transform: translateY(-0.45px); } }
+@keyframes veh-speed { 0% { opacity: 0; transform: translateX(3px); } 40% { opacity: 0.9; } 100% { opacity: 0; transform: translateX(-3px); } }
+@keyframes veh-wave { to { transform: translateX(-4.8px); } }
+@keyframes veh-rock { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes veh-smoke { 0% { opacity: 0.75; transform: translate(0, 0) scale(0.6); } 100% { opacity: 0; transform: translate(-3px, -5px) scale(1.6); } }
+@media (prefers-reduced-motion: reduce) {
+  .vehicle-arm .veh-wheel, .vehicle-arm .veh-body, .vehicle-arm .veh-speed, .vehicle-arm .veh-waves path, .vehicle-arm .veh-hull, .vehicle-arm .veh-smoke circle { animation: none !important; }
+}
+
+/* Hero orbit: the plane's touchdown ring and the first date's shine. */
+@keyframes touchdown {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+@keyframes shine {
+  from { box-shadow: 0 0 0 0 rgb(168 117 42 / 0.55); }
+  to { box-shadow: 0 0 0 10px rgb(168 117 42 / 0); }
+}
+
+/* One banner height on every main tab (Holidays, Flights, Hotels, Cruises, Experiences, Destinations, Offers and the
+   coming-soon services), so switching tabs does not make the page jump. Each banner's content is centred in the space
+   left above whatever its own bottom padding leaves for the search card or filters that overlap it. Results views keep
+   their own compact banners: their rules are more specific than this one. */
+:root { --page-hero-h: 480px; }
+/* Phones: tall enough for the banners whose text wraps the most (Flights, Holidays), so every tab still matches. */
+@media (max-width: 767px) { :root { --page-hero-h: 490px; } }
+body :is(.fl-hero, .ht-hero, .cs-hero, .ex-hero, .ds-hero, .offers-hero) {
+  min-height: var(--page-hero-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.storefront-navbar { border-bottom: 1px solid var(--border); box-shadow: none; }
+.nav-item { display:flex; align-items:center; gap:.35rem; padding:1.6rem .85rem; font-weight:650; font-size:.94rem; white-space:nowrap; }
+.nav-item:hover, .nav-item.is-active, .nav-item[aria-expanded=true] { color:var(--primary); box-shadow:inset 0 -3px; }
+.navbar-book { background:var(--primary); border-radius:.35rem; text-transform:none; }
+.home-screen { background:var(--background); }
+main :is(.holiday-explorer, .experience-dashboard, .offers-page, .holiday-detail, .holiday-checkout) {
+  background-color:var(--background); color:var(--foreground);
+}
+main :is(.ex-hero, .offers-hero, .hd-hero) h1 {
+  font-family:var(--font-archivo),sans-serif; font-weight:800; letter-spacing:-.04em;
+}
+main .ex-hero h1 span { color:#d6fa6b; }
+main .experience-dashboard .ex-hero {
+  background:linear-gradient(90deg,#0b1e54e6,#24152335),url('/images/india-sikkim.webp') center / cover;
+}
+main :is(.ex-card,.offers-search-panel,.offer-card,.hd-hero) {
+  border-radius:.65rem; box-shadow:0 6px 24px #30192b0d; border-color:var(--border);
+}
+main .hd-hero-shade { background:linear-gradient(85deg,#26172aca,transparent); }
+.nav-service { display:flex; align-items:center; margin-inline:.25rem; padding-left:.5rem; border-radius:12px; }
+.nav-service > svg { color:var(--primary); }
+.nav-service .nav-item { padding:.85rem .55rem; }
+.nav-service:hover, .nav-service:has(.is-active) { background:var(--primary-soft); }
+.nav-service .nav-item:is(:hover,.is-active,[aria-expanded=true]) { box-shadow:none; }
+.storefront-navbar .navbar-book { border-radius:12px; }
+.journal-heading { font:800 clamp(2rem,4vw,3.75rem)/1.08 var(--font-archivo),sans-serif; letter-spacing:-.045em; }
+@media(max-width:1220px) { .nav-service > svg { display:none; } }
+
+/* Shared storefront */
+body[data-storefront="main"] {
+  --background:#faf9f5; --foreground:#142f32; --ink:#142f32; --muted:#506766;
+  --border:#d9e2db; --surface-2:#edf2ed; --primary:#096859; --primary-hover:#074b43;
+  --primary-soft:#e6f1eb; --primary-ink:#095549; --accent:#096859; --accent-hover:#074b43;
+  --ring:#157768; background:var(--background); color:var(--foreground);
+}
+.storefront-navbar .container-page { max-width:1510px; }
+.storefront-navbar .navbar-book { border-radius:999px; }
+.journey-nav { display:flex; gap:12px; align-items:center; background:var(--primary-soft); padding:10px max(4%,calc(50% - 705px)); color:var(--primary-ink); font-size:12px; font-weight:650; }
+.journey-nav > span { text-transform:capitalize; margin-right:auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.journey-nav a { display:flex; align-items:center; gap:6px; flex:none; }
+.journey-nav a:hover { text-decoration:underline; }
+.journey-nav a:last-child { border-left:1px solid #849f9555; padding-left:14px; }
+#main :is(h1,.journal-heading,.dis-label h2,.dis-block>h2,.dis-atlas h2,.hd-section h2,.ds-results-heading h2,.ex-results-heading h2) { font-family:Georgia,serif; letter-spacing:-.035em; font-weight:400; line-height:1.08; }
+#main .journal-heading { font-size:clamp(2.1rem,4.2vw,4.6rem); }
+#main .shadow-card.bg-surface { border-radius:1.25rem; box-shadow:0 6px 28px #11352b09; border-color:var(--border); }
+#main :is(.sv-shell,.ds-shell,.ex-shell,.offers-shell) { width:92%; max-width:1410px; }
+#main :is(.ds-body,.ex-layout,.sv-content) { margin-top:28px; }
+#main :is(.sv-hero,.ds-hero,.ex-hero,.offers-hero) { min-height:0; padding-block:clamp(44px,6vw,94px); }
+#main :is(.sv-search-card,.ex-filters,.hd-booking,.offers-search-panel) { box-shadow:none; border-radius:18px; border:1px solid var(--border); }
+#main .hd-curated .hd-tabs { width:100%; margin:20px 0; background:var(--primary-soft); border-radius:12px; box-shadow:none; }
+#main .hd-curated .hd-booking { margin-top:0; }
+#main .hd-curated .bd-reference-hero { border-radius:0 0 36px 36px; }
+#main .hd-curated .hd-day-card { border:0; border-left:3px solid var(--primary); border-radius:0 16px 16px 0; padding:20px; }
+#main .hd-curated .hd-section h2 { font-size:clamp(26px,2.6vw,38px); color:var(--foreground); }
+#main :is(.offer-card,.ex-card,.ex-tile,.ds-category,.ix-card-link) { border-radius:22px 6px; box-shadow:none; }
+#main .dis-launch { background:linear-gradient(90deg,#092f30eb,#092f3044),url('/images/india-western-ghats.webp') center 57%/cover; }
+#main .dis-launch em { color:#fae2aa; }
+#main .dis-focus a > span,#main .dis-help { background:#fae2aa; }
+#main .dis-help a { background:var(--ink); }
+#main .dis-trip { border:0; background:transparent; border-radius:0; box-shadow:none; }
+#main .dis-trip .trip-photo { border-radius:24px 6px; aspect-ratio:1.18; }
+#main .dis-info { padding:16px 0; }
+#main .dis-info h3 { font:normal 1.55rem/1.12 Georgia,serif; letter-spacing:-.025em; }
+#main .dis-price { border:none; padding-top:0; }
+#main .dis-label h2,#main .dis-block>h2,#main .dis-atlas h2 { font-size:clamp(1.9rem,3.2vw,3rem); }
+@media(min-width:1024px) {
+  #main .dis-launch { padding:6rem max(5%,calc(50% - 640px)) 8rem; }
+  #main .dis-launch h1 { text-align:left; font-size:clamp(3rem,5.3vw,5.75rem); }
+  #main .dis-launch > section { margin:0; max-width:44rem; }
+  #main .desk-popular { justify-content:start; }
+  #main .dis-feature { grid-template-columns:1.7fr 1fr; padding:0; gap:1rem; border-radius:20px; overflow:hidden; }
+  #main .dis-queue { padding:1.6rem 1.4rem 1.6rem 0; }
+  #main .dis-focus { border-radius:0; }
+  #main .ex-layout:not(.is-landing) { grid-template-columns:minmax(0,1fr) 265px; gap:32px; }
+  #main .ex-layout:not(.is-landing) .ex-filters { grid-column:2; grid-row:1; }
+  #main .ex-layout:not(.is-landing) .ex-results { grid-column:1; grid-row:1; }
+  #main .ex-grid,#main .ex-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; }
+  #main .ds-category-grid { grid-template-columns:1.35fr 1fr 1fr; }
+  #main .ds-category { aspect-ratio:auto; min-height:340px; }
+  #main :is(.ix-grid,.ds-destination-grid) { grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; }
+  #main .hd-curated .hd-columns { grid-template-columns:minmax(0,1fr) minmax(315px,31%); gap:3%; }
+  #main .offers-results:not(.offers-results-list) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; }
+  #main[data-page="events"] ul.grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #main[data-page="events"] ul.grid > li > a.group { display:grid; grid-template-columns:42% 1fr; }
+  #main[data-page="events"] ul.grid > li > a.group > div:first-child { aspect-ratio:auto; }
+  #main[data-page="collections"] .grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #main :is(.sv-search-card,.offers-search-panel) { padding:32px; }
+  #main[data-page="contact-us"] > div { max-width:70rem; }
+  #main[data-page="contact-us"] section.bg-surface { padding:32px; border-top:3px solid var(--primary); }
+  body[data-storefront="main"] footer > .container-page { grid-template-columns:1.35fr 1.4fr .95fr 1.15fr; padding-block:3.5rem; }
+}
+@media(max-width:600px) {
+  .journey-nav { font-size:11px; gap:7px; }
+  .journey-nav a span { display:none; }
+  #main .dis-info h3 { font-size:1.2rem; }
+  #main .dis-info { padding:12px 2px; }
+  #main .dis-launch h1 { font-size:2.5rem; }
+  #main .dis-label h2 { font-size:1.7rem; }
+}
+
+.events-intro { margin-bottom:28px; background:linear-gradient(90deg,#082e30ed,#071b2970),url('/images/events/tomorrowland-thailand-2026-finale.jpg') center/cover; color:white; padding:clamp(24px,5vw,80px); border-radius:36px 8px; }
+.events-intro p { color:white; max-width:58ch; }
+#main .events-intro h1 { max-width:18ch; font-size:clamp(36px,4vw,66px); }
+#main[data-page="events"] > .container-page { padding:0; }
+#main .offers-hero h1 span,#main .ex-hero h1 span { color:#ffe0a9; }
+#main :is(.offers-view button[aria-pressed=true],.offers-categories button[aria-pressed=true],.offers-submit) { background:var(--primary); color:white; }
+#main .offers-categories button[aria-pressed=true] svg { color:white; }
+#main .hd-curated .hd-tabs a:first-child { color:var(--primary-ink); background:white; }
+#main .hd-curated .bd-reference-hero { position:relative; }
+#main .hd-curated .bd-reference-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#011c258c,transparent); }
+#main .hd-curated .bd-reference-hero h1 { text-wrap:balance; }
+#main .hd-curated .hd-fact-card { border-radius:18px 4px; }
+@media(min-width:1000px) {
+  #main .offers-body { margin-top:26px; }
+  #main .ex-tile { min-height:310px; }
+  #main .ds-category:first-child { border-top-left-radius:70px; }
+  #main .ds-category:last-child { border-bottom-right-radius:70px; }
+}
+
+.storefront-navbar .nav-service { margin:0; padding:0 6px; border-radius:0; }
+.storefront-navbar .nav-service>svg { display:none; }
+.storefront-navbar .nav-item { padding:23px 9px; letter-spacing:-.015em; }
+.storefront-navbar .nav-service:has(.is-active),.storefront-navbar .nav-service:hover { background:none; box-shadow:inset 0 -3px var(--primary); }
+.storefront-navbar .navbar-book { border-radius:10px; background:var(--ink); }
+.route-dropdown a { border-bottom:1px solid var(--border); border-radius:0; padding:14px; }
+.route-dropdown a:hover { color:var(--primary); background:var(--primary-soft); }
+.journey-nav { background:var(--ink); color:white; }
+.journey-nav a:last-child { border-color:#ffffff50; }
+.mobile-journeys { display:flex; gap:8px; flex-wrap:wrap; padding:0 16px 12px; }
+.mobile-journeys a { padding:8px 10px; background:var(--primary-soft); color:var(--primary-ink); font-size:13px; border-radius:8px; }
+.planner-layout { max-width:1120px; margin:auto; display:grid; gap:24px; align-items:start; }
+.planner-layout > div:first-child { padding:clamp(26px,4vw,52px); border-radius:22px; background:linear-gradient(#132547ef,#12203b33),url('/images/india-goa.webp') center/cover; color:white; }
+.planner-layout > div:first-child p { color:white; margin-top:18px; line-height:1.65; }
+.planner-layout h1 { font-size:clamp(38px,4vw,60px); }
+@media(min-width:900px) {
+  .planner-layout { grid-template-columns:45% 1fr; }
+  .planner-layout > div:first-child { min-height:495px; }
+  .route-directory article { display:grid; grid-template-columns:40% minmax(0,1fr); }
+  .route-directory article img { height:100%; object-fit:cover; }
+  #main[data-page="contact-us"] > div > .grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #main[data-page="contact-us"] > div > .grid > section:last-child:nth-child(3n+1) { grid-column:1 / -1; }
+}

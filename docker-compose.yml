@@ -1,0 +1,191 @@
+# Production stack: Postgres, Redis, ClamAV, backend (API + worker + realtime in one container), storefront, tenant storefront,
+# admin portal, Caddy (HTTPS). Two one-shot jobs (migrate, seed) run and exit.
+#   create .env (see backend/.env.example for variable names)
+#   docker compose up -d --build
+#   docker compose run --rm seed  # migrations + ALL seed data, one command
+x-backend: &backend
+  build: { context: ./backend, target: runtime }
+  image: anytymfly-backend
+  env_file: .env
+  environment:
+    # Two database logins. DATABASE_URL (the Postgres owner) serves staff, customers, jobs and events and bypasses Row-Level Security.
+    # TENANT_DATABASE_URL is the anytymfly_app role (deployment/db/create-app-role.sql), which cannot bypass it: every franchise,
+    # white-label and lead-based request runs on it. RLS_MODE=enforce (the default here) makes the API refuse to start unless that is proven.
+    # Set RLS_MODE=off only to opt out knowingly. Migrations always use the owner.
+    DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+    TENANT_DATABASE_URL: postgresql://anytymfly_app:${APP_DB_PASSWORD:-}@postgres:5432/${POSTGRES_DB}?schema=public
+    RLS_MODE: ${RLS_MODE:-enforce}
+    REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+    NODE_ENV: production
+    # WhatsApp (Baileys) linked-device session: lives on the wadata volume so a deploy does not need a new QR scan.
+    WHATSAPP_AUTH_DIR: /data/whatsapp/auth
+    # Uploads (photos, videos, documents) are stored in S3 only; the app refuses local disk in production.
+    # Set S3_BUCKET, S3_PRIVATE_BUCKET, AWS_REGION and the AWS credentials in .env.
+    STORAGE_DRIVER: s3
+    API_PUBLIC_URL: https://${API_DOMAIN}
+    CLAMAV_HOST: clamav
+  restart: unless-stopped
+  logging: &logs { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    logging: *logs
+
+  redis:
+    image: redis:7
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}", "--appendonly", "yes"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    logging: *logs
+
+  # Virus scanner for uploads. Production refuses every upload while CLAMAV_HOST is unset (it fails closed).
+  # First start downloads the signature database (a couple of minutes) and clamd uses roughly 1 GB of RAM.
+  clamav:
+    image: clamav/clamav:stable
+    volumes: [clamdb:/var/lib/clamav]
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/clamdcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 180s
+    restart: unless-stopped
+    logging: *logs
+
+  # Applies migrations on every start, before the app processes come up.
+  migrate:
+    build: { context: ./backend, target: seed }
+    image: anytymfly-backend-seed
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+    command: ["npx", "prisma", "migrate", "deploy"]
+    depends_on: { postgres: { condition: service_healthy } }
+    restart: "no"
+
+  # API (HTTP :8000), background worker and realtime (WebSocket :8001) run as three processes in this one container
+  # (start-all.sh). If one crashes, the container restarts. Reachable as "backend" (and "api") on the compose network.
+  backend:
+    <<: *backend
+    command: ["/app/start-all.sh"]
+    volumes: [wadata:/data/whatsapp]
+    mem_limit: 1200m
+    networks: { default: { aliases: [api] } }
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8000/'+(process.env.API_PREFIX||'api/v1')+'/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  customer-web:
+    image: anytymfly-customer-web
+    build:
+      context: ./apps/customer-web
+      args:
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL}
+        NEXT_PUBLIC_APP_URL: ${PUBLIC_WEB_URL}
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}
+        NEXT_PUBLIC_APPLE_CLIENT_ID: ${NEXT_PUBLIC_APPLE_CLIENT_ID:-}
+    environment:
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      API_INTERNAL_URL: http://backend:8000/${API_PREFIX:-api/v1}
+    restart: unless-stopped
+    depends_on: { backend: { condition: service_healthy } }
+    logging: *logs
+
+  # The same storefront image, run in tenant mode: it looks up the visitor's hostname and shows that white-label
+  # business's branding. Kept separate so AnytymFly's own site stays fully static (tenant mode makes pages dynamic).
+  tenant-web:
+    # Same image as customer-web (built once there) - building it twice doubles disk use.
+    image: anytymfly-customer-web
+    environment:
+      TENANT_SITE_MODE: "on"
+      TENANT_SITE_SECRET: ${TENANT_SITE_SECRET:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      API_INTERNAL_URL: http://backend:8000/${API_PREFIX:-api/v1}
+    restart: unless-stopped
+    depends_on: { backend: { condition: service_healthy }, customer-web: { condition: service_started } }
+    logging: *logs
+
+  admin-portal:
+    build:
+      context: ./apps/admin-portal
+      args:
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL}
+        NEXT_PUBLIC_APP_URL: ${PUBLIC_ADMIN_URL}
+    environment:
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      API_INTERNAL_URL: http://backend:8000/${API_PREFIX:-api/v1}
+    restart: unless-stopped
+    depends_on: { backend: { condition: service_healthy } }
+    logging: *logs
+
+  caddy:
+    image: caddy:2
+    # Domains + automatic HTTPS (Let's Encrypt). 80 is needed for certificate issuance and the redirect to HTTPS.
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      WEB_DOMAIN: ${WEB_DOMAIN}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN}
+      API_DOMAIN: ${API_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:-admin@anytymfly.com}
+      TLS_ASK_SECRET: ${TLS_ASK_SECRET:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [customer-web, tenant-web, admin-portal, backend]
+    restart: unless-stopped
+    logging: *logs
+
+  # The single seed command:  docker compose run --rm seed
+  # Shares the postgres container's network so the seed scripts (which only accept a "localhost" database) can connect.
+  seed:
+    profiles: ["seed"]
+    build: { context: ./backend, target: seed }
+    image: anytymfly-backend-seed
+    env_file: .env
+    network_mode: "service:postgres"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:5432/${POSTGRES_DB}?schema=public
+      WITH_HOME_DEMO: ${WITH_HOME_DEMO:-0}
+      # The home page seed runs with NODE_ENV=development; this keeps its videos in S3 instead of the container's disk.
+      STORAGE_DRIVER: s3
+      # A small server cannot cut four 1440p clips at once at the default quality: one at a time, with a faster encode.
+      SEED_VIDEO_CONCURRENCY: ${SEED_VIDEO_CONCURRENCY:-1}
+      VIDEO_LOOP_PRESET: ${VIDEO_LOOP_PRESET:-veryfast}
+    # Two holiday seeds read this file from the storefront source (../../apps/customer-web from /app/scripts).
+    volumes:
+      - ./apps/customer-web/src/components/navbar/holiday-titles.json:/apps/customer-web/src/components/navbar/holiday-titles.json:ro
+    depends_on: { postgres: { condition: service_healthy } }
+
+volumes:
+  pgdata:
+  redisdata:
+  clamdb:
+  caddy_data:
+  caddy_config:
+  wadata:

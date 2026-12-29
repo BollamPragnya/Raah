@@ -1,0 +1,17 @@
+Tool: built-in image_gen, imagegen skill.
+Assets saved in public/images. These are generated travel inspiration images.
+
+india-explore-hero.png
+Create a photorealistic panoramic travel website banner 3:1 wide landscape of lush green Indian mountain ridges above a sea of white clouds at sunrise, golden sun at upper right, dramatic distant peak on right, bright pastel blue sky, atmospheric blue mountain layers, beautiful detailed green foreground, left third very light soft mist and pale sky for dark navy text overlay. Premium polished tourism photography style. No people, buildings, text, logos or UI.
+
+india-sikkim.png
+Photorealistic tourism travel inspiration photograph landscape 4:3, Sikkim Himalayan landscape, majestic white snowy mountain peaks and deep blue sky, small traditional Buddhist monastery with golden layered roof beside a serene alpine lake in foreground, evergreen trees, rich realistic natural detail, premium travel photography. No text, no logos or UI. Leave lower portion suitable for white text overlay.
+
+india-western-ghats.png
+Photorealistic travel inspiration photograph landscape 4:3 of Western Ghats in India: emerald green rolling mountain ridges, lush shola forests, misty white clouds floating in valleys, distant mountain layers, beautiful soft peach and gold sunrise sky, rich realistic foliage and natural light. Premium travel photography. No people, no lettering, no logos or UI.
+
+india-goa.png
+Photorealistic Goa India tropical beach travel inspiration photograph landscape 4:3. Golden sandy beach, tall arching coconut palms entering upper left, clear turquoise ocean and gently breaking waves, vivid blue sky with soft white clouds, lush palms and empty beach stretching into distance, natural realistic sunlight, premium tourism photography. No text, logos, borders or UI.
+
+india-himachal.png
+Photorealistic Himachal Pradesh India travel inspiration photograph landscape 4:3. Majestic snow covered Himalayan peaks, green pine forests and picturesque traditional wooden mountain village with slate roofs beside a rocky clear river, bright blue sky and natural daylight, authentic Himalayan landscape, premium travel photography style. No text, no logos or UI.

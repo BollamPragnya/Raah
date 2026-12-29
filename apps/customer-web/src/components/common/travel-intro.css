@@ -1,0 +1,112 @@
+﻿.travel-calendar {
+  width:min(90%,1240px);
+  margin:clamp(24px,3vw,52px) auto clamp(48px,6vw,88px);
+  color:var(--ink);
+}
+.travel-intro {
+  display:grid;
+  grid-template-columns: .85fr 1.15fr;
+  align-items:center;
+  gap:5%;
+}
+.travel-eyebrow,.travel-action,.travel-ticket li,.travel-options a {
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+}
+.travel-eyebrow {
+  color:var(--primary);
+  text-transform:uppercase;
+  letter-spacing:.16em;
+  font-size:.76rem;
+  font-weight:750;
+}
+#main .travel-copy h1,#main .travel-calendar h2 {
+  font-family:var(--font-archivo),system-ui,sans-serif;
+  font-weight:700;
+  letter-spacing:-.045em;
+}
+#main .travel-copy h1 {
+  font-size:clamp(3.3rem,5.25vw,4.9rem);
+  line-height:1;
+  margin:1rem 0;
+}
+.travel-copy h1 span {display:block;color:var(--primary)}
+.travel-summary,.travel-options p {color:var(--muted);line-height:1.7}
+.travel-summary {max-width:42ch;font-size:1.04rem}
+.travel-action {
+  width:fit-content;
+  background:var(--primary);
+  color:var(--primary-fg);
+  padding:.9rem 1.5rem;
+  border-radius:99px;
+  font-weight:700;
+  margin-top:1.5rem;
+}
+.travel-action:hover {background:var(--primary-hover)}
+.travel-ticket {
+  --stub:4.25rem;
+  position:relative;
+  background:var(--surface);
+  border-radius:22px;
+  padding:8px 8px 0;
+  box-shadow:0 10px 32px #421d4b10,0 0 0 1px var(--border);
+}
+.travel-photo {position:relative;aspect-ratio:2;overflow:hidden;border-radius:16px}
+.travel-photo img {object-fit:cover;transform:scale(1.06)}
+.travel-ticket ul {
+  display:flex;
+  justify-content:space-evenly;
+  align-items:center;
+  height:var(--stub);
+  border-top:1px dashed var(--border);
+  margin-top:8px;
+}
+.travel-ticket::before,.travel-ticket::after {
+  content:"";
+  position:absolute;
+  bottom:calc(var(--stub) - 10px);
+  width:20px;
+  height:20px;
+  background:var(--background);
+  border-radius:50%;
+}
+.travel-ticket::before {left:-10px}
+.travel-ticket::after {right:-10px}
+.travel-ticket li {font-weight:600;font-size:.9rem}
+.travel-ticket svg,.travel-options svg:first-child {color:var(--primary);width:20px}
+.travel-options,.travel-calendar #lineup,.travel-calendar #deals {
+  margin-top:clamp(32px,3.6vw,56px);
+  border-top:1px solid var(--border);
+  padding-top:clamp(24px,2.5vw,40px);
+}
+#main .travel-calendar h2 {font-size:clamp(1.55rem,2vw,2rem);line-height:1.2}
+.travel-options p {margin:.5rem 0 1.25rem;font-size:.95rem}
+.travel-options>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+.travel-options a {
+  padding:1.25rem;
+  gap:1rem;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--surface);
+  font-weight:650;
+  transition:background .2s,border-color .2s;
+}
+.travel-options a:is(:hover,:focus-visible) {background:var(--primary-soft);border-color:var(--primary)}
+.travel-options svg:last-child {margin-left:auto;width:18px}
+@media(max-width:850px) {
+  .travel-calendar {max-width:610px}
+  .travel-intro,.travel-options>div {grid-template-columns:1fr;gap:1.5rem}
+  .travel-options>div {gap:.65rem}
+  .travel-options a {padding:1rem}
+  #main .travel-copy h1 {font-size:clamp(2.15rem,7.9vw,3rem);margin:.8rem 0}
+  .travel-copy h1 span {display:inline}
+  .travel-summary {font-size:1rem;max-width:none}
+  .travel-action {margin-top:1rem}
+  .travel-ticket {--stub:3.6rem}
+  .travel-ticket li {gap:.35rem;font-size:clamp(.68rem,3vw,.9rem)}
+  .travel-ticket svg {width:16px}
+}
+@media(max-width:390px) {
+  .travel-ticket li {flex-direction:column;gap:0}
+}

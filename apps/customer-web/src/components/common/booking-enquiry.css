@@ -1,0 +1,32 @@
+@keyframes be-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes be-rise { from { opacity: 0; transform: translateY(18px) scale(.97) } to { opacity: 1; transform: none } }
+@keyframes be-pop { 0% { transform: scale(.5); opacity: 0 } 70% { transform: scale(1.12) } 100% { transform: scale(1); opacity: 1 } }
+@keyframes be-ring { 0% { box-shadow: 0 0 0 0 #22c55e55 } 100% { box-shadow: 0 0 0 18px #22c55e00 } }
+.be-backdrop { animation: be-fade .18s ease-out; background: #12294a80; backdrop-filter: blur(3px); }
+.be-card { animation: be-rise .26s cubic-bezier(.2, .8, .2, 1); }
+.be-pop { animation: be-pop .45s cubic-bezier(.2, .8, .2, 1) both, be-ring 1.4s ease-out .3s 2; }
+.be-field { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border: 1.5px solid #d3dce7; border-radius: 10px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.be-field:focus-within { border-color: #f04438; box-shadow: 0 0 0 4px #f0443820; }
+.be-field-error { border-color: #dc2626; }
+.be-error { display: block; margin: 4px 0 0 2px; color: #dc2626; font-size: 11px; line-height: 1.35; }
+.be-field svg { color: #7c96b3; flex: none; }
+.be-field:focus-within svg { color: #f04438; }
+.be-field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font-size: 13px; font-weight: 600; color: #12294a; box-shadow: none; padding: 0; }
+.be-field select { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font-size: 13px; font-weight: 600; color: #12294a; box-shadow: none; padding: 0; cursor: pointer; }
+.be-field select option:disabled { color: #b4c3d1; }
+.be-field input[type='date'] { cursor: pointer; }
+.be-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.be-seg button { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1.5px solid #d3dce7; border-radius: 10px; background: #fff; font-size: 13px; font-weight: 500; color: #0f1f4a; cursor: pointer; transition: background .15s, border-color .15s; }
+.be-seg button[aria-checked='true'] { border-color: #f04438; background: #fff3f3; font-weight: 700; }
+.be-radio { flex: none; width: 16px; height: 16px; border: 2px solid #9bb0c4; border-radius: 50%; background: #fff; }
+.be-seg button[aria-checked='true'] .be-radio { border-color: #f04438; background: radial-gradient(#f04438 0 4px, #fff 5px); }
+.be-seg button:focus-visible { outline: 2px solid #f04438; outline-offset: 1px; }
+.be-card { scroll-padding-block: 16px 96px; }
+.be-card fieldset { min-width: 0; border: 0; padding: 0; }
+.be-field input::placeholder { color: #9bb0c4; font-weight: 400; font-size: 13px; }
+.be-label { display: block; margin: 0 0 6px 2px; font-size: 13px; font-weight: 700; color: #0f1f4a; }
+.be-card .PhoneInput { border-radius: 10px; border-width: 1.5px; border-color: #d3dce7; min-height: 40px; }
+.be-card .PhoneInput input { padding-top: 9px; padding-bottom: 9px; }
+.be-submit { background: #f04438; box-shadow: 0 8px 18px #f0443833; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .be-backdrop, .be-card, .be-pop { animation: none } }
+.be-submit:hover:not(:disabled) { background: #e03a2f; }

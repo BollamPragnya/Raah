@@ -1,0 +1,141 @@
+/* A fixed 1000 x 540 copy of the storefront popup's wide layout (apps/customer-web/src/components/promo/promo.css). */
+.pp {
+  --ink: #3b0b52;
+  --purple: #7a1f96;
+  --pink: #d6125f;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  background: linear-gradient(115deg, #fff 35%, #f0e4fc 100%);
+  color: var(--ink);
+  font-family: inherit;
+}
+.pp-photo {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  clip-path: polygon(0 0, 90% 0, 76% 50%, 94% 100%, 0 100%);
+  background: #e7dff0;
+}
+.pp-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pp-nophoto {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: #8a7a99;
+  font-size: 18px;
+  font-weight: 600;
+}
+.pp-logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 4px 22px 8px 12px;
+  border-bottom-right-radius: 28px;
+  background: #fff;
+}
+.pp-logo img {
+  height: 56px;
+  width: auto;
+}
+.pp-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 56%;
+  margin-left: auto;
+  padding: 28px 28px 28px 8px;
+  text-align: center;
+}
+.pp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 30px 8px 16px;
+  background: linear-gradient(90deg, #6b1b8a, #a02bb8);
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+.pp-headline {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.pp-subline {
+  margin-top: -4px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #2a1038;
+}
+.pp-highlight {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 44px 12px;
+  background: linear-gradient(100deg, #ffd23f, #ffe483 50%, #ffc61f);
+  border-radius: 16px 44px 18px 40px / 34px 16px 30px 14px;
+  transform: rotate(-1.5deg);
+  line-height: 1;
+}
+.pp-highlight-prefix {
+  font-size: 26px;
+  font-weight: 700;
+}
+.pp-highlight-text {
+  font-size: 60px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.pp-perks {
+  display: grid;
+  width: 100%;
+  list-style: none;
+  padding: 0;
+}
+.pp-perk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 6px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.pp-perk + .pp-perk {
+  border-left: 1px solid #cdb9e0;
+}
+.pp-perk strong {
+  display: block;
+  font-weight: 700;
+}
+.pp-perk-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  color: var(--purple);
+}
+.pp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 44px;
+  border-radius: 999px;
+  background: var(--pink);
+  box-shadow: 0 10px 24px -8px rgb(214 18 95 / 0.65);
+  color: #fff;
+  font-size: 21px;
+  font-weight: 800;
+}

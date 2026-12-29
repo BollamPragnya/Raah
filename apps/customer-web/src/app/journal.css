@@ -1,0 +1,183 @@
+
+
+.storefront-navbar,.storefront-navbar .container-page {background:var(--background)}
+.storefront-navbar .navbar-book {background:var(--primary);border-radius:30px}
+.journey-nav {background:var(--surface-2);color:var(--muted)}
+.journey-nav a:last-child {border-color:var(--border)}
+#main :is(h1,h2,.journal-heading) {font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}
+#main .dis-wrap {margin:0 auto;max-width:1340px;width:90%}
+
+.cover {position:relative;isolation:isolate;width:96%;max-width:1800px;margin:20px auto 0;min-height:clamp(450px,56vh,660px);display:grid;place-items:center;color:white;background:var(--ink);border-radius:26px;padding:65px 5% 92px}
+.cover .trip-photo,.cover:after {position:absolute;inset:0;z-index:-2;border-radius:inherit;overflow:hidden}
+.cover:after {content:"";z-index:-1;background:linear-gradient(#28143255,#25102f85 45%,#28143255 73%,#25102f85)}
+.cover-copy {width:min(100%,740px);text-align:center;min-width:0}
+.cover-copy small,.hx-kicker {text-transform:uppercase;letter-spacing:.22em;font-size:11px;font-weight:700}
+.cover-copy small {display:flex;align-items:center;justify-content:center;gap:15px}
+.cover-copy small:before,.cover-copy small:after {content:"";width:36px;border-top:1px solid #fff9}
+#main .cover h1 {font:400 clamp(54px,7vw,108px)/1.03 Georgia,serif;letter-spacing:-.055em;color:white;margin:14px 0 32px}
+.cover h1 em {color:var(--petal,#f2dfbd)}
+.cover a,.cover-controls {display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600}
+.cover-controls {position:absolute;bottom:26px;inset-inline:3%;font-size:12px;font-variant-numeric:tabular-nums}
+.cover-controls a {margin-right:auto}
+.cover-controls button {display:grid;place-items:center;border-radius:50%;width:42px;height:42px;border:1px solid #fffb;background:#251d1726}
+.cover-controls button:hover {background:#fff3}
+.journal-search {position:relative;z-index:5;text-align:left;color:var(--ink)}
+#main .desk-field {padding:7px;border-radius:50px;box-shadow:0 8px 35px #24160829}
+#main .desk-field form,#main .desk-field form button {border-radius:50px}
+#main .desk-field form button {background:var(--primary)}
+#main .desk-popular {justify-content:center}
+#main .desk-popular :is(a,button,span,svg) {color:white}
+#main .desk-popular :is(a,button) {background:#25102f85;border-color:#ffffff80;backdrop-filter:blur(8px)}
+#main .desk-popular a:hover {background:#24102ebe}
+#main .dis-block {margin-block:clamp(38px,4vw,74px)}
+#main .dis-cards {gap:24px}
+#main .dis-trip .trip-photo {border-radius:16px;aspect-ratio:4/5}
+#main .dis-info small {color:var(--primary);letter-spacing:.09em;text-transform:uppercase}
+#main .dis-india {grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto;gap:24px 3%}
+#main .dis-india a {grid-row:auto;background:none;color:inherit;text-align:center;padding:0;justify-content:start;border-radius:0}
+#main .dis-india .trip-photo {position:relative;aspect-ratio:1;width:100%;border-radius:50%;margin-bottom:14px}
+#main .dis-india .trip-photo:after {display:none}
+#main .dis-india strong {font:normal 22px Georgia,serif}
+#main .dis-help,#main .dis-atlas {background:var(--surface-2);color:var(--ink);padding:4%;border-radius:0}
+#main :is(.dis-countries,.dis-filters) button {border:none;background:none;color:var(--muted);border-radius:0}
+#main :is(.dis-countries,.dis-filters) button[aria-pressed=true] {color:var(--primary);box-shadow:inset 0 -2px}
+#main .dis-stops a {border-radius:2px}
+#main .hd-curated .bd-reference-hero {width:94%;max-width:1440px;margin:24px auto;border-radius:3px}
+#main .hd-curated .hd-fact-card {border:0;border-radius:0;border-top:1px solid var(--border);box-shadow:none;background:none}
+#main .hd-curated .hd-day-card {border:0;border-top:1px solid var(--border);background:none;border-radius:0;box-shadow:none}
+#main .hd-curated .hd-tabs {background:var(--surface-2);border:0;border-radius:0}
+#main :is(.ds-hero,.ex-hero,.offers-hero,.events-intro,.planner-layout>div:first-child) {background:linear-gradient(90deg,#24102ebe,#421d4b33),var(--scene) center/cover;border-radius:0;text-align:left;padding:clamp(34px,6vw,110px) 6%}
+.ds-hero {--scene:url('/images/guides/grindelwald.webp')}
+.ex-hero {--scene:url('/images/guides/krabi.webp')}
+.offers-hero,.planner-layout {--scene:url('/images/india-goa.webp')}
+.events-intro {--scene:url('/images/events/tomorrowland-thailand-2026-finale.jpg')}
+#main :is(.ds-category,.ex-tile,.offers-search-panel,.route-directory article) {border-radius:3px;box-shadow:none}
+@media(min-width:900px){
+ #main :is(.ds-category-grid,.ex-tiles) {display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+ #main :is(.ds-category,.ex-tile) {min-height:360px}
+ #main :is(.ds-category,.ex-tile):first-child {grid-column:span 2}
+ #main[data-page="contact-us"] > div > .grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:850px){
+ .cover {width:94%;margin-top:12px;padding:48px 4% 86px;min-height:410px;border-radius:18px}
+ .cover-controls {inset-inline:5%;bottom:18px;gap:8px}
+ .cover-controls button {width:35px;height:35px}
+ #main .dis-india a {min-height:0}
+ #main .dis-india a>span:last-child {font-size:11px}
+ #main .dis-label {align-items:center}
+ #main .dis-label a {font-size:12px;gap:4px}
+ #main .dis-label svg {width:16px}
+ #main .dis-india {grid-template-columns:repeat(3,1fr)}
+ #main .dis-india strong {font-size:18px}
+ #main .dis-cards {gap:16px}
+}
+@media(max-width:560px){
+ #main .dis-india {grid-template-columns:repeat(3,minmax(0,1fr))}
+ #main .dis-cards {grid-template-columns:1fr}
+ #main .dis-trip .trip-photo {aspect-ratio:1.45}
+ #main .dis-info h3 {font-size:24px}
+ #main .cover h1 {font-size:13vw}
+}
+
+#main .ds-hero .ds-intro :is(h1,p,span),#main .ds-hero .ds-intro {color:white;text-shadow:0 2px 15px #24190d85}
+
+.journal-promos {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:20px}
+.journal-promos a {display:flex;gap:5%;align-items:center;padding:16px;background:var(--surface-2);font-size:14px}
+.journal-promos small {text-transform:uppercase;letter-spacing:.1em;color:var(--primary)}
+.journal-promos h3 {font:normal 25px Georgia,serif;margin:5px 0}
+.journal-promos svg:last-child {margin-left:auto;flex:none}
+.journal-promos .trip-photo {width:26%;aspect-ratio:1;flex:none;border-radius:50%}
+
+
+.paths {display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px;border-block:1px solid var(--border)}
+.paths a {position:relative;padding:23px 32px 23px 16px;font:normal clamp(18px,1.6vw,26px) Georgia,serif}
+.paths a:hover {background:var(--surface-2)}
+.paths svg {position:absolute;right:10px;bottom:24px;width:18px;color:var(--primary)}
+.paths small,.story small,.match-photo small {display:block;font:700 11px/1.4 var(--font-archivo),sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.paths small,.story small {color:var(--primary)}
+.match-page,.story {max-width:1160px;margin:12px auto 45px;display:grid;grid-template-columns:1fr 1fr}
+.match-page {background:white;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.match-photo,.match-page form,.story header {padding:clamp(24px,4vw,62px);display:flex;flex-direction:column;justify-content:center;gap:24px;min-width:0}
+.match-photo {color:white;background:linear-gradient(#25102f85,#24102ebe),url('/images/guides/grindelwald.webp') center/cover}
+#main :is(.match-photo,.story) h1 {font-size:clamp(37px,4.5vw,69px);line-height:1.02;color:inherit}
+.match-page form>label,.match-page legend {font-weight:700;font-size:17px}
+.match-page select {width:100%;display:block;padding:13px;margin-top:12px;font-size:15px;background:var(--background);border:1px solid var(--border);border-radius:8px}
+.match-page fieldset label {display:inline-block;cursor:pointer;font-size:14px;padding:10px 15px;border:1px solid var(--border);border-radius:22px;margin:10px 6px 0 0}
+.match-page label:has(input:checked) {background:var(--ink);color:white}
+.match-page label:has(input:focus-visible) {outline:3px solid var(--primary)}
+.match-page button,.story header a {display:flex;justify-content:center;align-items:center;gap:12px;background:var(--primary);color:white;border-radius:10px;padding:16px;font-weight:700}
+.match-page form a {text-align:center;font-size:14px;color:var(--primary)}
+.story header {align-items:start;padding-left:0}
+.story-photo {background:url('/images/guides/phi-phi.webp') center/cover;border-radius:50% 50% 12px 12px;min-height:300px}
+.story section {grid-column:1/-1;display:grid;grid-template-columns:40% 1fr;gap:5%;border-top:1px solid var(--border);margin-top:36px;padding-top:36px;line-height:1.8}
+.story h2 {font-size:32px;line-height:1.15}
+.story section a {color:var(--primary);text-decoration:underline}
+.story ol {list-style:decimal;padding-left:20px}
+.story li {margin-bottom:10px}
+@media(max-width:900px){
+ .paths {grid-template-columns:1fr 1fr}
+ .paths a {padding-left:4px}
+ .match-page,.story,.story section {grid-template-columns:1fr;gap:16px}
+ .match-photo,.story header {gap:14px}
+ .story header {padding:10px 0}
+}
+@media(min-width:1100px) and (max-width:1280px){
+ .storefront-navbar .nav-service {padding:0}
+ .storefront-navbar .nav-item {font-size:13px;padding-inline:6px}
+}
+
+
+/* Shared travel navigation and page frames */
+body[data-storefront="main"] {
+ --background:#f7f5ef; --surface:#fff; --surface-2:#edf2ec;
+ --ink:#193b34; --foreground:var(--ink); --ink-2:#34594e; --muted:#61736b;
+ --primary:#176b5b; --primary-hover:#105346; --primary-soft:#e7f1eb; --primary-ink:#105346;
+ --accent:var(--primary); --accent-hover:var(--primary-hover); --accent-soft:var(--primary-soft);
+ --accent-ink:var(--primary-ink); --paper:#faf8f1; --border:#dce5dc;
+ --brass:var(--primary); --brass-light:#dfb77c; --ring:#176b5b; --sky:#27816b;
+ --petal:#f2dfbd;
+}
+.storefront-navbar,.storefront-navbar .container-page {background:white}
+.storefront-navbar .navbar-book {background:var(--ink);border-radius:12px;text-transform:none;letter-spacing:0}
+.storefront-navbar .nav-service:has(.is-active),.storefront-navbar .nav-service:hover {box-shadow:none;background:var(--primary-soft);border-radius:10px}
+.storefront-navbar .nav-item {padding-block:13px}
+.journey-nav {background:var(--surface-2);color:var(--muted);padding-block:12px}
+.journey-space {flex:1}
+.journey-nav>span {margin-right:0}
+body[data-storefront="main"] footer {color:var(--ink);background:var(--primary-soft)}
+body[data-storefront="main"] footer>div:last-child {background:var(--paper)}
+.storefront-navbar .navbar-book:hover,#main .desk-field form button:hover {background:var(--primary-hover)}
+#main .desk-field:focus-within {outline-color:var(--petal)}
+#main .paths a:nth-child(3):not(:hover) {background:var(--surface-2)}
+#main .paths a:nth-child(4):not(:hover) {background:#fceee9}
+#main .paths {border:0;gap:12px}
+#main .paths a {border-radius:14px;background:var(--primary-soft);padding:22px 32px 22px 18px;font:600 clamp(17px,1.5vw,23px)/1.2 var(--font-archivo),sans-serif;letter-spacing:-.03em}
+#main .paths a:first-child,#main .paths a:hover {color:white;background:var(--ink)}
+#main .paths a:is(:first-child,:hover) :is(svg,small) {color:var(--petal,#f2dfbd)}
+#main .dis-india .trip-photo {border-radius:18px;aspect-ratio:4/5}
+#main .dis-india strong {font:600 18px var(--font-archivo),sans-serif}
+#main .dis-atlas {border-radius:22px}
+#main .dis-help {border-radius:20px;background:var(--ink);color:white}
+#main .dis-help a {background:var(--petal,#f2dfbd);color:var(--ink)}
+#main :is(.ds-hero,.ex-hero,.offers-hero,.events-intro) {width:92%;max-width:1350px;margin:26px auto;border-radius:22px;padding:clamp(30px,5vw,68px) 5%;overflow:visible}
+#main :is(.ds-hero,.ex-hero,.offers-hero,.events-intro) h1 {font:600 clamp(34px,4.2vw,66px)/1.08 var(--font-archivo),sans-serif;color:white;letter-spacing:-.045em}
+#main :is(.ds-category-grid .ds-category,.ex-tiles .ex-tile,.offer-card,.offers-search-panel) {border-radius:18px;overflow:hidden}
+#main .offers-search-panel {overflow:visible}
+#main :is(.ds-category-grid,.ex-tiles) {gap:18px}
+#main .planner-layout>div:first-child {border-radius:20px}
+#main[data-page="contact-us"] section {border-radius:18px;box-shadow:none}
+@media(min-width:900px){
+ #main .ds-category-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+ #main .ds-category-grid .ds-category:nth-child(n) {grid-column:auto;min-height:380px}
+ #main .ex-tiles {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main .ex-tiles .ex-tile:nth-child(n) {grid-column:auto;min-height:280px}
+}
+@media(max-width:700px){
+ .journey-nav .journey-match {display:none}
+ #main .paths a {padding:18px 9px;font-size:16px}
+ #main .paths a svg {display:none}
+ #main .paths small {font-size:10px}
+ #main .dis-india strong {font-size:15px}
+ #main :is(.ds-hero,.ex-hero,.offers-hero,.events-intro) {margin:14px auto}
+}
+

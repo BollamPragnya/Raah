@@ -1,0 +1,14 @@
+Tool: built-in image_gen, imagegen skill.
+Assets and final prompts:
+
+destinations-hero.png
+Panoramic premium travel website hero banner, 3:1 landscape. A beautiful photorealistic seamless travel collage: pale blue sky and white clouds with soft misty green mountains across the left half, leaving left half quiet and light for dark navy website text. On right half blend India Gate in New Delhi, tropical turquoise lagoon and overwater bungalows, Rome Colosseum, and Eiffel Tower at far right, with realistic sunlight and soft atmospheric transitions. Clean bright natural colors, gentle soft white fade along bottom edge, polished travel photography. No text, no lettering, no logos, no UI.
+
+destinations-india.png
+Photorealistic premium travel photograph, landscape 4:3. Hampi India Virupaksha temple tall carved gopuram centered, majestic ancient sandstone temple ruins and rocky hills in background, warm glowing golden sunset from upper left, layered historic architecture and green trees. Rich detail, natural realistic light, no people in foreground, no words or logos. Composition supports white website title overlay at bottom.
+
+destinations-international.png
+Photorealistic premium Paris travel photograph, landscape 4:3. Eiffel Tower prominent on right center overlooking Seine river in foreground, Parisian skyline and bridges, beautiful peach and pale gold sunset clouds and light blue sky, reflected sunlight in water. Rich natural detail, no text, logos, borders or UI. Composition supports white title overlay at bottom.
+
+destinations-islands.png
+Photorealistic luxury tropical island travel photograph, landscape 4:3. Clear turquoise lagoon, white sandy beach on right, arching coconut palms, beautiful thatched overwater bungalows reaching into water, lush steep tropical mountain behind, bright blue sky and fluffy clouds. Premium travel brochure photography in realistic sunlight, vivid natural aqua and green. No text, logos, borders, UI or people. Composition supports white title overlay at bottom.

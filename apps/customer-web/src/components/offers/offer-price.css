@@ -1,0 +1,20 @@
+/* Before/after price for a trip an offer covers. Own elements and classes, so card styles for strong/span/small
+   (which shrink and fade those) never reach it. */
+.offer-price { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.offer-price.op-center { align-items: center; text-align: center; }
+@media (min-width: 768px) { .offer-price.op-md-center { align-items: center; text-align: center; } }
+.offer-price p { margin: 0; }
+.offer-price .op-was { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #4a5d75; line-height: 1.2; }
+.offer-price .op-was s { font-weight: 800; color: #3a4d66; text-decoration-line: line-through; text-decoration-color: #e11d48; text-decoration-thickness: 2px; }
+.offer-price .op-code { display: inline-block; border-radius: 6px; background: #e11d48; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .03em; padding: 2px 7px; }
+.offer-price .op-now { font-size: 28px; font-weight: 850; letter-spacing: -.03em; line-height: 1.15; color: #0d2e56; }
+.offer-price.op-compact .op-now { font-size: 24px; }
+.offer-price .op-save { display: inline-block; margin-top: 3px; border: 1px solid #bfe8cf; border-radius: 999px; background: #e9f8ef; color: #0d7a3c; font-size: 12px; font-weight: 700; line-height: 1.35; padding: 3px 10px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .offer-price .op-was { color: #a9b8cb; }
+  :root:not([data-theme="light"]) .offer-price .op-now { color: #f1f5fb; }
+  :root:not([data-theme="light"]) .offer-price .op-save { border-color: #1d5a37; background: #0f2f1e; color: #7fe0a6; }
+}
+:root[data-theme="dark"] .offer-price .op-was { color: #a9b8cb; }
+:root[data-theme="dark"] .offer-price .op-now { color: #f1f5fb; }
+:root[data-theme="dark"] .offer-price .op-save { border-color: #1d5a37; background: #0f2f1e; color: #7fe0a6; }

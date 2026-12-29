@@ -1,0 +1,60 @@
+/* Full-page loading screen (full-page-loader.tsx): the page fades behind a light veil and the loader sits on top. */
+
+.page-takeover {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* "safe" keeps the top reachable if a short landscape phone cannot fit the whole loader. */
+  justify-content: safe center;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* An even, light veil: the page shows faintly behind, with no glow or halo around the loader. */
+  background: rgb(244 248 252 / 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+/* Without backdrop blur the veil is made a little denser so the page behind does not compete with the loader. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .page-takeover {
+    background-color: rgb(244 248 252 / 0.94);
+  }
+}
+/* Holds a screenful of height for a route's loading screen so the footer does not jump when the page streams in. */
+main#main > .page-takeover-space {
+  min-height: 100svh;
+}
+.page-takeover:focus {
+  outline: none;
+}
+
+/* The loader sits straight on the veil: no box, border or shadow. */
+.page-takeover > .brl {
+  width: min(40rem, 100%);
+  min-height: 0;
+  padding: 1.5rem 1rem;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Inside an open modal dialog: hide the dialog's own panel and dark backdrop while loading, so the screen looks the
+   same as anywhere else. visibility keeps the dialog's layout, so it comes back exactly as it was. */
+dialog:has(> .page-takeover) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+dialog:has(> .page-takeover) > :not(.page-takeover) {
+  visibility: hidden;
+}
+dialog:has(> .page-takeover)::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

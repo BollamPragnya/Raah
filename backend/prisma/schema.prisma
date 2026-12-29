@@ -1,0 +1,3863 @@
+// AnytymFly - Phase 1 schema.
+//
+// Conventions (docs: Service Implementation Guide 2.1)
+//  * IDs: UUIDv7 generated in the application (time-ordered, index friendly).
+//  * Money: integer minor units (paise) + ISO currency; never floats.
+//  * Time: UTC in the database.
+//  * Soft delete only for catalogue (deletedAt). Bookings/payments are never deleted.
+//  * Modules never read each other's tables. References across modules are plain
+//    UUID columns with no Prisma relation, so a module can be lifted out later.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Shared infrastructure tables
+// ---------------------------------------------------------------------------
+
+model IdempotencyKey {
+  id             String   @id @db.Uuid
+  scope          String
+  key            String
+  requestHash    String
+  status         String // IN_PROGRESS | COMPLETED
+  responseStatus Int?
+  responseBody   Json?
+  createdAt      DateTime @default(now())
+  expiresAt      DateTime
+
+  @@unique([scope, key])
+  @@index([expiresAt])
+  @@map("idempotency_keys")
+}
+
+model OutboxEvent {
+  id            String    @id @db.Uuid
+  name          String
+  aggregateType String
+  aggregateId   String
+  payload       Json
+  correlationId String?
+  createdAt     DateTime  @default(now())
+  publishedAt   DateTime?
+
+  @@index([publishedAt, id])
+  @@map("outbox_events")
+}
+
+model ProcessedEvent {
+  eventId     String
+  handler     String
+  completedAt DateTime @default(now())
+
+  @@id([eventId, handler])
+  @@map("processed_events")
+}
+
+model AuditLog {
+  id            String   @id @db.Uuid
+  actorId       String   @db.Uuid
+  action        String
+  entityType    String
+  entityId      String
+  before        Json?
+  after         Json?
+  ip            String?
+  correlationId String?
+  createdAt     DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@index([createdAt(sort: Desc), id(sort: Desc)])
+  @@index([action, createdAt(sort: Desc)])
+  @@map("audit_logs")
+}
+
+model FeatureFlag {
+  key         String   @id
+  enabled     Boolean  @default(false)
+  rolloutPct  Int      @default(100)
+  rules       Json? // { "roles": [...], "userIds": [...] }
+  description String?
+  updatedAt   DateTime @updatedAt
+
+  @@map("feature_flags")
+}
+
+// ---------------------------------------------------------------------------
+// identity
+// ---------------------------------------------------------------------------
+
+enum UserKind {
+  CUSTOMER
+  STAFF
+  PARTNER
+  /// A franchise or white-label business user. Never carries platform roles; access comes from TenantMembership.
+  TENANT
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum RoleName {
+  CUSTOMER
+  SUPER_ADMIN
+  ADMIN
+  OPS_MANAGER
+  CONSULTANT
+  SUPPORT_AGENT
+  FINANCE
+  CONTENT_EDITOR
+  PARTNER
+}
+
+model User {
+  id                String     @id @db.Uuid
+  kind              UserKind   @default(CUSTOMER)
+  phone             String?    @unique
+  email             String?    @unique
+  name              String?
+  status            UserStatus @default(ACTIVE)
+  roles             RoleName[]
+  locale            String     @default("en")
+  /// ISO 3166-1 alpha-2 country the user registered with; drives the checkout currency.
+  country           String?
+  preferredCurrency String?
+  /// Profile photo shown in the staff consoles (a PROFILE_PHOTO upload); null shows initials.
+  avatarUrl         String?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+  deletedAt         DateTime?
+
+  staff      StaffCredential?
+  travellers Traveller[]
+  sessions   Session[]
+  oauth      OAuthIdentity[]
+
+  @@map("users")
+}
+
+model StaffCredential {
+  userId         String    @id @db.Uuid
+  passwordHash   String
+  totpSecretEnc  String?
+  totpEnabled    Boolean   @default(false)
+  ipAllowlist    String[]
+  failedAttempts Int       @default(0)
+  lockedUntil    DateTime?
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("staff_credentials")
+}
+
+model Traveller {
+  id                String    @id @db.Uuid
+  userId            String    @db.Uuid
+  firstName         String
+  lastName          String
+  dob               DateTime  @db.Date
+  gender            String?
+  nationality       String?
+  passportNumberEnc String? // envelope-encrypted (KMS data key)
+  passportLast4     String?
+  passportExpiry    DateTime? @db.Date
+  isPrimary         Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  deletedAt         DateTime?
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("travellers")
+}
+
+model Session {
+  id        String    @id @db.Uuid
+  userId    String    @db.Uuid
+  familyId  String    @db.Uuid
+  tokenHash String    @unique
+  parentId  String?   @db.Uuid
+  usedAt    DateTime?
+  revokedAt DateTime?
+  expiresAt DateTime
+  ip        String?
+  userAgent String?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([familyId])
+  @@index([userId])
+  @@map("sessions")
+}
+
+model OtpAttempt {
+  id          String    @id @db.Uuid
+  phone       String
+  purpose     String    @default("LOGIN")
+  salt        String
+  codeHash    String
+  attempts    Int       @default(0)
+  maxAttempts Int       @default(3)
+  lockedUntil DateTime?
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  ip          String?
+  createdAt   DateTime  @default(now())
+
+  @@index([phone, createdAt])
+  @@map("otp_attempts")
+}
+
+model OAuthIdentity {
+  id        String   @id @db.Uuid
+  provider  String // google | apple
+  subject   String
+  userId    String   @db.Uuid
+  email     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, subject])
+  @@map("oauth_identities")
+}
+
+/// ID tokens already exchanged for a session. A token can be used once; rows expire with the token.
+model OAuthTokenUse {
+  tokenHash String   @id
+  provider  String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expiresAt])
+  @@map("oauth_token_uses")
+}
+
+// ---------------------------------------------------------------------------
+// catalogue + cms
+// ---------------------------------------------------------------------------
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model Destination {
+  id          String        @id @db.Uuid
+  slug        String        @unique
+  name        String
+  country     String
+  region      String?
+  lat         Float?
+  lng         Float?
+  summary     String?
+  description Json?
+  heroMediaId String?       @db.Uuid
+  gallery     Json? // [{ mediaId, caption? }] photos and videos
+  highlights  Json? // [{ name, description?, mediaId? }] places covered
+  status      ContentStatus @default(DRAFT)
+  sortOrder   Int           @default(0)
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  packages    Package[]
+  events      Event[]
+  experiences Experience[]
+
+  @@map("destinations")
+}
+
+model Collection {
+  id          String        @id @db.Uuid
+  slug        String        @unique
+  name        String
+  description String?
+  status      ContentStatus @default(DRAFT)
+  items       Json // [{ itemType, itemId, sortOrder }]
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  @@map("collections")
+}
+
+model Package {
+  id                 String        @id @db.Uuid
+  slug               String        @unique
+  title              String
+  summary            String?
+  description        Json?
+  destinationId      String        @db.Uuid
+  durationDays       Int
+  durationNights     Int           @default(0)
+  basePricePaise     Int
+  /// Price before the offer. When it is above basePricePaise the package is on offer and listed under Offers.
+  originalPricePaise Int?
+  /// Scheduled offer: the worker moves the package to offerPricePaise between offerStartsAt and offerEndsAt, then back.
+  offerPricePaise    Int?
+  offerStartsAt      DateTime?
+  offerEndsAt        DateTime?
+  currency           String        @default("INR")
+  isInternational    Boolean       @default(false)
+  tags               String[]
+  inclusions         String[]
+  exclusions         String[]
+  heroMediaId        String?       @db.Uuid
+  gallery            Json? // [{ mediaId, caption? }] photos and videos
+  highlights         Json? // [{ name, description?, mediaId? }] places covered
+  /// Slots with allowed swaps used by the customiser: [{id, dayNumber, kind, defaultOptionId, options:[{id,label,refType,refId,costPaise}]}]
+  customisationGraph Json?
+  status             ContentStatus @default(DRAFT)
+  ratingAvg          Float?
+  ratingCount        Int           @default(0)
+  publishedAt        DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  deletedAt          DateTime?
+
+  destination Destination  @relation(fields: [destinationId], references: [id])
+  days        PackageDay[]
+  batches     Batch[]
+
+  @@index([destinationId, status])
+  @@map("packages")
+}
+
+model PackageDay {
+  id          String  @id @db.Uuid
+  packageId   String  @db.Uuid
+  dayNumber   Int
+  title       String
+  description String?
+  propertyId  String? @db.Uuid
+  activities  Json? // [{ title, experienceId?, durationMinutes }]
+  package     Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@unique([packageId, dayNumber])
+  @@map("package_days")
+}
+
+/// A sailing product: a ship, a route of ports, and cabin categories priced per person.
+/// Dated sailings are Batches (and Departures in inventory) exactly like packages; seats are berths.
+
+/// One day of the route: a port of call or a day at sea.
+
+/// A cabin category. pricePaise is per person (two sharing); it is the base fare of this category.
+
+model Experience {
+  id                 String        @id @db.Uuid
+  slug               String        @unique
+  title              String
+  summary            String?
+  description        Json?
+  destinationId      String        @db.Uuid
+  durationHours      Float?
+  basePricePaise     Int
+  /// Offer fields work as on Package.
+  originalPricePaise Int?
+  offerPricePaise    Int?
+  offerStartsAt      DateTime?
+  offerEndsAt        DateTime?
+  currency           String        @default("INR")
+  tags               String[]
+  heroMediaId        String?       @db.Uuid
+  gallery            Json? // [{ mediaId, caption? }] photos and videos
+  highlights         Json? // [{ name, description?, mediaId? }] places covered
+  status             ContentStatus @default(DRAFT)
+  ratingAvg          Float?
+  ratingCount        Int           @default(0)
+  publishedAt        DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  deletedAt          DateTime?
+
+  destination Destination @relation(fields: [destinationId], references: [id])
+  batches     Batch[]
+
+  @@index([destinationId, status])
+  @@map("experiences")
+}
+
+/// A dated event trip sold as one package: a festival, concert, race or show, with the stay, transfers and entry.
+/// Unlike a Package it is pinned to real calendar dates and is shown in its own Events section on the website.
+model Event {
+  id                    String        @id @db.Uuid
+  slug                  String        @unique
+  title                 String
+  /// The short line under the title, e.g. "More music. More magic."
+  tagline               String?
+  summary               String?
+  description           Json?
+  destinationId         String        @db.Uuid
+  /// Where it happens, shown on the card and page, e.g. "Chonburi, Thailand".
+  venue                 String?
+  /// The event's own dates. endDate is the last day of the trip.
+  startDate             DateTime      @db.Date
+  endDate               DateTime      @db.Date
+  durationDays          Int
+  durationNights        Int           @default(0)
+  /// Per person, two sharing a room (the price the poster advertises).
+  basePricePaise        Int
+  /// Price before the offer. When it is above basePricePaise the event is on offer.
+  originalPricePaise    Int?
+  /// Added per person for a room of their own. Null means a single room is not sold.
+  singleSupplementPaise Int?
+  /// Per person for a third guest sharing a room. Null means a third guest pays the normal price.
+  tripleSharingPaise    Int?
+  /// Per child sharing with adults. Null falls back to the usual child share of the adult price.
+  childPricePaise       Int?
+  currency              String        @default("INR")
+  /// What the price covers, e.g. "per person (excluding flights), twin sharing basis".
+  priceNote             String?
+  /// Bookings open at this moment. Null means they are open as soon as the event is published.
+  salesOpenAt           DateTime?
+  /// Bookings close at this moment. Null means they close when the event starts.
+  salesCloseAt          DateTime?
+  isInternational       Boolean       @default(false)
+  /// Shown as an urgency line on the card and page, e.g. "Limited seats".
+  seatsNote             String?
+  tags                  String[]
+  inclusions            String[]
+  exclusions            String[]
+  heroMediaId           String?       @db.Uuid
+  gallery               Json? // [{ mediaId, caption? }] photos and videos (uploads or pasted YouTube/Vimeo links)
+  highlights            Json? // [{ name, description?, mediaId? }]
+  /// Lower numbers come first in the Events list and on the home page.
+  sortOrder             Int           @default(0)
+  /// Show this event on the customer home page.
+  featured              Boolean       @default(false)
+  status                ContentStatus @default(DRAFT)
+  publishedAt           DateTime?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  deletedAt             DateTime?
+
+  destination Destination @relation(fields: [destinationId], references: [id])
+  days        EventDay[]
+
+  @@index([destinationId, status])
+  @@index([status, startDate])
+  @@map("events")
+}
+
+/// One day of an event's itinerary.
+model EventDay {
+  id          String  @id @db.Uuid
+  eventId     String  @db.Uuid
+  dayNumber   Int
+  title       String
+  description String?
+  event       Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, dayNumber])
+  @@map("event_days")
+}
+
+/// A scheduled run of a package, experience or cruise (e.g. "Goa weekend, 12-14 Nov").
+model Batch {
+  id           String        @id @db.Uuid
+  packageId    String?       @db.Uuid
+  experienceId String?       @db.Uuid
+  label        String?
+  startDate    DateTime      @db.Date
+  endDate      DateTime?     @db.Date
+  status       ContentStatus @default(DRAFT)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
+
+  package      Package?      @relation(fields: [packageId], references: [id])
+  experience   Experience?   @relation(fields: [experienceId], references: [id])
+  pickupPoints PickupPoint[]
+
+  @@index([packageId, startDate])
+  @@index([experienceId, startDate])
+  @@map("batches")
+}
+
+model PickupPoint {
+  id         String  @id @db.Uuid
+  batchId    String  @db.Uuid
+  name       String
+  address    String?
+  lat        Float?
+  lng        Float?
+  pickupTime String? // "HH:mm" local
+  batch      Batch   @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@index([batchId])
+  @@map("pickup_points")
+}
+
+
+
+enum MediaStatus {
+  PENDING
+  READY
+  FAILED
+  REJECTED
+}
+
+model Media {
+  id           String      @id @db.Uuid
+  key          String      @unique
+  mime         String
+  sizeBytes    Int?
+  width        Int?
+  height       Int?
+  alt          String?
+  status       MediaStatus @default(PENDING)
+  variants     Json? // { "thumb": { webp, avif }, ... } keys
+  uploadedBy   String?     @db.Uuid
+  /// What the file is for: CATALOGUE | CMS | PARTNER_PHOTO | KYC_DOCUMENT (media upload policy).
+  purpose      String      @default("CATALOGUE")
+  /// public (served by the CDN) or private (signed links only).
+  bucket       String      @default("public")
+  /// Who may use the file: STAFF | PARTNER | USER, and that partner's or user's id.
+  ownerType    String?
+  ownerId      String?     @db.Uuid
+  originalName String?
+  /// Virus scan verdict: CLEAN | INFECTED | ERROR (null before the scan).
+  scanStatus   String?
+  rejectReason String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([ownerType, ownerId])
+  @@map("media")
+}
+
+model Page {
+  id          String        @id @db.Uuid
+  slug        String        @unique
+  title       String
+  status      ContentStatus @default(DRAFT)
+  blocks      Json // validated by zod block schemas
+  seo         Json?
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  @@map("pages")
+}
+
+enum DraftStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  DISCARDED
+}
+
+/// Draft/published versioning for any catalogue/cms entity with scheduled publish.
+model ContentDraft {
+  id          String      @id @db.Uuid
+  entityType  String // destination | package | experience | property | page | collection
+  entityId    String?     @db.Uuid // null when the entity does not exist yet
+  data        Json
+  version     Int         @default(1)
+  status      DraftStatus @default(DRAFT)
+  publishAt   DateTime?
+  authorId    String      @db.Uuid
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  publishedAt DateTime?
+
+  @@index([entityType, entityId])
+  @@index([status, publishAt])
+  @@map("content_drafts")
+}
+
+model Redirect {
+  id        String   @id @db.Uuid
+  fromPath  String   @unique
+  toPath    String
+  status    Int      @default(301)
+  createdAt DateTime @default(now())
+
+  @@map("redirects")
+}
+
+// ---------------------------------------------------------------------------
+// search
+// ---------------------------------------------------------------------------
+
+model SearchQueryLog {
+  id          String   @id @db.Uuid
+  query       String
+  type        String?
+  filters     Json?
+  resultCount Int
+  userId      String?  @db.Uuid
+  createdAt   DateTime @default(now())
+
+  @@index([resultCount, createdAt])
+  @@map("search_queries")
+}
+
+model SearchSynonym {
+  id     String   @id @db.Uuid
+  terms  String[] // equivalent terms, e.g. [bali, indonesia]
+  active Boolean  @default(true)
+
+  @@map("search_synonyms")
+}
+
+model SearchRankingConfig {
+  id        Int      @id @default(1)
+  weights   Json // { text, conversion, rating, margin }
+  updatedBy String?  @db.Uuid
+  updatedAt DateTime @updatedAt
+
+  @@map("search_ranking_config")
+}
+
+// ---------------------------------------------------------------------------
+// inventory
+// ---------------------------------------------------------------------------
+
+enum DepartureStatus {
+  OPEN
+  CLOSED
+  CANCELLED
+}
+
+model Departure {
+  id        String          @id @db.Uuid
+  itemType  String // PACKAGE | EXPERIENCE | CRUISE | ROOM_TYPE
+  itemId    String          @db.Uuid
+  batchId   String?         @db.Uuid
+  date      DateTime        @db.Date
+  endDate   DateTime?       @db.Date
+  status    DepartureStatus @default(OPEN)
+  createdAt DateTime        @default(now())
+
+  capacity BatchCapacity?
+  holds    Hold[]
+
+  @@unique([itemType, itemId, date])
+  @@index([itemType, itemId])
+  @@map("departures")
+}
+
+model BatchCapacity {
+  departureId  String    @id @db.Uuid
+  total        Int
+  held         Int       @default(0)
+  sold         Int       @default(0)
+  lowThreshold Int       @default(3)
+  updatedAt    DateTime  @updatedAt
+  departure    Departure @relation(fields: [departureId], references: [id], onDelete: Cascade)
+
+  @@map("batch_capacity")
+}
+
+model RateCalendar {
+  id        String   @id @db.Uuid
+  itemType  String
+  itemId    String   @db.Uuid
+  date      DateTime @db.Date
+  costPaise Int
+  currency  String   @default("INR")
+  minStay   Int?
+  /// Not sold on this date (for a room: no check-in or stay over this night).
+  closed    Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  @@unique([itemType, itemId, date])
+  @@map("rate_calendar")
+}
+
+enum HoldStatus {
+  ACTIVE
+  COMMITTED
+  RELEASED
+  EXPIRED
+}
+
+model Hold {
+  id          String     @id @db.Uuid
+  departureId String     @db.Uuid
+  qty         Int
+  status      HoldStatus @default(ACTIVE)
+  ownerRef    String? // user or cart id, for diagnostics
+  bookingId   String?    @db.Uuid
+  expiresAt   DateTime
+  createdAt   DateTime   @default(now())
+  settledAt   DateTime?
+  departure   Departure  @relation(fields: [departureId], references: [id])
+
+  @@index([status, expiresAt])
+  @@index([bookingId])
+  @@map("holds")
+}
+
+// ---------------------------------------------------------------------------
+// supplier-adapters
+// ---------------------------------------------------------------------------
+
+model SupplierRequest {
+  id            String   @id @db.Uuid
+  supplier      String
+  operation     String
+  correlationId String?
+  request       Json?
+  response      Json?
+  statusCode    Int?
+  success       Boolean
+  latencyMs     Int
+  costPaise     Int?
+  createdAt     DateTime @default(now())
+
+  @@index([supplier, createdAt])
+  @@index([correlationId])
+  @@map("supplier_requests")
+}
+
+model SupplierMapping {
+  id           String @id @db.Uuid
+  supplier     String
+  entityType   String // airport | city | hotel
+  internalCode String
+  supplierCode String
+
+  @@unique([supplier, entityType, internalCode])
+  @@map("supplier_mappings")
+}
+
+/// A reservation at a supplier: a flight PNR or a hotel confirmation number.
+model Pnr {
+  id            String    @id @db.Uuid
+  bookingId     String    @db.Uuid
+  bookingItemId String?   @db.Uuid
+  userId        String    @db.Uuid
+  kind          String    @default("FLIGHT") // FLIGHT | HOTEL
+  supplier      String
+  pnr           String? // PNR / confirmation number; null until booked
+  status        String // PENDING | BOOKED | TICKETED | CONFIRMED | CANCELLED | FAILED
+  expiresAt     DateTime? // ticket-by time
+  departureAt   DateTime? // drives fare-rule penalties and status polling
+  paidPaise     Int       @default(0)
+  fareRules     String?
+  /// Encrypted envelope of the booking request (passengers/contact) until sent to the supplier.
+  requestEnc    String?
+  payload       Json? // non-sensitive: offerRef, flight keys, last known status
+  failureReason String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  tickets Ticket[]
+
+  @@index([bookingId])
+  @@index([kind, status, departureAt])
+  @@map("pnrs")
+}
+
+model Ticket {
+  id           String   @id @db.Uuid
+  pnrId        String   @db.Uuid
+  travellerRef String
+  ticketNumber String
+  status       String
+  issuedAt     DateTime @default(now())
+  pnr          Pnr      @relation(fields: [pnrId], references: [id], onDelete: Cascade)
+
+  @@index([pnrId])
+  @@map("tickets")
+}
+
+// ---------------------------------------------------------------------------
+// pricing
+// ---------------------------------------------------------------------------
+
+model MarkupRule {
+  id            String    @id @db.Uuid
+  name          String
+  scope         String // GLOBAL | PRODUCT_TYPE | DESTINATION | ITEM
+  productType   String?
+  destinationId String?   @db.Uuid
+  itemId        String?   @db.Uuid
+  kind          String // PERCENT | FLAT
+  valueBps      Int?
+  flatPaise     Int?
+  agentId       String?   @db.Uuid // net-rate rule for one B2B agent
+  /// RETAIL (customers on the website; every rule so far) | LEAD_PARTNER (what AnytymFly adds when a lead-based partner buys). Partner rules never price retail customers.
+  audience      String    @default("RETAIL")
+  /// Set = this rule is for one lead-based business only (audience LEAD_PARTNER).
+  tenantId      String?   @db.Uuid
+  /// The resulting markup is kept between these bounds (paise), whatever the percentage works out to.
+  minPaise      Int?
+  maxPaise      Int?
+  priority      Int       @default(0)
+  active        Boolean   @default(true)
+  effectiveFrom DateTime
+  effectiveTo   DateTime?
+  createdBy     String?   @db.Uuid
+  createdAt     DateTime  @default(now())
+
+  @@index([scope, active, effectiveFrom])
+  @@index([agentId])
+  @@index([audience, tenantId])
+  @@map("markup_rules")
+}
+
+/// Every change to a pricing rule, so finance can see who moved a price, when, and from what to what.
+/// Creating a rule already closes the one it supersedes; this records the edits, stops and restores too.
+model PricingRuleRevision {
+  id        String   @id @db.Uuid
+  /// MARKUP | TAX
+  ruleType  String
+  ruleId    String   @db.Uuid
+  /// created | updated | ended | restored
+  action    String
+  actorId   String?  @db.Uuid
+  /// The whole rule as it stood after this change.
+  snapshot  Json
+  /// Only the fields this change touched, as { field: { from, to } }.
+  changed   Json?
+  /// Why the rule was changed, where the admin gave a reason.
+  note      String?
+  createdAt DateTime @default(now())
+
+  @@index([ruleType, ruleId, createdAt])
+  @@map("pricing_rule_revisions")
+}
+
+model TaxRule {
+  id            String    @id @db.Uuid
+  code          String // GST | TCS
+  name          String
+  productType   String? // null = all
+  region        String    @default("ALL") // DOMESTIC | INTERNATIONAL | ALL
+  rateBps       Int
+  effectiveFrom DateTime
+  effectiveTo   DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([code, effectiveFrom])
+  @@map("tax_rules")
+}
+
+/// Tax settings finance can change without a deploy. One dated row per change; a new row closes the one it replaces.
+model TaxRate {
+  id                String    @id @db.Uuid
+  /// GST | TCS | GSTIN
+  kind              String
+  /// Service accounting code printed on invoices (GST rows).
+  sac               String?
+  productType       String?
+  /// GST rate, or the TCS rate up to the threshold, in basis points.
+  rateBps           Int?
+  /// TCS rate above the threshold, in basis points.
+  tcsHighBps        Int?
+  tcsThresholdPaise Int?
+  gstin             String?
+  description       String?
+  /// The pricing rule this row wrote (what the price engine reads).
+  taxRuleId         String?   @db.Uuid
+  effectiveFrom     DateTime
+  effectiveTo       DateTime?
+  createdBy         String?   @db.Uuid
+  createdAt         DateTime  @default(now())
+
+  @@index([kind, effectiveFrom])
+  @@map("tax_rates")
+}
+
+model PriceQuote {
+  id                  String   @id @db.Uuid
+  userId              String?  @db.Uuid
+  request             Json
+  breakdown           Json
+  totalPaise          Int
+  currency            String   @default("INR")
+  signature           String
+  expiresAt           DateTime
+  consumedByBookingId String?  @db.Uuid
+  createdAt           DateTime @default(now())
+
+  @@index([expiresAt])
+  @@map("price_quotes")
+}
+
+// ---------------------------------------------------------------------------
+// offers
+// ---------------------------------------------------------------------------
+
+model Coupon {
+  id               String    @id @db.Uuid
+  code             String    @unique
+  description      String?
+  kind             String // PERCENT | FLAT
+  valueBps         Int?
+  flatPaise        Int?
+  maxDiscountPaise Int?
+  minOrderPaise    Int       @default(0)
+  productTypes     String[]
+  targetingRules   Json?
+  stackable        Boolean   @default(false)
+  usageLimit       Int?
+  perUserLimit     Int?
+  minTier          String? // SILVER | GOLD | PLATINUM: loyalty tier needed
+  validFrom        DateTime
+  validTo          DateTime?
+  active           Boolean   @default(true)
+  createdAt        DateTime  @default(now())
+
+  @@map("coupons")
+}
+
+model BankOffer {
+  id               String    @id @db.Uuid
+  name             String
+  bankName         String
+  binPrefixes      String[]
+  kind             String
+  valueBps         Int?
+  flatPaise        Int?
+  maxDiscountPaise Int?
+  minOrderPaise    Int       @default(0)
+  stackable        Boolean   @default(true)
+  usageLimit       Int?
+  validFrom        DateTime
+  validTo          DateTime?
+  active           Boolean   @default(true)
+
+  @@map("bank_offers")
+}
+
+model FlashDeal {
+  id          String   @id @db.Uuid
+  name        String
+  itemType    String
+  itemId      String   @db.Uuid
+  discountBps Int
+  quantity    Int
+  startsAt    DateTime
+  endsAt      DateTime
+  active      Boolean  @default(true)
+
+  @@index([itemType, itemId])
+  @@map("flash_deals")
+}
+
+model Redemption {
+  id          String   @id @db.Uuid
+  offerType   String // COUPON | BANK_OFFER | FLASH_DEAL
+  offerId     String   @db.Uuid
+  userId      String   @db.Uuid
+  bookingId   String?  @db.Uuid
+  amountPaise Int
+  createdAt   DateTime @default(now())
+
+  @@index([offerType, offerId])
+  @@index([userId, offerType, offerId])
+  @@map("redemptions")
+}
+
+// ---------------------------------------------------------------------------
+// booking
+// ---------------------------------------------------------------------------
+
+enum CartStatus {
+  ACTIVE
+  CONVERTED
+  ABANDONED
+}
+
+model Cart {
+  id             String     @id @db.Uuid
+  userId         String     @db.Uuid
+  status         CartStatus @default(ACTIVE)
+  lastActivityAt DateTime   @default(now())
+  abandonedAt    DateTime?
+  createdAt      DateTime   @default(now())
+  items          CartItem[]
+
+  @@index([userId, status])
+  @@index([status, lastActivityAt])
+  @@map("carts")
+}
+
+model CartItem {
+  id          String   @id @db.Uuid
+  cartId      String   @db.Uuid
+  productType String // PACKAGE | EXPERIENCE | STAY | FLIGHT | HOTEL | ADDON
+  productId   String // catalogue id, supplier offer id, or addon id
+  departureId String?  @db.Uuid
+  adults      Int      @default(1)
+  children    Int      @default(0)
+  config      Json? // dates, room selection, supplier offer, addon choices
+  createdAt   DateTime @default(now())
+  cart        Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+
+  @@index([cartId])
+  @@map("cart_items")
+}
+
+enum BookingStatus {
+  DRAFT
+  HELD
+  PAYMENT_PENDING
+  CONFIRMED
+  FULFILLED
+  COMPLETED
+  EXPIRED
+  CANCELLED
+  REFUNDED
+}
+
+model Booking {
+  id              String        @id @db.Uuid
+  ref             String        @unique
+  userId          String        @db.Uuid
+  status          BookingStatus @default(DRAFT)
+  quoteId         String?       @db.Uuid
+  totalPaise      Int
+  paidPaise       Int           @default(0)
+  refundedPaise   Int           @default(0)
+  currency        String        @default("INR")
+  holdExpiresAt   DateTime?
+  tripStartDate   DateTime?     @db.Date
+  tripEndDate     DateTime?     @db.Date
+  fraudDecision   String? // ALLOW | REVIEW | BLOCK
+  cancelReason    String?
+  contactPhone    String?
+  contactEmail    String?
+  version         Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  confirmedAt     DateTime?
+  cancelledAt     DateTime?
+  completedAt     DateTime?
+  /// What is sold: packages | experiences | cruises | ... (PAYMENT_ENABLED_CATEGORIES decides what may be paid online).
+  category        String?
+  /// Booked by a consultant from this trip request (the CRM lead), with this staff member as owner.
+  leadId          String?       @db.Uuid
+  createdBy       String?       @db.Uuid
+  /// Consultant-set advance; the balance is the rest. Null for website checkout bookings.
+  advancePaise    Int?
+  /// Catalogue price for the same trip, kept beside the consultant's price so discounts can be checked.
+  listPricePaise  Int?
+  /// PENDING while a price below the allowed discount waits for a manager; APPROVED once approved.
+  priceApproval   String?
+  priceApprovedBy String?       @db.Uuid
+  /// Tax collected at source on an international package, included in totalPaise.
+  tcsPaise        Int           @default(0)
+  /// Lead traveller's PAN (international packages), encrypted.
+  panEnc          String?
+  /// When the final documents were sent to the customer (stage DOCS_SENT).
+  docsSentAt      DateTime?
+  /// Whose sale this is. Defaults to AnytymFly Direct (00000000-0000-7000-8000-000000000001) so B2C code needs no change;
+  /// tenant code must always set it explicitly.
+  tenantId        String        @default(dbgenerated("'00000000-0000-7000-8000-000000000001'::uuid")) @db.Uuid
+  branchId        String?       @db.Uuid
+  tenant          Tenant        @relation(fields: [tenantId], references: [id])
+
+  items         BookingItem[]
+  travellers    BookingTraveller[]
+  events        BookingEvent[]
+  modifications Modification[]
+
+  @@index([userId, createdAt])
+  @@index([status, holdExpiresAt])
+  @@index([status, tripEndDate])
+  @@index([leadId])
+  @@index([createdBy, createdAt])
+  @@index([tenantId, createdAt])
+  @@index([branchId])
+  @@map("bookings")
+}
+
+model BookingItem {
+  id             String  @id @db.Uuid
+  bookingId      String  @db.Uuid
+  productType    String
+  productId      String
+  departureId    String? @db.Uuid
+  holdId         String? @db.Uuid
+  title          String
+  qty            Int     @default(1)
+  unitPricePaise Int
+  totalPaise     Int
+  status         String  @default("PENDING") // PENDING | CONFIRMED | FULFILLED | CANCELLED
+  supplier       String?
+  supplierRef    String?
+  meta           Json?
+  booking        Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@index([departureId])
+  @@map("booking_items")
+}
+
+model BookingTraveller {
+  id                String    @id @db.Uuid
+  bookingId         String    @db.Uuid
+  travellerId       String?   @db.Uuid
+  firstName         String
+  lastName          String
+  dob               DateTime  @db.Date
+  gender            String?
+  passportNumberEnc String?
+  passportExpiry    DateTime? @db.Date
+  status            String    @default("ACTIVE") // ACTIVE | CANCELLED
+  booking           Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@map("booking_travellers")
+}
+
+/// Append-only. Rows are never updated or deleted.
+model BookingEvent {
+  id         String   @id @db.Uuid
+  bookingId  String   @db.Uuid
+  type       String
+  fromStatus String?
+  toStatus   String?
+  data       Json?
+  actorId    String?  @db.Uuid
+  createdAt  DateTime @default(now())
+  booking    Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId, createdAt])
+  @@map("booking_events")
+}
+
+model Modification {
+  id          String    @id @db.Uuid
+  bookingId   String    @db.Uuid
+  kind        String // ADD_TRAVELLER | CHANGE_DATE | CHANGE_ROOM | OTHER
+  changes     Json
+  deltaPaise  Int
+  quoteId     String?   @db.Uuid
+  status      String    @default("QUOTED") // QUOTED | AWAITING_PAYMENT | APPLIED | REJECTED
+  /// Change fee included in deltaPaise (date changes inside the fee window).
+  feePaise    Int       @default(0)
+  /// Hash of the price the customer was shown; a changed price must be re-quoted.
+  quoteHash   String?
+  requestedBy String    @db.Uuid
+  createdAt   DateTime  @default(now())
+  appliedAt   DateTime?
+  booking     Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@map("modifications")
+}
+
+// ---------------------------------------------------------------------------
+// payments
+// ---------------------------------------------------------------------------
+
+enum PaymentOrderStatus {
+  CREATED
+  CAPTURED
+  FAILED
+  EXPIRED
+}
+
+model PaymentOrder {
+  id             String             @id @db.Uuid
+  bookingId      String             @db.Uuid
+  userId         String             @db.Uuid
+  gateway        String
+  gatewayOrderId String
+  purpose        String             @default("BOOKING_FULL") // BOOKING_FULL | TOKEN | BALANCE | MODIFICATION
+  amountPaise    Int
+  currency       String             @default("INR")
+  status         PaymentOrderStatus @default(CREATED)
+  receipt        String
+  method         String?
+  cardBin        String?
+  refundedPaise  Int                @default(0)
+  /// plan, modificationId, bank offer ids ...
+  meta           Json?
+  capturedAt     DateTime?
+  failureReason  String?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  attempts PaymentAttempt[]
+  refunds  Refund[]
+
+  @@unique([gateway, gatewayOrderId])
+  @@index([bookingId])
+  @@map("payment_orders")
+}
+
+model PaymentAttempt {
+  id               String       @id @db.Uuid
+  orderId          String       @db.Uuid
+  gatewayPaymentId String?
+  status           String // AUTHORIZED | CAPTURED | FAILED
+  method           String?
+  amountPaise      Int
+  error            String?
+  raw              Json?
+  createdAt        DateTime     @default(now())
+  order            PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@unique([orderId, gatewayPaymentId])
+  @@map("payment_attempts")
+}
+
+model Refund {
+  id              String        @id @db.Uuid
+  /// Idempotency key from the requester (booking cancel/compensation ...): one refund per ref.
+  requestRef      String        @unique
+  orderId         String?       @db.Uuid
+  bookingId       String        @db.Uuid
+  amountPaise     Int
+  /// Part of amountPaise that goes back into the customer's wallet (the order was part-paid from it); the rest goes to the gateway.
+  walletPaise     Int           @default(0)
+  status          String        @default("REQUESTED") // PENDING_APPROVAL | REQUESTED | PROCESSING | PROCESSED | FAILED | REJECTED
+  attempts        Int           @default(0)
+  reason          String
+  policy          Json?
+  gatewayRefundId String?
+  requestedBy     String?       @db.Uuid
+  failureReason   String?
+  createdAt       DateTime      @default(now())
+  processedAt     DateTime?
+  /// Refunds above REFUND_APPROVAL_LIMIT_PAISE wait (status PENDING_APPROVAL) until a second finance/admin approves.
+  approvedBy      String?       @db.Uuid
+  approvedAt      DateTime?
+  order           PaymentOrder? @relation(fields: [orderId], references: [id])
+
+  @@index([bookingId])
+  @@index([status])
+  @@map("refunds")
+}
+
+model WebhookInbox {
+  id             String    @id @db.Uuid
+  gateway        String
+  eventId        String
+  eventType      String?
+  signatureValid Boolean
+  payload        Json
+  receivedAt     DateTime  @default(now())
+  processedAt    DateTime?
+  error          String?
+
+  @@unique([gateway, eventId])
+  @@index([processedAt])
+  @@map("webhooks_inbox")
+}
+
+model Settlement {
+  id            String   @id @db.Uuid
+  gateway       String
+  settlementRef String
+  periodStart   DateTime
+  periodEnd     DateTime
+  grossPaise    Int
+  feesPaise     Int
+  netPaise      Int
+  status        String // MATCHED | MISMATCH
+  details       Json?
+  createdAt     DateTime @default(now())
+
+  @@unique([gateway, settlementRef])
+  @@map("settlements")
+}
+
+model PaymentSchedule {
+  id            String   @id @db.Uuid
+  bookingId     String   @unique @db.Uuid
+  totalPaise    Int
+  tokenPaise    Int
+  balancePaise  Int
+  balanceDueAt  DateTime
+  status        String   @default("ACTIVE") // ACTIVE | PAID | CANCELLED
+  remindersSent Int[] // days-before markers already sent: 14, 7, 3
+  createdAt     DateTime @default(now())
+
+  @@map("payment_schedules")
+}
+
+// ---------------------------------------------------------------------------
+// invoicing
+// ---------------------------------------------------------------------------
+
+model Invoice {
+  id              String   @id @db.Uuid
+  number          String   @unique
+  financialYear   String // "2026-27"
+  bookingId       String   @db.Uuid
+  bookingRef      String   @default("")
+  userId          String   @db.Uuid
+  kind            String   @default("TAX_INVOICE") // TAX_INVOICE | SUPPLEMENTARY
+  status          String   @default("ISSUED") // ISSUED | CANCELLED
+  customerName    String
+  customerAddress String?
+  customerGstin   String?
+  placeOfSupply   String
+  supplierState   String
+  lines           Json
+  subtotalPaise   Int
+  gstPaise        Int
+  cgstPaise       Int      @default(0)
+  sgstPaise       Int      @default(0)
+  igstPaise       Int      @default(0)
+  tcsPaise        Int      @default(0)
+  totalPaise      Int
+  documentId      String?  @db.Uuid
+  issuedAt        DateTime @default(now())
+
+  creditNotes CreditNote[]
+
+  @@index([bookingId])
+  @@index([financialYear, issuedAt])
+  @@map("invoices")
+}
+
+/// GST billing details a customer saves once and reuses on invoices.
+model BillingProfile {
+  userId    String   @id @db.Uuid
+  name      String
+  gstin     String?
+  stateCode String // 2-digit GST state code
+  address   String?
+  updatedAt DateTime @updatedAt
+
+  @@map("billing_profiles")
+}
+
+model InvoiceSequence {
+  scope         String // INVOICE | CREDIT_NOTE
+  financialYear String
+  last          Int      @default(0)
+  updatedAt     DateTime @updatedAt
+
+  @@id([scope, financialYear])
+  @@map("invoice_sequences")
+}
+
+model CreditNote {
+  id          String   @id @db.Uuid
+  number      String   @unique
+  invoiceId   String   @db.Uuid
+  amountPaise Int
+  gstPaise    Int      @default(0)
+  reason      String
+  documentId  String?  @db.Uuid
+  issuedAt    DateTime @default(now())
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id])
+
+  @@index([invoiceId])
+  @@map("credit_notes")
+}
+
+model Document {
+  id         String   @id @db.Uuid
+  ownerType  String
+  ownerId    String
+  kind       String // INVOICE | CREDIT_NOTE | VOUCHER | TICKET | POLICY | REPORT | CONFIRMATION | RECEIPT | ITINERARY | HOTEL_VOUCHER | TRANSFER_VOUCHER | ACTIVITY_VOUCHER | CANCELLATION_NOTE
+  bucket     String   @default("private")
+  key        String
+  mime       String
+  sizeBytes  Int?
+  /// Shown to the customer, e.g. "Hotel voucher - Taj Exotica".
+  title      String?
+  /// Staff member who uploaded it (generated documents have none).
+  uploadedBy String?  @db.Uuid
+  createdAt  DateTime @default(now())
+
+  @@index([ownerType, ownerId])
+  @@map("documents")
+}
+
+// ---------------------------------------------------------------------------
+// crm
+// ---------------------------------------------------------------------------
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUOTED
+  WON
+  LOST
+  DUPLICATE
+  CANCELLED
+}
+
+/// One trip request ("enquiry"). A customer (phone / account) can hold many at once, one per trip they are weighing.
+model Lead {
+  id                  String     @id @db.Uuid
+  /// What the customer quotes to us: EQ-26-XXXXXX.
+  reference           String?    @unique
+  phone               String
+  name                String?
+  email               String?
+  source              String // WEB_FORM | CALLBACK | BOOKING_ENQUIRY | WHATSAPP | MISSED_CALL | CUSTOMISER | ZERO_RESULT | SERVICE_ENQUIRY | MANUAL
+  /// WEB | WHATSAPP | PHONE | CHAT | STAFF
+  channel             String     @default("WEB")
+  /// Routing team: booking-desk | holidays | services
+  team                String     @default("holidays")
+  priority            String     @default("NORMAL") // NORMAL | HIGH | URGENT
+  status              LeadStatus @default(NEW)
+  destinationInterest String?
+  /// The exact product the customer was looking at, when they asked from a product page.
+  productType         String? // PACKAGE | EXPERIENCE | STAY | ROOM_TYPE | CRUISE | CRUISE_SAILING | FLIGHT | HOTEL | DESTINATION | SERVICE
+  productId           String?
+  productTitle        String?
+  productUrl          String?
+  /// What they had selected (room, dates, cabin, flight, price shown).
+  selection           Json?
+  travelFrom          DateTime?  @db.Date
+  travelTo            DateTime?  @db.Date
+  datesFlexible       Boolean?
+  originCity          String?
+  tripType            String? // FAMILY | HONEYMOON | FRIENDS | SOLO | BUSINESS | GROUP
+  language            String?
+  travellers          Int?
+  budgetPaise         Int?
+  budgetMinPaise      Int?
+  budgetMaxPaise      Int?
+  notes               String?
+  assigneeId          String?    @db.Uuid
+  userId              String?    @db.Uuid
+  dedupeOfId          String?    @db.Uuid
+  bookingId           String?    @db.Uuid
+  lossReason          String?
+  consentAt           DateTime?
+  consentVersion      String?
+  firstResponseAt     DateTime?
+  closedAt            DateTime?
+  /// "The customer will think about it": parked until then. A parked request does not count against the owner's limit.
+  followUpAt          DateTime?
+  /// How many times it has been parked (capped, then it must be closed).
+  followUps           Int        @default(0)
+  /// CALL: we call them at followUpAt. CUSTOMER: they get back to us; closed as "just browsing" at followUpAt if not.
+  followUpKind        String?
+  /// When the owner was reminded that the follow-up is due (once per follow-up).
+  followUpNotifiedAt  DateTime?
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+
+  activities  LeadActivity[]
+  quotes      Quote[]
+  slaTimers   SlaTimer[]
+  submissions LeadSubmission[]
+
+  @@index([phone, createdAt])
+  @@index([assigneeId, status])
+  @@index([status, createdAt])
+  @@index([userId, status])
+  @@index([team, status, assigneeId])
+  @@index([assigneeId, followUpAt])
+  @@index([productType, productId])
+  @@index([name(ops: raw("gin_trgm_ops"))], map: "leads_name_trgm_idx", type: Gin)
+  @@index([phone(ops: raw("gin_trgm_ops"))], map: "leads_phone_trgm_idx", type: Gin)
+  @@map("leads")
+}
+
+/// One form submission (idempotency key), so a double click or a retry is saved once, even when merged into a request.
+model LeadSubmission {
+  key       String   @id
+  leadId    String   @db.Uuid
+  merged    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+  @@map("lead_submissions")
+}
+
+/// A routing team and its working calendar (IST). Clocks for its requests run only inside these hours.
+model CrmTeam {
+  key       String   @id
+  name      String
+  workDays  Int[] // 0 = Sunday
+  startMin  Int      @default(540)
+  endMin    Int      @default(1260)
+  allHours  Boolean  @default(false)
+  /// YYYY-MM-DD dates the team is closed.
+  holidays  String[]
+  updatedAt DateTime @updatedAt
+
+  @@map("crm_teams")
+}
+
+/// Post-booking work for the operations team (supplier confirmation, changes). Never a sales lead.
+model OpsTask {
+  id         String    @id @db.Uuid
+  kind       String // SUPPLIER_CONFIRMATION | OTHER
+  title      String
+  notes      String?
+  bookingId  String?   @db.Uuid
+  bookingRef String?
+  userId     String?   @db.Uuid
+  phone      String?
+  status     String    @default("OPEN") // OPEN | DONE
+  assigneeId String?   @db.Uuid
+  dueAt      DateTime?
+  doneAt     DateTime?
+  doneBy     String?   @db.Uuid
+  createdAt  DateTime  @default(now())
+
+  @@index([status, createdAt])
+  @@map("ops_tasks")
+}
+
+model LeadActivity {
+  id        String   @id @db.Uuid
+  leadId    String   @db.Uuid
+  type      String // NOTE | CALL | STATUS | ASSIGNED | QUOTE | WHATSAPP | ESCALATED
+  note      String?
+  data      Json?
+  actorId   String?  @db.Uuid
+  createdAt DateTime @default(now())
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId, createdAt])
+  @@map("lead_activities")
+}
+
+model Quote {
+  id             String    @id @db.Uuid
+  leadId         String?   @db.Uuid
+  createdBy      String    @db.Uuid
+  status         String    @default("DRAFT") // DRAFT | SENT | ACCEPTED | EXPIRED
+  currentVersion Int       @default(1)
+  payTokenHash   String?   @unique
+  expiresAt      DateTime?
+  bookingId      String?   @db.Uuid
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  lead           Lead?     @relation(fields: [leadId], references: [id])
+
+  versions QuoteVersion[]
+
+  @@index([leadId])
+  @@map("quotes")
+}
+
+model QuoteVersion {
+  id           String   @id @db.Uuid
+  quoteId      String   @db.Uuid
+  version      Int
+  items        Json // catalogue items + custom lines
+  breakdown    Json? // pricing engine output
+  totalPaise   Int
+  priceQuoteId String?  @db.Uuid
+  note         String?
+  createdBy    String   @db.Uuid
+  createdAt    DateTime @default(now())
+  quote        Quote    @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+
+  @@unique([quoteId, version])
+  @@map("quote_versions")
+}
+
+model SlaTimer {
+  id             String    @id @db.Uuid
+  leadId         String    @db.Uuid
+  kind           String    @default("FIRST_RESPONSE")
+  /// The SLA policy (request type) that set the times.
+  policy         String?
+  dueAt          DateTime
+  /// When the second escalation fires (moved to the team queue).
+  secondDueAt    DateTime?
+  escalatedLevel Int       @default(0) // 0 none, 1 first breach, 2 second breach
+  satisfiedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  lead           Lead      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([satisfiedAt, dueAt])
+  @@index([satisfiedAt, secondDueAt], map: "sla_timers_open_second_idx")
+  @@map("sla_timers")
+}
+
+model ConsultantProfile {
+  userId         String    @id @db.Uuid
+  destinations   String[]
+  languages      String[]
+  workDays       Int[] // 0 = Sunday
+  workStartMin   Int       @default(540) // minutes from midnight IST
+  workEndMin     Int       @default(1260)
+  active         Boolean   @default(true)
+  /// Teams this consultant takes requests for (empty = every team).
+  teams          String[]  @default([])
+  /// Requests this consultant works at a time (1: the next one comes from the queue when this one is closed or parked).
+  maxOpen        Int       @default(1)
+  lastAssignedAt DateTime?
+
+  @@map("consultant_profiles")
+}
+
+model AssignmentRule {
+  id            String   @id @db.Uuid
+  name          String
+  priority      Int      @default(0)
+  source        String?
+  destination   String?
+  language      String?
+  consultantIds String[]
+  active        Boolean  @default(true)
+
+  @@map("assignment_rules")
+}
+
+// ---------------------------------------------------------------------------
+// notifications
+// ---------------------------------------------------------------------------
+
+model NotificationTemplate {
+  id            String   @id @db.Uuid
+  key           String
+  channel       String // EMAIL | SMS | PUSH | WHATSAPP
+  locale        String   @default("en")
+  version       Int      @default(1)
+  subject       String?
+  body          String
+  dltTemplateId String? // India DLT-approved SMS template id
+  active        Boolean  @default(true)
+  createdBy     String?  @db.Uuid
+  createdAt     DateTime @default(now())
+
+  @@unique([key, channel, locale, version])
+  @@map("notification_templates")
+}
+
+model NotificationLog {
+  id                String   @id @db.Uuid
+  userId            String?  @db.Uuid
+  event             String
+  channel           String
+  templateKey       String
+  templateVersion   Int
+  toAddress         String
+  status            String   @default("QUEUED") // QUEUED | SENT | DELIVERED | FAILED | DEAD
+  providerMessageId String?
+  attempts          Int      @default(0)
+  error             String?
+  receipt           Json?
+  payload           Json?
+  /// Booking messages: the trip they are about, and one row per (booking, event, channel) so a message is never sent twice.
+  bookingId         String?  @db.Uuid
+  dedupeKey         String?  @unique
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([providerMessageId])
+  @@index([status, createdAt])
+  @@index([bookingId, createdAt])
+  @@map("notification_log")
+}
+
+model UserPreference {
+  userId    String   @id @db.Uuid
+  email     Boolean  @default(true)
+  sms       Boolean  @default(true)
+  push      Boolean  @default(true)
+  whatsapp  Boolean  @default(true)
+  marketing Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  @@map("user_preferences")
+}
+
+model DeviceToken {
+  id        String   @id @db.Uuid
+  userId    String   @db.Uuid
+  token     String   @unique
+  platform  String // ios | android | web
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("device_tokens")
+}
+
+// ---------------------------------------------------------------------------
+// visa
+// ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// reviews, support, reporting
+// ---------------------------------------------------------------------------
+
+model Review {
+  id          String   @id @db.Uuid
+  userId      String   @db.Uuid
+  bookingId   String   @db.Uuid
+  productType String
+  productId   String   @db.Uuid
+  rating      Int
+  title       String?
+  body        String?
+  status      String   @default("PUBLISHED") // PENDING | PUBLISHED | REJECTED
+  createdAt   DateTime @default(now())
+
+  @@unique([bookingId, productType, productId])
+  @@index([productType, productId, status])
+  @@map("reviews")
+}
+
+model RatingAggregate {
+  productType String
+  productId   String   @db.Uuid
+  count       Int      @default(0)
+  sum         Int      @default(0)
+  updatedAt   DateTime @updatedAt
+
+  @@id([productType, productId])
+  @@map("rating_aggregates")
+}
+
+model SupportTicket {
+  id              String    @id @db.Uuid
+  number          String    @unique
+  userId          String    @db.Uuid
+  bookingId       String?   @db.Uuid
+  subject         String
+  status          String    @default("OPEN") // OPEN | PENDING | RESOLVED | CLOSED
+  priority        String    @default("NORMAL") // LOW | NORMAL | HIGH | URGENT
+  assigneeId      String?   @db.Uuid
+  slaDueAt        DateTime
+  firstResponseAt DateTime?
+  escalatedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  messages TicketMessage[]
+
+  @@index([status, slaDueAt])
+  @@index([userId])
+  @@map("support_tickets")
+}
+
+model TicketMessage {
+  id         String        @id @db.Uuid
+  ticketId   String        @db.Uuid
+  authorId   String?       @db.Uuid
+  authorType String // CUSTOMER | STAFF
+  body       String
+  internal   Boolean       @default(false)
+  createdAt  DateTime      @default(now())
+  ticket     SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, createdAt])
+  @@map("ticket_messages")
+}
+
+model CannedReply {
+  id       String  @id @db.Uuid
+  title    String
+  body     String
+  shortcut String? @unique
+
+  @@map("canned_replies")
+}
+
+model ReportJob {
+  id          String    @id @db.Uuid
+  name        String
+  params      Json?
+  requestedBy String    @db.Uuid
+  status      String    @default("QUEUED") // QUEUED | RUNNING | DONE | FAILED
+  resultKey   String?
+  error       String?
+  createdAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  @@map("report_jobs")
+}
+
+// ---------------------------------------------------------------------------
+// customiser
+// ---------------------------------------------------------------------------
+
+model CustomisationDraft {
+  id         String    @id @db.Uuid
+  userId     String?   @db.Uuid
+  packageId  String    @db.Uuid
+  selections Json // { slotId: optionId }
+  travellers Int       @default(2)
+  startDate  DateTime? @db.Date
+  totalPaise Int
+  breakdown  Json?
+  status     String    @default("DRAFT") // DRAFT | BOOKED | SENT_TO_CONSULTANT
+  leadId     String?   @db.Uuid
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("customisation_drafts")
+}
+
+// ---------------------------------------------------------------------------
+// wallet
+// ---------------------------------------------------------------------------
+
+model WalletAccount {
+  id           String   @id @db.Uuid
+  code         String   @unique // user:<uuid> | system:promo_pool | system:gift_card_liability | ...
+  ownerUserId  String?  @db.Uuid
+  currency     String   @default("INR")
+  /// Cached balance (credits - debits for liability-style accounts). Source of truth is ledger_entries.
+  balancePaise Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  entries LedgerEntry[]
+
+  @@index([ownerUserId])
+  @@map("wallet_accounts")
+}
+
+model LedgerTransaction {
+  id          String        @id @db.Uuid
+  type        String // TOPUP | GIFT_CARD_REDEEM | REFERRAL_REWARD | SPEND | REFUND | ADJUSTMENT
+  reference   String?       @unique // idempotency for the business action
+  description String?
+  createdAt   DateTime      @default(now())
+  entries     LedgerEntry[]
+
+  @@map("ledger_transactions")
+}
+
+/// Double entry: each transaction's DEBIT total equals its CREDIT total.
+model LedgerEntry {
+  id            String            @id @db.Uuid
+  transactionId String            @db.Uuid
+  accountId     String            @db.Uuid
+  direction     String // DEBIT | CREDIT
+  amountPaise   Int
+  createdAt     DateTime          @default(now())
+  transaction   LedgerTransaction @relation(fields: [transactionId], references: [id])
+  account       WalletAccount     @relation(fields: [accountId], references: [id])
+
+  @@index([accountId, createdAt])
+  @@index([transactionId])
+  @@map("ledger_entries")
+}
+
+model GiftCard {
+  id          String    @id @db.Uuid
+  codeHash    String    @unique
+  last4       String
+  amountPaise Int
+  currency    String    @default("INR")
+  status      String    @default("ACTIVE") // ACTIVE | REDEEMED | EXPIRED
+  purchasedBy String?   @db.Uuid
+  redeemedBy  String?   @db.Uuid
+  redeemedAt  DateTime?
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@map("gift_cards")
+}
+
+model ReferralCode {
+  userId String @id @db.Uuid
+  code   String @unique
+
+  @@map("referral_codes")
+}
+
+model Referral {
+  id          String    @id @db.Uuid
+  referrerId  String    @db.Uuid
+  refereeId   String    @unique @db.Uuid
+  code        String
+  status      String    @default("PENDING") // PENDING | REWARDED | REJECTED
+  rewardPaise Int       @default(0)
+  bookingId   String?   @db.Uuid
+  createdAt   DateTime  @default(now())
+  rewardedAt  DateTime?
+
+  @@index([referrerId])
+  @@map("referrals")
+}
+
+// ---------------------------------------------------------------------------
+// comms
+// ---------------------------------------------------------------------------
+
+model Conversation {
+  id            String   @id @db.Uuid
+  channel       String // WHATSAPP | CHAT
+  externalId    String?
+  contactPhone  String?
+  /// Name a visitor gave when they started a chat without signing in.
+  contactName   String?
+  /// What the visitor wants help with (PACKAGE | FLIGHT | HOTEL | CRUISE | EXPERIENCE | OTHER).
+  topic         String?
+  userId        String?  @db.Uuid
+  leadId        String?  @db.Uuid
+  bookingId     String?  @db.Uuid
+  assigneeId    String?  @db.Uuid
+  status        String   @default("OPEN") // OPEN | CLOSED
+  lastMessageAt DateTime @default(now())
+  createdAt     DateTime @default(now())
+
+  messages Message[]
+
+  @@unique([channel, externalId])
+  @@index([status, lastMessageAt])
+  @@index([contactPhone])
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @db.Uuid
+  conversationId String       @db.Uuid
+  direction      String // IN | OUT
+  senderType     String // CUSTOMER | STAFF | SYSTEM
+  senderId       String?      @db.Uuid
+  body           String
+  mediaUrl       String?
+  externalId     String?      @unique
+  status         String       @default("SENT")
+  createdAt      DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+model CallLog {
+  id             String   @id @db.Uuid
+  externalId     String   @unique
+  direction      String // IN | OUT
+  fromPhone      String
+  toPhone        String
+  status         String // ANSWERED | MISSED | BUSY
+  durationSec    Int      @default(0)
+  recordingUrl   String?
+  leadId         String?  @db.Uuid
+  conversationId String?  @db.Uuid
+  createdAt      DateTime @default(now())
+
+  @@index([fromPhone, createdAt])
+  @@map("call_logs")
+}
+
+// ---------------------------------------------------------------------------
+// fraud
+// ---------------------------------------------------------------------------
+
+model RiskScore {
+  id          String   @id @db.Uuid
+  bookingId   String   @db.Uuid
+  userId      String   @db.Uuid
+  score       Int
+  decision    String // ALLOW | REVIEW | BLOCK
+  signals     Json
+  phone       String?
+  device      String?
+  ip          String?
+  amountPaise Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([bookingId])
+  @@index([userId, createdAt])
+  @@index([phone, createdAt])
+  @@index([device, createdAt])
+  @@map("risk_scores")
+}
+
+/// Lightweight events from other modules that feed the velocity rules (e.g. failed payments).
+model FraudSignal {
+  id        String   @id @db.Uuid
+  userId    String   @db.Uuid
+  kind      String // PAYMENT_FAILED
+  createdAt DateTime @default(now())
+
+  @@index([userId, kind, createdAt])
+  @@map("fraud_signals")
+}
+
+model FraudReviewItem {
+  id          String    @id @db.Uuid
+  bookingId   String    @unique @db.Uuid
+  riskScoreId String    @db.Uuid
+  status      String    @default("OPEN") // OPEN | APPROVED | REJECTED
+  reviewerId  String?   @db.Uuid
+  notes       String?
+  createdAt   DateTime  @default(now())
+  resolvedAt  DateTime?
+
+  @@index([status, createdAt])
+  @@map("review_queue")
+}
+
+model DeviceFingerprint {
+  id          String   @id @db.Uuid
+  fingerprint String
+  userId      String   @db.Uuid
+  seenCount   Int      @default(1)
+  firstSeenAt DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+
+  @@unique([fingerprint, userId])
+  @@index([fingerprint])
+  @@map("device_fingerprints")
+}
+
+// ---------------------------------------------------------------------------
+// analytics
+// ---------------------------------------------------------------------------
+
+model AnalyticsEventSchema {
+  id         String   @id @db.Uuid
+  name       String
+  version    Int      @default(1)
+  jsonSchema Json
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+
+  @@unique([name, version])
+  @@map("analytics_event_schemas")
+}
+
+/// What a person agreed to, and the ad-click identifiers captured while they had agreed.
+model ConsentRecord {
+  userId      String   @id @db.Uuid
+  analytics   Boolean  @default(false)
+  ads         Boolean  @default(false)
+  attribution Json? // { gclid, fbc, fbp, utm_* } - only populated while ads consent is on
+  updatedAt   DateTime @updatedAt
+
+  @@map("consent_records")
+}
+
+model Experiment {
+  id         String   @id @db.Uuid
+  key        String   @unique
+  variants   Json // [{ key, weight }]
+  trafficPct Int      @default(100)
+  status     String   @default("DRAFT") // DRAFT | RUNNING | STOPPED
+  createdAt  DateTime @default(now())
+
+  @@map("experiments")
+}
+
+// ---------------------------------------------------------------------------
+// addons
+// ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// partner-lite
+// ---------------------------------------------------------------------------
+
+model PartnerContact {
+  id            String  @id @db.Uuid
+  partnerId     String? @db.Uuid // set when the contact belongs to a partner-portal account
+  name          String
+  phone         String?
+  email         String?
+  whatsapp      String?
+  productType   String?
+  productId     String? @db.Uuid
+  destinationId String? @db.Uuid
+  active        Boolean @default(true)
+
+  @@index([productType, productId])
+  @@index([partnerId])
+  @@map("partner_contacts")
+}
+
+model ConfirmationRequest {
+  id            String    @id @db.Uuid
+  bookingId     String    @db.Uuid
+  bookingItemId String?   @db.Uuid
+  partnerId     String    @db.Uuid
+  tokenHash     String    @unique
+  status        String    @default("PENDING") // PENDING | CONFIRMED | DECLINED | DATES_BLOCKED | ESCALATED
+  summary       Json?
+  escalateAt    DateTime
+  respondedAt   DateTime?
+  response      Json?
+  createdAt     DateTime  @default(now())
+
+  @@index([bookingId])
+  @@index([status, escalateAt])
+  @@map("confirmation_requests")
+}
+
+// ---------------------------------------------------------------------------
+// ai-copilot
+// ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// partner (Phase 2 portal)
+// ---------------------------------------------------------------------------
+
+model Partner {
+  id               String    @id @db.Uuid
+  legalName        String
+  displayName      String
+  type             String    @default("HOTEL") // HOTEL | ACTIVITY | CRUISE | OTHER
+  status           String    @default("PENDING") // PENDING | ACTIVE | SUSPENDED | REJECTED
+  contactEmail     String
+  contactPhone     String?
+  whatsapp         String?
+  destinationId    String?   @db.Uuid
+  gstin            String?
+  pan              String?
+  commissionBps    Int       @default(1500)
+  bankHolder       String?
+  bankName         String?
+  bankIfsc         String?
+  bankAccountLast4 String?
+  bankAccountEnc   String?
+  agreementVersion String?
+  agreedAt         DateTime?
+  agreedName       String?
+  agreedIp         String?
+  reviewNote       String?
+  approvedAt       DateTime?
+  approvedBy       String?   @db.Uuid
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  users         PartnerUser[]
+  products      PartnerProduct[]
+  listings      PartnerListing[]
+  rates         PartnerRate[]
+  blocks        PartnerBlockedDate[]
+  documents     PartnerDocument[]
+  invites       PartnerInvite[]
+  notifications PartnerNotification[]
+  photoSets     PartnerPhotoSet[]
+
+  @@index([status])
+  @@map("partners")
+}
+
+model PartnerUser {
+  userId    String   @id @db.Uuid
+  partnerId String   @db.Uuid
+  role      String   @default("OWNER") // OWNER | MANAGER | VIEWER (legacy STAFF is treated as MANAGER)
+  createdAt DateTime @default(now())
+  partner   Partner  @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([partnerId])
+  @@map("partner_users")
+}
+
+/// A pending invitation for someone to join a partner's team. The raw token is shown once to the inviter.
+model PartnerInvite {
+  id         String    @id @db.Uuid
+  partnerId  String    @db.Uuid
+  email      String
+  role       String // MANAGER | VIEWER
+  tokenHash  String    @unique
+  invitedBy  String    @db.Uuid
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  createdAt  DateTime  @default(now())
+  partner    Partner   @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([partnerId, email])
+  @@map("partner_invites")
+}
+
+/// What the partner's bell shows. Shared by the whole team; read state is per person (PartnerNotificationRead).
+model PartnerNotification {
+  id        String                    @id @db.Uuid
+  partnerId String                    @db.Uuid
+  kind      String // e.g. confirmation.requested, kyc.rejected
+  title     String
+  body      String?
+  /// In-portal path the notification opens, e.g. /requests.
+  link      String?
+  createdAt DateTime                  @default(now())
+  partner   Partner                   @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  reads     PartnerNotificationRead[]
+
+  @@index([partnerId, createdAt(sort: Desc)])
+  @@map("partner_notifications")
+}
+
+model PartnerNotificationRead {
+  notificationId String              @db.Uuid
+  userId         String              @db.Uuid
+  readAt         DateTime            @default(now())
+  notification   PartnerNotification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+
+  @@id([notificationId, userId])
+  @@index([userId])
+  @@map("partner_notification_reads")
+}
+
+/// A catalogue product a partner supplies. Drives confirmation requests, payables and rate/calendar rights.
+model PartnerProduct {
+  id            String   @id @db.Uuid
+  partnerId     String   @db.Uuid
+  productType   String // PACKAGE | EXPERIENCE | CRUISE | ROOM_TYPE
+  productId     String   @db.Uuid
+  commissionBps Int? // overrides the partner default
+  createdAt     DateTime @default(now())
+  partner       Partner  @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@unique([productType, productId])
+  @@index([partnerId])
+  @@map("partner_products")
+}
+
+/// A partner's proposed catalogue content. Nothing reaches the storefront until an admin approves it.
+model PartnerListing {
+  id          String    @id @db.Uuid
+  partnerId   String    @db.Uuid
+  entityType  String // experience | package | cruise | property
+  productId   String?   @db.Uuid // set when editing an existing product
+  data        Json
+  status      String    @default("DRAFT") // DRAFT | PENDING_APPROVAL | APPROVED | REJECTED
+  reviewNote  String?
+  submittedAt DateTime?
+  reviewedAt  DateTime?
+  reviewedBy  String?   @db.Uuid
+  publishedId String?   @db.Uuid
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  partner     Partner   @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([partnerId, status])
+  @@index([status])
+  @@map("partner_listings")
+}
+
+/// Per-date cost the partner charges us. Applied to the rate calendar only after approval.
+model PartnerRate {
+  id          String    @id @db.Uuid
+  partnerId   String    @db.Uuid
+  productType String
+  productId   String    @db.Uuid
+  fromDate    DateTime  @db.Date
+  toDate      DateTime  @db.Date
+  costPaise   Int
+  minStay     Int?
+  /// Days of the week the rate applies to (0 = Sunday). Empty means every day.
+  weekdays    Int[]     @default([])
+  status      String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  reviewNote  String?
+  reviewedAt  DateTime?
+  reviewedBy  String?   @db.Uuid
+  createdAt   DateTime  @default(now())
+  partner     Partner   @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([partnerId, status])
+  @@index([status])
+  @@map("partner_rates")
+}
+
+/// Photos a partner proposes for one of its products (a hotel, a room type, an experience...). Our team approves them
+/// before they replace what the storefront shows.
+model PartnerPhotoSet {
+  id          String    @id @db.Uuid
+  partnerId   String    @db.Uuid
+  productType String // PROPERTY | ROOM_TYPE | PACKAGE | EXPERIENCE | CRUISE
+  productId   String    @db.Uuid
+  heroMediaId String?   @db.Uuid
+  items       Json // [{ mediaId, caption? }] in display order
+  status      String    @default("PENDING") // PENDING | APPROVED | REJECTED | WITHDRAWN
+  reviewNote  String?
+  submittedAt DateTime  @default(now())
+  reviewedAt  DateTime?
+  reviewedBy  String?   @db.Uuid
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  partner     Partner   @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([partnerId, status])
+  @@index([status])
+  @@index([productType, productId])
+  @@map("partner_photo_sets")
+}
+
+model PartnerBlockedDate {
+  id          String   @id @db.Uuid
+  partnerId   String   @db.Uuid
+  productType String?
+  productId   String?  @db.Uuid
+  fromDate    DateTime @db.Date
+  toDate      DateTime @db.Date
+  reason      String?
+  source      String   @default("PARTNER") // PARTNER | CHANNEL
+  createdAt   DateTime @default(now())
+  partner     Partner  @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([partnerId])
+  @@map("partner_blocked_dates")
+}
+
+model PartnerDocument {
+  id         String    @id @db.Uuid
+  partnerId  String    @db.Uuid
+  kind       String // PAN | GST | BANK_PROOF | LICENCE | AGREEMENT | OTHER
+  name       String
+  /// The media-pipeline asset this document came from (K22); null for documents uploaded the older way.
+  mediaId    String?   @db.Uuid
+  key        String
+  mime       String
+  sizeBytes  Int
+  status     String    @default("PENDING") // PENDING | VERIFIED | REJECTED
+  reviewNote String?
+  reviewedAt DateTime?
+  reviewedBy String?   @db.Uuid
+  createdAt  DateTime  @default(now())
+  partner    Partner   @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([partnerId, kind, createdAt])
+  @@index([status])
+  @@map("partner_documents")
+}
+
+// ---------------------------------------------------------------------------
+// payouts
+// ---------------------------------------------------------------------------
+
+/// What we owe a partner for one booking item. Accrues when the booking completes.
+model Payable {
+  id              String   @id @db.Uuid
+  partnerId       String   @db.Uuid
+  bookingId       String   @db.Uuid
+  bookingItemId   String   @db.Uuid
+  bookingRef      String   @default("")
+  itemTitle       String   @default("")
+  grossPaise      Int
+  commissionPaise Int
+  netPaise        Int
+  status          String   @default("ACCRUED") // ACCRUED | BATCHED | PAID | VOID
+  batchId         String?  @db.Uuid
+  accruedAt       DateTime @default(now())
+
+  @@unique([bookingItemId, partnerId])
+  @@index([partnerId, status])
+  @@index([batchId])
+  @@map("payables")
+}
+
+/// Finance's verdict on one partner's statement for one month. The totals seen at review time are kept so a later change shows up.
+model PartnerStatementReview {
+  id               String   @id @db.Uuid
+  partnerId        String   @db.Uuid
+  /// YYYY-MM
+  month            String
+  /// APPROVED | QUERIED
+  decision         String
+  note             String?
+  reviewedNetPaise Int
+  reviewedItems    Int
+  reviewedBy       String   @db.Uuid
+  reviewedAt       DateTime @default(now())
+
+  @@unique([partnerId, month])
+  @@map("partner_statement_reviews")
+}
+
+model SettlementBatch {
+  id          String              @id @db.Uuid
+  number      String              @unique
+  periodStart DateTime            @db.Date
+  periodEnd   DateTime            @db.Date
+  status      String              @default("DRAFT") // DRAFT | APPROVED | PAID
+  totalPaise  Int                 @default(0)
+  createdBy   String?             @db.Uuid
+  approvedBy  String?             @db.Uuid
+  approvedAt  DateTime?
+  paidAt      DateTime?
+  createdAt   DateTime            @default(now())
+  settlements PartnerSettlement[]
+
+  @@map("settlement_batches")
+}
+
+model PartnerSettlement {
+  id           String          @id @db.Uuid
+  batchId      String          @db.Uuid
+  partnerId    String          @db.Uuid
+  totalPaise   Int
+  payableCount Int
+  statementKey String?
+  status       String          @default("PENDING") // PENDING | PAID
+  utr          String?
+  paidAt       DateTime?
+  createdAt    DateTime        @default(now())
+  batch        SettlementBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, partnerId])
+  @@index([partnerId])
+  @@map("partner_settlements")
+}
+
+// ---------------------------------------------------------------------------
+// loyalty
+// ---------------------------------------------------------------------------
+
+model LoyaltyAccount {
+  userId         String   @id @db.Uuid
+  points         Int      @default(0)
+  lifetimePoints Int      @default(0)
+  tier           String   @default("MEMBER") // MEMBER | SILVER | GOLD | PLATINUM
+  tierSince      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([tier])
+  @@map("loyalty_accounts")
+}
+
+model LoyaltyEntry {
+  id                String    @id @db.Uuid
+  userId            String    @db.Uuid
+  /// EARN | REDEEM (old wallet redemption) | SPEND (paid part of a payment) | RETURN (spent points given back)
+  /// | ADJUST | REVERSAL (earned points taken back after a refund) | EXPIRE | CARRY (opening lot, no change)
+  kind              String
+  points            Int // signed
+  reference         String    @unique // idempotency
+  bookingId         String?   @db.Uuid
+  /// The payment the points paid for (SPEND / RETURN).
+  orderId           String?   @db.Uuid
+  note              String?
+  /// Points that came in (EARN, ADJUST, RETURN, CARRY) form a lot: what is left of it, and when it expires.
+  remaining         Int?
+  expiresAt         DateTime?
+  expiryNotifiedAt  DateTime?
+  /// SPEND / REVERSAL / EXPIRE: the lots used, [{ id, points, expiresAt, paisePer100Points }], so points given back keep their expiry and value.
+  lots              Json?
+  /// Lots: what 100 of their points are worth (paise), fixed when they came in. Later value changes never touch it.
+  paisePer100Points Int?
+  /// SPEND / RETURN / EXPIRE / REDEEM: the rupee value that moved (paise, always positive).
+  valuePaise        Int?
+  createdAt         DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@index([userId, expiresAt])
+  @@index([orderId])
+  @@index([bookingId])
+  @@map("loyalty_entries")
+}
+
+/// Fly Points settings an admin changes (one row, id "default"). A new point value applies to points earned from then on.
+model LoyaltySettings {
+  id                String   @id @default("default")
+  paisePer100Points Int      @default(2500)
+  maxShareBps       Int      @default(2000)
+  minRedeemPoints   Int      @default(100)
+  expiryMonths      Int      @default(24)
+  expiryNoticeDays  Int      @default(30)
+  /// [{ tier, minQualifyingPoints, earnBps }] for MEMBER, SILVER, GOLD, PLATINUM.
+  tiers             Json
+  updatedBy         String?  @db.Uuid
+  updatedAt         DateTime @updatedAt
+
+  @@map("loyalty_settings")
+}
+
+/// Fly Points earning rate per service: paise of net spend (before GST and TCS) for one point.
+model LoyaltyRate {
+  category      String   @id
+  paisePerPoint Int
+  updatedBy     String?  @db.Uuid
+  updatedAt     DateTime @updatedAt
+
+  @@map("loyalty_rates")
+}
+
+// ---------------------------------------------------------------------------
+// corporate
+// ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// booking v2: group split-pay and transfer
+// ---------------------------------------------------------------------------
+
+model GroupBooking {
+  id          String       @id @db.Uuid
+  bookingId   String       @unique @db.Uuid
+  organiserId String       @db.Uuid
+  totalPaise  Int
+  status      String       @default("OPEN") // OPEN | COMPLETE | EXPIRED
+  expiresAt   DateTime
+  createdAt   DateTime     @default(now())
+  shares      GroupShare[]
+
+  @@index([status, expiresAt])
+  @@map("group_bookings")
+}
+
+model GroupShare {
+  id             String       @id @db.Uuid
+  groupId        String       @db.Uuid
+  memberName     String
+  memberContact  String? // phone or email, for the pay link
+  amountPaise    Int
+  status         String       @default("PENDING") // PENDING | PAID | EXPIRED
+  tokenHash      String       @unique
+  paymentOrderId String?      @db.Uuid
+  paidAt         DateTime?
+  createdAt      DateTime     @default(now())
+  group          GroupBooking @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@index([groupId])
+  @@map("group_shares")
+}
+
+model BookingTransfer {
+  id         String   @id @db.Uuid
+  bookingId  String   @db.Uuid
+  fromUserId String   @db.Uuid
+  toUserId   String   @db.Uuid
+  feePaise   Int      @default(0)
+  note       String?
+  createdBy  String   @db.Uuid
+  createdAt  DateTime @default(now())
+
+  @@index([bookingId])
+  @@map("booking_transfers")
+}
+
+// ---------------------------------------------------------------------------
+// reviews v2
+// ---------------------------------------------------------------------------
+
+model ReviewMedia {
+  id         String    @id @db.Uuid
+  reviewId   String    @db.Uuid
+  kind       String // REEL | PHOTO
+  key        String
+  mime       String
+  sizeBytes  Int
+  caption    String?
+  status     String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  reviewNote String?
+  reviewedBy String?   @db.Uuid
+  reviewedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([reviewId])
+  @@index([status])
+  @@map("review_media")
+}
+
+// ---------------------------------------------------------------------------
+// channel manager
+// ---------------------------------------------------------------------------
+
+/// Latest mid-market rate per supported foreign currency: major units of `currency` per 1 INR.
+/// One row: the finance team's currency settings. Missing row = the values from the environment.
+model CurrencySetting {
+  id                String   @id @default("default")
+  /// Added on top of the mid-market rate, in basis points.
+  fxMarginBps       Int
+  /// A rate older than this many hours is not used to charge anyone.
+  staleHours        Int
+  enabledCurrencies String[]
+  updatedBy         String?  @db.Uuid
+  updatedAt         DateTime @default(now()) @updatedAt
+
+  @@map("currency_settings")
+}
+
+model FxRate {
+  currency  String   @id
+  perInr    Float
+  source    String
+  fetchedAt DateTime
+
+  @@map("fx_rates")
+}
+
+/// Travel blog / articles. Edited through the generic content engine (type "blog").
+// -- B2B agents (Phase 3) -------------------------------------------------------------------------------------
+// A travel agent books for their own clients at net rates. Their wallet may go negative down to -creditLimitPaise.
+
+model Agent {
+  id               String   @id @db.Uuid
+  name             String
+  gstin            String?
+  contactEmail     String
+  contactPhone     String?
+  status           String   @default("ACTIVE") // ACTIVE | SUSPENDED
+  /**
+   * Wallet: top-ups add, bookings subtract. May dip below zero by up to creditLimitPaise.
+   */
+  balancePaise     Int      @default(0)
+  creditLimitPaise Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  members AgentMember[]
+  ledger  AgentLedgerEntry[]
+
+  @@map("agents")
+}
+
+model AgentMember {
+  id        String   @id @db.Uuid
+  agentId   String   @db.Uuid
+  userId    String   @unique @db.Uuid
+  role      String   @default("AGENT") // OWNER | AGENT
+  createdAt DateTime @default(now())
+  agent     Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@unique([agentId, userId])
+  @@map("agent_members")
+}
+
+/// Append-only wallet history. `reference` makes every movement idempotent (a retried booking or refund posts once).
+model AgentLedgerEntry {
+  id           String   @id @db.Uuid
+  agentId      String   @db.Uuid
+  type         String // TOPUP | BOOKING | REFUND | ADJUSTMENT
+  amountPaise  Int // signed: + adds to the wallet, - spends
+  balanceAfter Int
+  reference    String   @unique
+  bookingId    String?  @db.Uuid
+  bookingRef   String?
+  note         String?
+  createdBy    String?  @db.Uuid
+  createdAt    DateTime @default(now())
+  agent        Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@index([agentId, createdAt])
+  @@index([bookingId])
+  @@map("agent_ledger_entries")
+}
+
+// ---------------------------------------------------------------------------
+// club membership
+// ---------------------------------------------------------------------------
+
+/// A membership plan, edited in admin. It is sold only once it has a fee.
+/// One employee holding a place of a company membership. A place (slot 1..seats) keeps its history: removed rows stay.
+/// Extra places bought for a company membership; applied once when the payment is confirmed.
+/// Which services the website offers. The key is the service ("holidays", "flights", "bus"...).
+model ServiceSetting {
+  key       String   @id
+  enabled   Boolean  @default(true)
+  updatedBy String?  @db.Uuid
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@map("service_settings")
+}
+
+/// Which admin tabs a staff role may open. Absent rows fall back to the code's defaults.
+model RoleTabAccess {
+  role      String
+  tab       String
+  enabled   Boolean
+  updatedBy String?  @db.Uuid
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@id([role, tab])
+  @@map("role_tab_access")
+}
+
+/// A slide in the promotional popup shown on the home page.
+/// An offer card the admin writes and publishes for one service: what the storefront shows on /flights, /bus and the
+/// rest, and in the home page strip. The money itself still lives in Coupon; `couponCode` only tells the customer
+/// which code to use, so there is one source of truth for what a discount is worth.
+model ServiceOffer {
+  id           String        @id @db.Uuid
+  /// Matches the keys in site/services: flights, hotels, holidays, cruises, bus, cabs, self_drive, experiences, events.
+  service      String
+  title        String
+  subtitle     String?
+  /// The headline saving, written by the admin, e.g. "Up to 20% off" or "Flat Rs 500 back".
+  highlight    String?
+  couponCode   String?
+  description  String?
+  /// One line each, shown under "Terms and conditions".
+  terms        String[]
+  ctaLabel     String?
+  ctaUrl       String?
+  imageMediaId String?       @db.Uuid
+  startsAt     DateTime      @default(now())
+  endsAt       DateTime?
+  status       ContentStatus @default(DRAFT)
+  publishedAt  DateTime?
+  sortOrder    Int           @default(0)
+  views        Int           @default(0)
+  clicks       Int           @default(0)
+  targetingRules Json?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
+
+  revisions ServiceOfferRevision[]
+
+  @@index([service, status, startsAt, endsAt])
+  @@index([status, sortOrder])
+  @@map("service_offers")
+}
+
+/// Every change to an offer, so admin/offers can show who changed what and when, and an offer can be rolled back.
+model ServiceOfferRevision {
+  id        String   @id @db.Uuid
+  offerId   String   @db.Uuid
+  /// created | updated | published | unpublished | deleted
+  action    String
+  actorId   String?  @db.Uuid
+  actorName String?
+  /// The whole offer as it stood after this change.
+  snapshot  Json
+  /// Only the fields this change touched, as { field: { from, to } }.
+  changed   Json?
+  createdAt DateTime @default(now())
+
+  offer ServiceOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+
+  @@index([offerId, createdAt])
+  @@map("service_offer_revisions")
+}
+
+model PromoSlide {
+  id              String    @id @db.Uuid
+  title           String
+  badge           String
+  headline        String
+  subline         String?
+  highlightPrefix String?
+  highlightText   String
+  perks           Json      @default("[]")
+  ctaLabel        String
+  ctaUrl          String
+  photoMediaId    String    @db.Uuid
+  startsAt        DateTime  @default(now())
+  endsAt          DateTime?
+  active          Boolean   @default(true)
+  sortOrder       Int       @default(0)
+  views           Int       @default(0)
+  clicks          Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([active, startsAt, endsAt])
+  @@map("promo_slides")
+}
+
+// ---------------------------------------------------------------------------
+// tenants (B2B): franchise and white-label businesses reselling on the shared booking engine
+// A "tenant" is NOT a supplier "partner" (see Partner above). Tenant access is only ever granted by TenantMembership.
+// ---------------------------------------------------------------------------
+
+enum TenantType {
+  /// AnytymFly's own direct business. Exactly one row; existing B2C data belongs to it.
+  PLATFORM
+  FRANCHISE
+  WHITE_LABEL
+  /// Travel agents and partners who bring their own customers: no subscription or joining fee, they earn their markup.
+  LEAD_BASED
+}
+
+enum TenantStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  TERMINATED
+}
+
+model Tenant {
+  id                  String       @id @db.Uuid
+  /// URL-safe handle, also the default subdomain (abc -> abc.anytymfly.com).
+  slug                String       @unique
+  name                String
+  type                TenantType
+  status              TenantStatus @default(PENDING)
+  suspendReason       String?
+  activatedAt         DateTime?
+  suspendedAt         DateTime?
+  /// When the owner accepted (or staff recorded) the franchise / white-label agreement. Activation requires it.
+  agreementAcceptedAt DateTime?
+  agreementVersion    String?
+  createdBy           String?      @db.Uuid
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  members              TenantMembership[]
+  application          TenantApplication?
+  invites              TenantInvite[]
+  branches             Branch[]
+  customers            TenantCustomer[]
+  leads                TenantLead[]
+  bookings             Booking[]
+  subscription         TenantSubscription?
+  wallet               TenantWallet?
+  terms                TenantCommercialTerms?
+  branding             TenantBranding?
+  domains              TenantDomain[]
+  quotations           PartnerQuotation[]
+  commercialPayments   CommercialPayment[]
+  commissionRules      CommissionRule[]
+  bankAccounts         TenantBankAccount[]
+  bookingAttributions  BookingAttribution[]
+  agreements           TenantAgreement[]
+  payoutPolicies       PayoutPolicy[]
+  subscriptionEvents   SubscriptionEvent[]
+  franchiseProfile     FranchiseProfile?
+  feeInstallments      FranchiseFeeInstallment[]
+  franchiseDocuments   FranchiseDocument[]
+  depositTransactions  FranchiseDepositTransaction[]
+  territoryAssignments TerritoryAssignment[]
+
+  @@index([type, status])
+  @@map("tenants")
+}
+
+/// Who may act inside which tenant, and as what. A user may belong to several tenants.
+model TenantMembership {
+  id        String   @id @db.Uuid
+  tenantId  String   @db.Uuid
+  userId    String   @db.Uuid
+  /// OWNER | ADMIN | BRANCH_MANAGER | AGENT | FINANCE_MANAGER | CRM_MANAGER (permissions live in code: tenant-permissions.ts)
+  role      String
+  /// INVITED (not accepted yet) | ACTIVE | SUSPENDED
+  status    String   @default("ACTIVE")
+  /// Set = the person only sees this branch. Null = the whole business.
+  branchId  String?  @db.Uuid
+  createdBy String?  @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, userId])
+  @@index([userId, status])
+  @@map("tenant_memberships")
+}
+
+enum TenantApplicationStatus {
+  SUBMITTED
+  CHANGES_REQUESTED
+  APPROVED
+  REJECTED
+  /// Tenant and owner account have been created.
+  PROVISIONED
+}
+
+/// A business asking to become a franchise or white-label tenant. Submitted publicly, decided by platform staff.
+model TenantApplication {
+  id                 String                  @id @db.Uuid
+  /// What the applicant quotes: TA-26-XXXXXX.
+  reference          String                  @unique
+  status             TenantApplicationStatus @default(SUBMITTED)
+  businessName       String
+  type               TenantType
+  ownerName          String
+  email              String
+  phone              String
+  address            String
+  country            String
+  state              String
+  city               String
+  registrationNumber String?
+  gstin              String?
+  requestedDomain    String?
+  requestedSubdomain String?
+  description        String?
+  /// Latest message from the reviewer (reason for rejection, or what to change).
+  reviewNote         String?
+  reviewedBy         String?                 @db.Uuid
+  reviewedAt         DateTime?
+  tenantId           String?                 @unique @db.Uuid
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
+
+  tenant Tenant?                  @relation(fields: [tenantId], references: [id])
+  events TenantApplicationEvent[]
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@map("tenant_applications")
+}
+
+/// Append-only history of an application: submitted, changes requested, resubmitted, approved...
+model TenantApplicationEvent {
+  id            String   @id @db.Uuid
+  applicationId String   @db.Uuid
+  /// null = the applicant
+  actorId       String?  @db.Uuid
+  action        String
+  note          String?
+  createdAt     DateTime @default(now())
+
+  application TenantApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId, createdAt])
+  @@map("tenant_application_events")
+}
+
+/// One-time link that lets a newly provisioned owner (or a later team member) set a password and join a tenant.
+model TenantInvite {
+  id        String    @id @db.Uuid
+  tenantId  String    @db.Uuid
+  userId    String    @db.Uuid
+  role      String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  invitedBy String?   @db.Uuid
+  createdAt DateTime  @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@map("tenant_invites")
+}
+
+// -- tenant operations: branches, customers, leads (every row belongs to exactly one tenant) ------------------
+
+model Branch {
+  id        String   @id @db.Uuid
+  tenantId  String   @db.Uuid
+  name      String
+  /// Short code, unique inside the tenant (HYD-01).
+  code      String
+  city      String?
+  phone     String?
+  email     String?
+  address   String?
+  status    String   @default("ACTIVE") // ACTIVE | CLOSED
+  createdBy String?  @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, code])
+  @@map("branches")
+}
+
+/// A tenant's customer. Holds the tenant's OWN copy of the contact details, so one business never reads what another
+/// business (or AnytymFly) knows about the same person. userId only links bookings to the global traveller account.
+model TenantCustomer {
+  id        String       @id @db.Uuid
+  tenantId  String       @db.Uuid
+  branchId  String?      @db.Uuid
+  userId    String       @db.Uuid
+  name      String
+  phone     String?
+  email     String?
+  city      String?
+  notes     String?
+  /// Who looks after them (a member's user id).
+  ownerId   String?      @db.Uuid
+  source    String?
+  /// Customer agreed to be contacted (and when) - per tenant.
+  consentAt DateTime?
+  createdBy String?      @db.Uuid
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  tenant    Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  leads     TenantLead[]
+
+  @@unique([tenantId, userId])
+  @@index([tenantId, createdAt])
+  @@index([tenantId, phone])
+  @@index([tenantId, branchId])
+  @@map("tenant_customers")
+}
+
+enum TenantLeadStatus {
+  NEW
+  ASSIGNED
+  CONTACTED
+  FOLLOW_UP
+  INTERESTED
+  QUOTATION_SENT
+  CONVERTED
+  LOST
+  CLOSED
+}
+
+model TenantLead {
+  id                 String               @id @db.Uuid
+  tenantId           String               @db.Uuid
+  branchId           String?              @db.Uuid
+  name               String
+  phone              String
+  email              String?
+  /// WALK_IN | PHONE | WHATSAPP | WEBSITE | REFERRAL | SOCIAL | IMPORT | OTHER
+  source             String
+  /// FLIGHT | HOTEL | HOLIDAY | CRUISE | EXPERIENCE | CAB | VISA | INSURANCE | OTHER
+  serviceInterest    String?
+  destination        String?
+  travelFrom         DateTime?            @db.Date
+  travellers         Int?
+  expectedValuePaise Int?
+  status             TenantLeadStatus     @default(NEW)
+  assigneeId         String?              @db.Uuid
+  customerId         String?              @db.Uuid
+  bookingId          String?              @db.Uuid
+  lostReason         String?
+  followUpAt         DateTime?
+  closedAt           DateTime?
+  createdBy          String?              @db.Uuid
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  tenant             Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  customer           TenantCustomer?      @relation(fields: [customerId], references: [id])
+  activities         TenantLeadActivity[]
+
+  @@index([tenantId, status, createdAt])
+  @@index([tenantId, assigneeId, status])
+  @@index([tenantId, followUpAt])
+  @@index([tenantId, phone])
+  @@index([tenantId, branchId])
+  @@map("tenant_leads")
+}
+
+/// Append-only history of a lead: notes, status changes, assignments, follow-ups. Also the assignment audit trail.
+model TenantLeadActivity {
+  id        String     @id @db.Uuid
+  tenantId  String     @db.Uuid
+  leadId    String     @db.Uuid
+  actorId   String?    @db.Uuid
+  /// NOTE | STATUS | ASSIGN | FOLLOW_UP | CALL | CREATED | CONVERTED
+  kind      String
+  body      String?
+  meta      Json?
+  createdAt DateTime   @default(now())
+  lead      TenantLead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId, createdAt])
+  @@index([tenantId, createdAt])
+  @@map("tenant_lead_activities")
+}
+
+// -- tenant finance: plans, subscriptions, commercial terms, wallet ledger, commissions, invoices, payouts -------
+// Money is paise. Wallet/ledger/payout use BigInt (a 32-bit Int overflows at about INR 21 million).
+
+model SubscriptionPlan {
+  id             String   @id @db.Uuid
+  code           String   @unique
+  name           String
+  description    String?
+  monthlyPaise   Int
+  quarterlyPaise Int
+  annualPaise    Int
+  /// { maxBranches, maxEmployees } - missing key = unlimited.
+  entitlements   Json     @default("{}")
+  /// One-time onboarding / setup fee, whole rupees in paise (white-label).
+  setupFeePaise  Int      @default(0)
+  /// STARTER | PROFESSIONAL | ENTERPRISE | CUSTOM (a label; every number above is configured, none is implied by the tier)
+  tier           String?
+  /// Days a late payer keeps access. Null = the platform default.
+  gracePeriodDays Int?
+  /// { branding, customerManagement, crm, reports, apiAccess, support: STANDARD|PRIORITY|DEDICATED, additional: string[] }
+  features       Json     @default("{}")
+  active         Boolean  @default(true)
+  createdBy      String?  @db.Uuid
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  subscriptions TenantSubscription[]
+
+  @@map("subscription_plans")
+}
+
+model TenantSubscription {
+  id                 String           @id @db.Uuid
+  tenantId           String           @unique @db.Uuid
+  planId             String           @db.Uuid
+  /// MONTHLY | QUARTERLY | ANNUAL
+  interval           String
+  /// PENDING (first invoice unpaid) | TRIALING | ACTIVE | PAST_DUE | CANCELLED
+  status             String
+  /// Price per period at the time of subscribing (later plan price changes do not touch it).
+  pricePaise         Int
+  /// Fee waived by platform staff: no invoices are raised.
+  waived             Boolean          @default(false)
+  trialEndsAt        DateTime?
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime
+  cancelAtPeriodEnd  Boolean          @default(false)
+  pastDueSince       DateTime?
+  setupFeePaise      Int              @default(0)
+  gracePeriodDays    Int?
+  suspendedAt        DateTime?
+  pendingPlanId      String?          @db.Uuid
+  pendingInterval    String?
+  /// ON_PAYMENT (an upgrade, once its invoice is paid) | AT_RENEWAL (a downgrade, at the end of the paid period)
+  pendingMode        String?
+  pendingInvoiceId   String?          @db.Uuid
+  createdBy          String?          @db.Uuid
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  tenant             Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  plan               SubscriptionPlan @relation(fields: [planId], references: [id])
+
+  @@index([status, currentPeriodEnd])
+  @@map("tenant_subscriptions")
+}
+
+/// What a tenant earns and may charge. One row per tenant, set by platform staff.
+model TenantCommercialTerms {
+  tenantId             String   @id @db.Uuid
+  /// Commission the tenant earns, as a share of the platform price (bps).
+  commissionBps        Int      @default(0)
+  /// { PACKAGE: 800, CRUISE: 500 } overrides commissionBps per service.
+  serviceCommissionBps Json     @default("{}")
+  /// Share of the tenant's own markup that the platform keeps (bps).
+  markupShareBps       Int      @default(0)
+  /// Most a tenant may add on top of the platform price (bps of that price).
+  maxMarkupBps         Int      @default(2000)
+  /// Days after completion before earnings may be paid out.
+  payoutDelayDays      Int      @default(0)
+  /// Feature switches set by AnytymFly: { "quotations": false } turns one off. Missing = the model's default.
+  features             Json     @default("{}")
+  updatedBy            String?  @db.Uuid
+  updatedAt            DateTime @updatedAt
+  tenant               Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("tenant_commercial_terms")
+}
+
+/// How much a tenant adds to the platform price when it does not type a price by hand.
+model TenantMarkupRule {
+  id        String   @id @db.Uuid
+  tenantId  String   @db.Uuid
+  /// ALL | PACKAGE | EXPERIENCE | CRUISE
+  service   String
+  /// PERCENT | FLAT
+  kind      String
+  valueBps  Int?
+  flatPaise Int?
+  active    Boolean  @default(true)
+  createdBy String?  @db.Uuid
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, service])
+  @@map("tenant_markup_rules")
+}
+
+/// Current balance. The ledger is the source of truth; this row is kept in step atomically and reconciled against it.
+model TenantWallet {
+  tenantId         String   @id @db.Uuid
+  balancePaise     BigInt   @default(0)
+  /// The balance may go down to minus this (credit extended by the platform).
+  creditLimitPaise BigInt   @default(0)
+  updatedAt        DateTime @updatedAt
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("tenant_wallets")
+}
+
+/// Append-only (a database trigger refuses UPDATE and DELETE). `reference` makes every movement idempotent.
+model TenantLedgerEntry {
+  id           String   @id @db.Uuid
+  tenantId     String   @db.Uuid
+  /// TOPUP | EARNING | CLAWBACK | SUBSCRIPTION | PAYOUT | PAYOUT_REVERSAL | ADJUSTMENT
+  type         String
+  /// Signed: + adds to the wallet, - spends.
+  amountPaise  BigInt
+  balanceAfter BigInt
+  reference    String   @unique
+  bookingId    String?  @db.Uuid
+  invoiceId    String?  @db.Uuid
+  note         String?
+  createdBy    String?  @db.Uuid
+  createdAt    DateTime @default(now())
+
+  @@index([tenantId, createdAt])
+  @@index([bookingId])
+  @@map("tenant_ledger_entries")
+}
+
+/// Who earns what on one tenant booking. Rates are copied in at booking time.
+model BookingCommission {
+  id               String    @id @db.Uuid
+  bookingId        String    @unique @db.Uuid
+  tenantId         String    @db.Uuid
+  service          String
+  /// Platform price, GST included, before TCS.
+  basePaise        Int
+  /// What the customer pays (before TCS).
+  sellingPaise     Int
+  markupPaise      Int
+  commissionBps    Int
+  markupShareBps   Int
+  commissionPaise  Int
+  markupSharePaise Int
+  /// commission + markup - markup share
+  earningPaise     Int
+  /// Change to the earning after a partial refund / cancellation charge (zero or negative). Net = earningPaise + adjustmentPaise.
+  adjustmentPaise  Int       @default(0)
+  /// The rule this commission was worked out from, frozen at booking time (null = the business's legacy terms).
+  ruleId           String?   @db.Uuid
+  /// PERCENT | FIXED
+  ruleKind         String    @default("PERCENT")
+  fixedPaise       Int?
+  /// What the percentage applies to: PARTNER_PRICE | CUSTOMER_PRICE | MARGIN
+  basis            String    @default("PARTNER_PRICE")
+  /// The amount the commission was calculated from.
+  eligiblePaise    Int?
+  settlementDelayDays Int?
+  /// When earned money becomes payable (earned date + settlement delay).
+  availableAt      DateTime?
+  /// BOOKING_CREATED | PAYMENT_PENDING | PAYMENT_CONFIRMED | TRIP_COMPLETED | COMMISSION_PENDING | COMMISSION_AVAILABLE | PAYOUT_REQUESTED | PAYOUT_COMPLETED | CANCELLED | REVERSED
+  lifecycle        String    @default("BOOKING_CREATED")
+  /// PENDING (trip not done) | EARNED (credited) | REVERSED (cancelled / refunded)
+  status           String    @default("PENDING")
+  earnedAt         DateTime?
+  reversedAt       DateTime?
+  createdAt        DateTime  @default(now())
+
+  @@index([tenantId, status])
+  @@index([lifecycle, availableAt])
+  @@map("booking_commissions")
+}
+
+model TenantInvoice {
+  id             String    @id @db.Uuid
+  tenantId       String    @db.Uuid
+  /// TI-2026-000001
+  number         String    @unique
+  /// SUBSCRIPTION | SETUP_FEE | PLAN_CHANGE | JOINING_FEE | ADDITIONAL_SERVICE
+  kind           String
+  /// ISSUED | PAID | VOID
+  status         String    @default("ISSUED")
+  subscriptionId String?   @db.Uuid
+  periodStart    DateTime
+  periodEnd      DateTime
+  subtotalPaise  Int
+  taxRateBps     Int
+  taxPaise       Int
+  totalPaise     Int
+  items          Json
+  /// WALLET | BANK_TRANSFER | OTHER
+  paymentMethod  String?
+  paymentRef     String?
+  /// The commercial payment that settled it, when there is one.
+  paymentId      String?   @db.Uuid
+  issuedAt       DateTime  @default(now())
+  paidAt         DateTime?
+
+  @@unique([subscriptionId, kind, periodStart])
+  @@index([tenantId, issuedAt])
+  @@map("tenant_invoices")
+}
+
+model TenantInvoiceCounter {
+  year Int @id
+  last Int @default(0)
+
+  @@map("tenant_invoice_counters")
+}
+
+model TenantPayout {
+  id          String    @id @db.Uuid
+  tenantId    String    @db.Uuid
+  amountPaise BigInt
+  /// REQUESTED | APPROVED | PROCESSING | PAID | REJECTED | FAILED
+  status      String    @default("REQUESTED")
+  requestedBy String    @db.Uuid
+  bankRef     String?
+  note        String?
+  decidedBy   String?   @db.Uuid
+  decidedAt   DateTime?
+  /// Where it was sent: holder, bank, IFSC and last four digits, copied at request time.
+  bankSnapshot Json?
+  approvedBy  String?   @db.Uuid
+  approvedAt  DateTime?
+  processingBy String?  @db.Uuid
+  processingAt DateTime?
+  failureReason String?
+  createdAt   DateTime  @default(now())
+
+  @@index([tenantId, createdAt])
+  @@index([status, createdAt])
+  @@map("tenant_payouts")
+}
+
+// -- white-label: a tenant's brand and the hostnames its website answers on ------------------------------------
+
+model TenantBranding {
+  tenantId           String   @id @db.Uuid
+  displayName        String
+  logoUrl            String?
+  faviconUrl         String?
+  primaryColor       String   @default("#0679ab")
+  secondaryColor     String   @default("#d93f2e")
+  websiteTitle       String?
+  websiteDescription String?
+  supportEmail       String?
+  supportPhone       String?
+  /// { facebook, instagram, x, youtube, linkedin, whatsapp } -> https URL
+  social             Json     @default("{}")
+  footerText         String?
+  /// Business identity shown on quotations and customer documents (all optional, plain text).
+  legalName          String?
+  businessEmail      String?
+  businessPhone      String?
+  address            String?
+  website            String?
+  gstin              String?
+  updatedBy          String?  @db.Uuid
+  updatedAt          DateTime @updatedAt
+  tenant             Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("tenant_branding")
+}
+
+model TenantDomain {
+  id                String    @id @db.Uuid
+  tenantId          String    @db.Uuid
+  /// Lower-case hostname, no scheme or port.
+  hostname          String
+  /// SUBDOMAIN (under the platform base domain, no DNS proof needed) | CUSTOM (the business's own domain)
+  kind              String
+  /// PENDING (waiting for the DNS TXT proof) | VERIFIED (ownership proven) | ACTIVE (serving the website) | SUSPENDED
+  status            String    @default("PENDING")
+  /// The value the owner publishes in a TXT record to prove they control the domain.
+  verificationToken String
+  verifiedAt        DateTime?
+  activatedAt       DateTime?
+  lastCheckAt       DateTime?
+  lastError         String?
+  suspendReason     String?
+  createdAt         DateTime  @default(now())
+  tenant            Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, hostname])
+  @@index([tenantId])
+  @@index([hostname])
+  @@map("tenant_domains")
+}
+
+// -- lead-based partners: quotations, markup limits, immutable pricing snapshots --------------------------------
+// Money is whole paise (exact integers, never floating point).
+
+/// What a partner may add on top of AnytymFly's price. Most specific wins: product > category > default, a partner's own > everyone's.
+model PartnerMarkupLimit {
+  id        String   @id @db.Uuid
+  /// null = every lead-based partner
+  tenantId  String?  @db.Uuid
+  /// DEFAULT | CATEGORY | PRODUCT
+  scope     String
+  /// PACKAGE | EXPERIENCE | CRUISE (for CATEGORY)
+  category  String?
+  productId String?  @db.Uuid
+  minPaise  Int?
+  maxPaise  Int?
+  /// Percent of the AnytymFly price to the partner, in basis points.
+  minBps    Int?
+  maxBps    Int?
+  active    Boolean  @default(true)
+  createdBy String?  @db.Uuid
+  createdAt DateTime @default(now())
+
+  @@index([tenantId, scope, active])
+  @@map("partner_markup_limits")
+}
+
+model PartnerQuotation {
+  id                   String    @id @db.Uuid
+  tenantId             String    @db.Uuid
+  branchId             String?   @db.Uuid
+  /// Q-26-XXXXXX
+  number               String    @unique
+  customerId           String?   @db.Uuid
+  leadId               String?   @db.Uuid
+  /// PACKAGE | EXPERIENCE | CRUISE
+  productType          String
+  productId            String    @db.Uuid
+  title                String
+  adults               Int
+  children             Int       @default(0)
+  travelFrom           DateTime  @db.Date
+  travelTo             DateTime? @db.Date
+  international        Boolean   @default(false)
+  /// Frozen at the moment the quotation was priced: later rule or price changes never touch it.
+  supplierBasePaise    Int
+  anytymflyMarkupPaise Int
+  partnerPricePaise    Int
+  partnerMarkupPaise   Int
+  discountPaise        Int       @default(0)
+  customerPricePaise   Int
+  /// GST contained in the customer price (informational: the price is GST-inclusive).
+  taxPaise             Int
+  gstBps               Int
+  /// Which rules produced the numbers, for audit.
+  pricing              Json
+  /// The brand (name, logo, contacts) the quotation was issued under, frozen with the price.
+  brand                Json?
+  /// DRAFT | SENT | CONVERTED | CANCELLED   (EXPIRED is derived from validUntil)
+  status               String    @default("DRAFT")
+  validUntil           DateTime?
+  sentAt               DateTime?
+  bookingId            String?   @db.Uuid
+  notes                String?
+  createdBy            String    @db.Uuid
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  tenant               Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status, createdAt])
+  @@index([tenantId, createdBy])
+  @@index([tenantId, branchId])
+  @@map("partner_quotations")
+}
+
+/// The full price build-up of a partner booking, written once with the booking and never edited (a trigger refuses it).
+/// Booking value, supplier cost, each side's gross margin and the tax are kept apart so none can be mistaken for another.
+model BookingPricingBreakdown {
+  id                   String   @id @db.Uuid
+  bookingId            String   @unique @db.Uuid
+  tenantId             String   @db.Uuid
+  quotationId          String?  @db.Uuid
+  /// LEAD_BASED_COMMISSION
+  model                String
+  supplierBasePaise    Int
+  anytymflyMarkupPaise Int
+  partnerPricePaise    Int
+  partnerMarkupPaise   Int
+  discountPaise        Int
+  customerPricePaise   Int
+  taxPaise             Int
+  gstBps               Int
+  tcsPaise             Int      @default(0)
+  /// customerPrice = partnerPrice + partnerMarkup - discount
+  rules                Json
+  createdBy            String?  @db.Uuid
+  createdAt            DateTime @default(now())
+
+  @@index([tenantId, createdAt])
+  @@map("booking_pricing_breakdowns")
+}
+
+/// Append-only: what a cancellation or refund did to each side's share of a booking.
+model BookingPricingAdjustment {
+  id                  String   @id @db.Uuid
+  bookingId           String   @db.Uuid
+  tenantId            String   @db.Uuid
+  /// CANCELLATION | REFUND
+  kind                String
+  refundPaise         Int
+  retainedBps         Int
+  partnerDeltaPaise   Int
+  anytymflyDeltaPaise Int
+  note                String?
+  createdAt           DateTime @default(now())
+
+  @@index([bookingId])
+  @@index([tenantId, createdAt])
+  @@map("booking_pricing_adjustments")
+}
+
+// -- franchise commercial management (Phase 4) --------------------------------------------------------------------
+
+/// Money received or refunded for commercial fees. Independent of the accounting ledger. Gateway columns are used by Phase 6.
+model CommercialPayment {
+  id               String    @id @db.Uuid
+  tenantId         String    @db.Uuid
+  /// WHITE_LABEL_SETUP_FEE | WHITE_LABEL_SUBSCRIPTION | FRANCHISE_JOINING_FEE | FRANCHISE_SECURITY_DEPOSIT | SUBSCRIPTION_RENEWAL | ADDITIONAL_SERVICE_FEE
+  type             String
+  /// IN (received) | OUT (refunded)
+  direction        String    @default("IN")
+  /// GATEWAY | BANK_TRANSFER | MANUAL
+  method           String
+  /// CREATED | PENDING | SUCCEEDED | FAILED | REFUNDED | CANCELLED
+  status           String    @default("PENDING")
+  amountPaise      Int
+  currency         String    @default("INR")
+  reference        String?
+  idempotencyKey   String?   @unique
+  gateway          String?
+  gatewayOrderId   String?
+  gatewayPaymentId String?
+  gatewayRefundId  String?
+  failureReason    String?
+  /// What this pays for: INSTALLMENT | DEPOSIT | INVOICE ...
+  targetType       String?
+  targetId         String?   @db.Uuid
+  invoiceId        String?   @db.Uuid
+  refundOfId       String?   @db.Uuid
+  note             String?
+  /// What the client needs to open the gateway checkout (key id, order id, session id).
+  checkout         Json?
+  expiresAt        DateTime?
+  createdBy        String?   @db.Uuid
+  recordedBy       String?   @db.Uuid
+  paidAt           DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  tenant           Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt])
+  @@index([type, status])
+  @@index([targetType, targetId])
+  @@map("commercial_payments")
+}
+
+model FranchiseProfile {
+  tenantId             String    @id @db.Uuid
+  /// PENDING_APPROVAL | APPROVED | PAYMENT_PENDING | ACTIVE | SUSPENDED | TERMINATED
+  stage                String    @default("PENDING_APPROVAL")
+  joiningFeePaise      Int       @default(0)
+  feeDueDate           DateTime? @db.Date
+  installmentsAllowed  Boolean   @default(false)
+  joiningFeeRefundable Boolean   @default(false)
+  depositPaise         Int       @default(0)
+  depositRefundable    Boolean   @default(true)
+  requiredDocuments    Json      @default("[]")
+  approvedBy           String?   @db.Uuid
+  approvedAt           DateTime?
+  stageReason          String?
+  updatedBy            String?   @db.Uuid
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  tenant               Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("franchise_profiles")
+}
+
+model FranchiseFeeInstallment {
+  id           String    @id @db.Uuid
+  tenantId     String    @db.Uuid
+  seq          Int
+  amountPaise  Int
+  dueDate      DateTime  @db.Date
+  /// PENDING | PAID | WAIVED | CANCELLED
+  status       String    @default("PENDING")
+  paidAt       DateTime?
+  paymentId    String?   @db.Uuid
+  waivedReason String?
+  createdAt    DateTime  @default(now())
+  tenant       Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, seq])
+  @@map("franchise_fee_installments")
+}
+
+model FranchiseDocument {
+  id         String    @id @db.Uuid
+  tenantId   String    @db.Uuid
+  name       String
+  /// PENDING | RECEIVED | VERIFIED | REJECTED
+  status     String    @default("PENDING")
+  note       String?
+  verifiedBy String?   @db.Uuid
+  verifiedAt DateTime?
+  updatedAt  DateTime  @updatedAt
+  tenant     Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, name])
+  @@map("franchise_documents")
+}
+
+/// Append-only (trigger). A correction is a new ADJUSTED row.
+model FranchiseDepositTransaction {
+  id                String   @id @db.Uuid
+  tenantId          String   @db.Uuid
+  /// COLLECTED | REFUNDED | ADJUSTED | FORFEITED
+  kind              String
+  /// Signed: + adds to the deposit held, - takes from it.
+  amountPaise       Int
+  balanceAfterPaise Int
+  paymentId         String?  @db.Uuid
+  reference         String   @unique
+  note              String?
+  createdBy         String?  @db.Uuid
+  createdAt         DateTime @default(now())
+  tenant            Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt])
+  @@map("franchise_deposit_transactions")
+}
+
+model Territory {
+  id          String                @id @db.Uuid
+  name        String
+  /// COUNTRY | STATE | CITY | REGION
+  level       String
+  countryCode String                @default("IN")
+  state       String?
+  city        String?
+  parentId    String?               @db.Uuid
+  notes       String?
+  active      Boolean               @default(true)
+  createdBy   String?               @db.Uuid
+  createdAt   DateTime              @default(now())
+  parent      Territory?            @relation("TerritoryTree", fields: [parentId], references: [id])
+  children    Territory[]           @relation("TerritoryTree")
+  assignments TerritoryAssignment[]
+
+  @@map("territories")
+}
+
+model TerritoryAssignment {
+  id          String    @id @db.Uuid
+  territoryId String    @db.Uuid
+  tenantId    String    @db.Uuid
+  exclusive   Boolean   @default(true)
+  /// ACTIVE | ENDED
+  status      String    @default("ACTIVE")
+  startsOn    DateTime  @default(dbgenerated("CURRENT_DATE")) @db.Date
+  endedAt     DateTime?
+  endReason   String?
+  createdBy   String?   @db.Uuid
+  createdAt   DateTime  @default(now())
+  territory   Territory @relation(fields: [territoryId], references: [id])
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status])
+  @@map("territory_assignments")
+}
+
+/// Tables Row-Level Security covers. tenant_rls_tables() reads this; a migration adds one row per new tenant-owned table.
+model RlsTable {
+  name String @id
+
+  @@map("rls_tables")
+}
+
+/// Lifecycle history of a business's subscription. Append-only (trigger).
+model SubscriptionEvent {
+  id             String   @id @db.Uuid
+  tenantId       String   @db.Uuid
+  subscriptionId String?  @db.Uuid
+  /// CREATED | ACTIVATED | RENEWED | PAST_DUE | SUSPENDED | REACTIVATED | UPGRADED | DOWNGRADED | CHANGE_SCHEDULED | CHANGE_CANCELLED | CANCEL_SCHEDULED | CANCELLED | SETUP_FEE_PAID
+  kind           String
+  fromPlan       String?
+  toPlan         String?
+  detail         Json     @default("{}")
+  createdBy      String?  @db.Uuid
+  createdAt      DateTime @default(now())
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt])
+  @@map("subscription_events")
+}
+
+// -- commission engine (Phase 7) -----------------------------------------------------------------------------
+
+/// What a franchise / white-label business earns on bookings. Versioned: a change ends the old rule and starts a new one.
+/// Most specific wins: a business's own rule beats the default; a service beats "any service".
+model CommissionRule {
+  id                  String    @id @db.Uuid
+  /// null = the default for every business
+  tenantId            String?   @db.Uuid
+  /// null = every service; otherwise PACKAGE | EXPERIENCE | CRUISE
+  service             String?
+  /// PERCENT | FIXED
+  kind                String
+  valueBps            Int?
+  fixedPaise          Int?
+  /// What a percentage applies to: PARTNER_PRICE | CUSTOMER_PRICE | MARGIN
+  basis               String    @default("PARTNER_PRICE")
+  /// Days after the trip before the earning becomes payable. null = the business's payout delay.
+  settlementDelayDays Int?
+  effectiveFrom       DateTime  @default(now())
+  effectiveTo         DateTime?
+  active              Boolean   @default(true)
+  createdBy           String?   @db.Uuid
+  createdAt           DateTime  @default(now())
+  tenant              Tenant?   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, service, active])
+  @@map("commission_rules")
+}
+
+/// Append-only history of a commission's lifecycle.
+model CommissionEvent {
+  id           String   @id @db.Uuid
+  commissionId String   @db.Uuid
+  bookingId    String   @db.Uuid
+  tenantId     String   @db.Uuid
+  lifecycle    String
+  note         String?
+  createdBy    String?  @db.Uuid
+  createdAt    DateTime @default(now())
+
+  @@index([commissionId, createdAt])
+  @@index([tenantId, createdAt])
+  @@map("commission_events")
+}
+
+/// Append-only: commission taken back because part of a booking was cancelled.
+model CommissionAdjustment {
+  id                  String   @id @db.Uuid
+  commissionId        String   @db.Uuid
+  bookingId           String   @db.Uuid
+  tenantId            String   @db.Uuid
+  /// TRAVELLER_CANCEL | ITEM_CANCEL
+  kind                String
+  travellerId         String?  @db.Uuid
+  itemId              String?  @db.Uuid
+  reference           String   @unique
+  bookingValuePaise   Int
+  cancelledValuePaise Int
+  paidSlicePaise      Int
+  refundPaise         Int
+  feePaise            Int
+  valueBps            Int
+  refundedBps         Int
+  deltaPaise          Int
+  cumulativePaise     Int
+  note                String?
+  createdAt           DateTime @default(now())
+
+  @@index([bookingId])
+  @@index([tenantId, createdAt])
+  @@map("commission_adjustments")
+}
+
+// -- wallet & payouts (Phase 8) ------------------------------------------------------------------------------
+
+model TenantBankAccount {
+  id               String    @id @db.Uuid
+  tenantId         String    @db.Uuid
+  holderName       String
+  bankName         String
+  ifsc             String
+  /// Encrypted at rest (envelope encryption); only the last four digits are ever shown.
+  accountNumberEnc String
+  last4            String
+  /// ACTIVE | RETIRED
+  status           String    @default("ACTIVE")
+  verifiedAt       DateTime?
+  verifiedBy       String?   @db.Uuid
+  createdBy        String?   @db.Uuid
+  createdAt        DateTime  @default(now())
+  retiredAt        DateTime?
+  tenant           Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@map("tenant_bank_accounts")
+}
+
+model PayoutPolicy {
+  id                  String   @id @db.Uuid
+  /// null = the platform default
+  tenantId            String?  @db.Uuid
+  minPaise            Int      @default(0)
+  maxPaise            Int?
+  maxOpenRequests     Int      @default(3)
+  requireVerifiedBank Boolean  @default(true)
+  /// The person who completes a payout cannot be the one who approved it.
+  dualControl         Boolean  @default(true)
+  updatedBy           String?  @db.Uuid
+  updatedAt           DateTime @updatedAt
+  tenant              Tenant?  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("payout_policies")
+}
+
+model CommissionPayoutAllocation {
+  id           String    @id @db.Uuid
+  payoutId     String    @db.Uuid
+  commissionId String    @db.Uuid
+  tenantId     String    @db.Uuid
+  amountPaise  Int
+  /// HELD (payout open) | PAID | RELEASED (payout rejected / failed)
+  status       String    @default("HELD")
+  createdAt    DateTime  @default(now())
+  settledAt    DateTime?
+
+  @@index([payoutId])
+  @@index([commissionId, status])
+  @@map("commission_payout_allocations")
+}
+
+/// Which business's website a booking was made on. Append-only; the host is the one the API resolved, never the browser's claim.
+model BookingAttribution {
+  id        String   @id @db.Uuid
+  bookingId String   @unique @db.Uuid
+  tenantId  String   @db.Uuid
+  hostname  String
+  /// STOREFRONT
+  source    String   @default("STOREFRONT")
+  createdAt DateTime @default(now())
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId, createdAt])
+  @@map("booking_attributions")
+}
+
+// -- agreements (Phase 10) ---------------------------------------------------------------------------------------
+
+/// A reusable agreement document. Immutable once written: a change is a new version.
+model AgreementTemplate {
+  id          String    @id @db.Uuid
+  /// FRANCHISE | WHITE_LABEL | LEAD_BASED | GENERAL
+  kind        String
+  name        String
+  version     Int
+  /// DRAFT | PUBLISHED | RETIRED
+  status      String    @default("DRAFT")
+  summary     String?
+  /// Private bucket key. Never exposed: the file is streamed through authenticated calls.
+  fileKey     String
+  fileName    String
+  contentType String
+  sizeBytes   Int
+  sha256      String
+  createdBy   String?   @db.Uuid
+  createdAt   DateTime  @default(now())
+  publishedAt DateTime?
+  retiredAt   DateTime?
+
+  @@unique([kind, name, version])
+  @@map("agreement_templates")
+}
+
+/// The agreement a business was asked to accept (from a template, or written for it), and how it was accepted.
+model TenantAgreement {
+  id                String    @id @db.Uuid
+  tenantId          String    @db.Uuid
+  templateId        String?   @db.Uuid
+  kind              String
+  title             String
+  version           String
+  /// PENDING | ACCEPTED | SUPERSEDED | VOID
+  status            String    @default("PENDING")
+  summary           String?
+  fileKey           String
+  fileName          String
+  contentType       String
+  sizeBytes         Int
+  sha256            String
+  /// The commercial terms in force when it was accepted.
+  termsSnapshot     Json?
+  attachedBy        String?   @db.Uuid
+  attachedAt        DateTime  @default(now())
+  acceptedBy        String?   @db.Uuid
+  acceptedByName    String?
+  acceptedAt        DateTime?
+  acceptedIp        String?
+  acceptedUserAgent String?
+  /// Hash of the file as it was when accepted: proves the accepted document is the one on record.
+  acceptedSha256    String?
+  supersededAt      DateTime?
+  voidedAt          DateTime?
+  voidReason        String?
+  tenant            Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status])
+  @@map("tenant_agreements")
+}
+
+/// Append-only history of agreements: attached, downloaded, accepted, superseded, voided.
+model AgreementEvent {
+  id          String   @id @db.Uuid
+  tenantId    String?  @db.Uuid
+  agreementId String?  @db.Uuid
+  templateId  String?  @db.Uuid
+  kind        String
+  actorId     String?  @db.Uuid
+  /// STAFF | TENANT | SYSTEM
+  actorType   String
+  ip          String?
+  detail      Json     @default("{}")
+  createdAt   DateTime @default(now())
+
+  @@index([tenantId, createdAt])
+  @@index([agreementId])
+  @@map("agreement_events")
+}
